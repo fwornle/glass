@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "b904c9a51ecbd0c15c6e97739ab921c036378a2a",
+      "sha": "96a6562e71f64fc51b22578b59c15ea37de82306",
       "dirty": false
     },
     "proxy": {
@@ -27,7 +27,7 @@
     "docs/_tiers/architecture.deep.md": "a28b6fccacf62e5ceae82c2af8106ce5c7f4d169a3752440c6c21846a3ee93a9",
     "docs/_tiers/cluster.deep.md": "f45efc2620698ed9b6c896a28f76ed3ba39e1dc7fcee5db71b49b1ce91690324",
     "docs/_tiers/comparing-runs.deep.md": "9436426b09c10792e92f6899ebb81c316ebc65045d82b6ea6c98e3e2cdabdf8f",
-    "docs/_tiers/context-window.deep.md": "c424c11fac5a2c2f58398fe633f97627aaf2c2d7f1da0232a6d43c84ad58e26b",
+    "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
     "docs/_tiers/development.deep.md": "ae1a48bf98dee066d1452891b9189d681ea6629679dbd735080e7ae3b684a4dc",
     "docs/_tiers/getting-started.deep.md": "7199b67986c0165c66825ad6564ec8f2ca56cd9a52372cfa8d53c0695654b85f",
     "docs/_tiers/index.deep.md": "22414c7eb8610a54a6d37c8f0e089eda2a07e3e6bee96414ae860d4482c295ed",
@@ -68,7 +68,7 @@
     "docs/images/ui-ab.png": "385bcb4a50e13540d40b66f7df86bda850d955d7927763f691ccabb946d8314a",
     "docs/images/ui-cluster.png": "f4e6e8350b893c7a80a385399e916f98ff831f989e79d1898d0b712ac3430108",
     "docs/images/ui-context-explainer-claude.png": "7a2b708c26c4d88f77c0843a38034a97bee22a0cb1a4b9aa36849f937ab9fb1a",
-    "docs/images/ui-context-explainer.png": "c6cba88f734a105299e90d7e76ececae576e86de996821a39af42731beee5d3b",
+    "docs/images/ui-context-explainer.png": "7dcb4ce1c7632f35a7f77e72e57493960e4e7a98a06597cdb3195e7fcad1d8eb",
     "docs/images/ui-job-classes-class.png": "c2eb3d49597514a222228f733b7c3e559f538aa0d45eec4965ef9ede37090107",
     "docs/images/ui-job-classes-gate.png": "0363ca93310e0c864b954027d04550be81733b56fb0ce1ffdd54f7ad02ea1b25",
     "docs/images/ui-job-classes-map.png": "6113b7f1b3c9647ee72374c3950c7ed1f9f59c3605f217c539c4bc53729c3639",
