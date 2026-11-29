@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "96a6562e71f64fc51b22578b59c15ea37de82306",
+      "sha": "7c61eba1cc1c9cf5d1a02e7619f33e457f82da48",
       "dirty": false
     },
     "proxy": {
@@ -64,7 +64,7 @@
     "docs/images/terminal-report-ctx.png": "be778dcc63bc857247cd7e760193e205cd548289be3d4c367e089f9c345d245e",
     "docs/images/terminal-status.png": "5f9acb423fe6c30aa0d98c3984756d3431d539acb8f5b153e5fd9b37050da2a9",
     "docs/images/terminal-statusline-claude.png": "fd0ba8bcec7a86aef9b85f9e0f40bd500b002e413e324298a84d608259d6e366",
-    "docs/images/terminal-statusline-tmux.png": "5d4bcbc1adb2f853bf7d8dd9c805d078f474aa18a828e29ce7e90b33d7944e31",
+    "docs/images/terminal-statusline-tmux.png": "3493aa1bb49ac9f18f0a3d00bac6ebce5aef9ef9d0973d36eafed9c01d790000",
     "docs/images/ui-ab.png": "385bcb4a50e13540d40b66f7df86bda850d955d7927763f691ccabb946d8314a",
     "docs/images/ui-cluster.png": "f4e6e8350b893c7a80a385399e916f98ff831f989e79d1898d0b712ac3430108",
     "docs/images/ui-context-explainer-claude.png": "7a2b708c26c4d88f77c0843a38034a97bee22a0cb1a4b9aa36849f937ab9fb1a",
