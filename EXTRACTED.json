@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "7c61eba1cc1c9cf5d1a02e7619f33e457f82da48",
+      "sha": "155da3ea64852ef42fc79484a83ae45b816383f1",
       "dirty": false
     },
     "proxy": {
@@ -112,7 +112,7 @@
     "docs/puml/interception-sequence.puml": "fb5b5f14b619f372420e54b05a75cc895fe4cfe4429993f320f4f9e583625b6d",
     "docs/puml/release-pipeline.puml": "51782d7d8cb66d8a5087d279b50a4a8e472cc083289e1dadec0f3fd88b4e71a1",
     "docs/reference.md": "a3432143f86b6c1f5b2160dc0192d172703b1e99bbcaf27e8beb93174e7a31a2",
-    "docs/status-line.md": "be6c671fe0600b20e968aa570f99636be74b83d1caa390ff0f4f5fdfd7437018",
+    "docs/status-line.md": "a80b8dd70c602f1f3cee2d12b11ca42443917793edafcf55327cfee545e7fe2a",
     "docs/token-usage.md": "bd6841820bcb6ac782ce5dca60ab554c2f36a159c5c57fbca8828844fd50d4e5",
     "docs/troubleshooting.md": "8457cde03760ee59d542e0c2413bd736bf92e51cfcb7a9c1cb1584752e82c576",
     "docs/tutorial-job-classes.md": "e6fbde84bd95ea5bcc14d987786a5ff5c52c6b345e0ce00866b94a9c419cf66f",
