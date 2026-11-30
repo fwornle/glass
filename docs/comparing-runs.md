@@ -15,8 +15,30 @@ agents, and compare what each cost, how fast it answered and whether it got the 
       --check "python -m pytest -q" --repeats 3
     ```
 
-    Each variant is `label=provider/model` as the agent names them (pi's `models.json`,
-    opencode's config). glass runs every variant once per round, in a random order, each
+    `--agent` is `pi`, `opencode`, `claude` or `copilot`. Each variant is the model as that
+    agent names it: `label=provider/model` for pi (its `models.json`) and opencode (its
+    config), just `label=model` for claude and copilot:
+
+    ```sh
+    glass ab run --agent copilot \
+      --variant sonnet=claude-sonnet-5.5 --variant haiku=claude-haiku-5.5 \
+      --prompt "Fix the failing test in cart.py" --check "python -m pytest -q" --repeats 3
+    ```
+
+    A variant can be any model the agent can already use with your setup. For a model you
+    serve yourself (a local llama-server, Ollama, a LoRA fine-tune), the agent decides
+    whether glass sees the calls:
+
+    | Agent | How it reaches your server | Measured |
+    |---|---|---|
+    | pi, opencode | a provider with a plain-HTTP base URL; glass relays it | every call |
+    | claude | `ANTHROPIC_BASE_URL` set to an Anthropic-compatible server (Ollama ≥ 0.14, for example) before `glass ab` starts; glass forwards there | every call |
+    | copilot | a BYOK provider (`COPILOT_PROVIDER_BASE_URL`) on plain HTTP | no: the calls bypass glass, the trials count as **unmeasured**; pass rate and wall time still hold |
+
+    Claude Code's first request is over 10,000 tokens: give the server a context
+    window large enough for it (Ollama: `OLLAMA_CONTEXT_LENGTH`), or the prompt is cut.
+
+    glass runs every variant once per round, in a random order, each
     trial in a fresh copy of the repository (your uncommitted changes included), then runs
     `--check` in that copy: exit code 0 is a pass. At the end it prints the comparison:
 
