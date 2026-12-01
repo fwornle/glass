@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "1a6c5872c26d47f9ca77f6c2a1a8f0e5aa60a7a8",
+      "sha": "70dac6f6c9c2be5bf389270106612489fda0caa9",
       "dirty": false
     },
     "proxy": {
@@ -183,7 +183,7 @@
     "lib/teams/config.cjs": "724aae3dfeb3246aec20679a71566a9406c99d06afbb8f99c51ad026f5b6a5a0",
     "mkdocs.yml": "8917e60a12a8db5913bedfd54573487d8aefa39c359865667d1698db71a9f6e4",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "d47dbf06ee2dc21888218bbad9c46c70118a174ce3c4f4fec99eabf93b6eb626",
+    "package.json": "c8781b7de10da85c4209d5eba85e793c80385c4e1dd711ea13a1a126146c8b91",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
