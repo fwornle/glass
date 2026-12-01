@@ -12,8 +12,8 @@ import {
   buildLeakSpec, createLeakScanner, describeHits, globToRegExp, removeExcluded, scanTree, splitRequest, words,
 } from '../lib/glass/ab-leak.mjs';
 import { agentState, confineSupport, confinedCommand, runtimePaths } from '../lib/glass/ab-confine.mjs';
-import { copyOptions, experimentFromArgs, prepareWorkspace, trialEnv } from '../lib/glass/ab-cli.mjs';
-import { experimentReport, formatReport, reportCsv } from '../lib/glass/ab.mjs';
+import { confinePlan, copyOptions, experimentFromArgs, prepareWorkspace, trialEnv } from '../lib/glass/ab-cli.mjs';
+import { experimentReport, formatReport, keptOut, reportCsv } from '../lib/glass/ab.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'glass-ab-leak-'));
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -109,8 +109,8 @@ test('the trial copy: excluded paths gone from files and history, no remote back
   for (const a of [['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'init']]) assert.equal(git(a, repo).status, 0);
 
   const exp = { exclude: ['configs/qa.yaml'], leak: { terms: 1, files: [keyFile] } };
-  assert.deepEqual(copyOptions(exp), { exclude: ['configs/qa.yaml'], history: false });
-  assert.deepEqual(copyOptions({}), { exclude: [], history: true });
+  assert.deepEqual(copyOptions(exp), { exclude: ['configs/qa.yaml'], history: false, standalone: false });
+  assert.deepEqual(copyOptions({}), { exclude: [], history: true, standalone: false });
   const work = path.join(tmp, 'trial', 'work');
   const cwd = prepareWorkspace(repo, work, copyOptions(exp));
   assert.ok(!fs.existsSync(path.join(cwd, 'configs', 'qa.yaml')));
@@ -155,8 +155,18 @@ test('confinement: each agent\'s state stays, its session history is hidden', po
   assert.throws(() => agentState('vim', { home }), /unknown agent/);
 });
 
-test('confinement: where a sandbox exists, and where it is refused', () => {
+test('confinement: where a sandbox exists, and what happens where none does', () => {
   assert.deepEqual(confineSupport({ platform: 'win32' }), { ok: false, reason: 'no file-system sandbox on win32' });
+  // where none can run, the experiment goes on unconfined and says what still holds
+  const exp = experimentFromArgs(['--agent', 'pi', '--variant', 'a=p/m', '--variant', 'b=p/n', '--prompt', 'x', '--leak-term', 'SECRET', '--confine']);
+  const plan = confinePlan(exp, confineSupport({ platform: 'win32' }));
+  assert.equal(plan.confine, null);
+  assert.match(plan.warning, /runs unconfined\. Every model call is still scanned/);
+  assert.equal(exp.confine, false);
+  assert.deepEqual(keptOut(exp), { exclude: [], confine: false, confine_unavailable: 'no file-system sandbox on win32', box: null, leak_terms: 1, leak_files: [] });
+  const bare = experimentFromArgs(['--agent', 'pi', '--variant', 'a=p/m', '--variant', 'b=p/n', '--prompt', 'x', '--confine']);
+  assert.match(confinePlan(bare, { ok: false, reason: 'r' }).warning, /--leak-term\/--leak-file/);
+  assert.equal(confinePlan(bare, { ok: true, tool: '/usr/bin/sandbox-exec' }).confine.tool, '/usr/bin/sandbox-exec');
   const noBwrap = confineSupport({ platform: 'linux', env: { PATH: path.join(tmp, 'empty') } });
   assert.equal(noBwrap.ok, false);
   assert.match(noBwrap.reason, /bubblewrap/);
@@ -245,7 +255,7 @@ test('the report: contaminated trials are counted, kept out of the pass rate, na
   const r = experimentReport(exp);
   const base = r.variants.find((v) => v.label === 'base');
   assert.deepEqual([base.contaminated, base.checked, base.passed, base.pass_rate], [1, 1, 0, 0], 'the leaked pass does not count');
-  assert.deepEqual(r.kept_out, { exclude: ['configs/**'], confine: true, leak_terms: 1, leak_files: ['answer-key.yaml'] });
+  assert.deepEqual(r.kept_out, { exclude: ['configs/**'], confine: true, confine_unavailable: null, box: null, leak_terms: 1, leak_files: ['answer-key.yaml'] });
   const text = formatReport(r);
   assert.match(text, /^kept out: --exclude configs\/\*\* · 1 leak term\(s\) · leak file\(s\) answer-key\.yaml · agent confined$/m);
   assert.match(text, /^contaminated trials\s+1\s+0$/m);

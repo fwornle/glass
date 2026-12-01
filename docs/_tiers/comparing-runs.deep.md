@@ -117,7 +117,11 @@ The spec the daemon scans with holds hashes only (`data/ab/<id>/leak.json`): the
 and passages themselves are not written anywhere the agent could read them, and the
 experiment file records how many terms and which files, not their content.
 
-**`--confine`** runs the agent in the platform's file-system sandbox. The agent sees:
+The scan is the guarantee, and it holds for every agent on every platform: whatever an
+agent reads, the model only knows it once it has been sent, and everything sent passes
+through glass. **`--confine`** adds prevention on top — the agent cannot read the
+answer in the first place, so a trial is not spent on a run that will be void. It runs
+the agent in the platform's file-system sandbox. The agent sees:
 
 | | |
 |---|---|
@@ -129,13 +133,53 @@ experiment file records how many terms and which files, not their content.
 |---|---|---|
 | macOS | `sandbox-exec` with a generated profile | pi `sessions`; claude `projects`, `sessions`, `todos`, `shell-snapshots`, `file-history` and the like; copilot `history-session-state`, `logs`; opencode `storage`, `snapshot`, `log`. copilot's `session-state` stays readable: copilot reads its new session back from there |
 | Linux | bubblewrap (`bwrap`): an empty tmpfs over what is hidden | as on macOS, and copilot's `session-state` too |
-| Windows | none: `--confine` is refused | — |
+| Windows | none: the agent runs unconfined (`--box` runs there) | — |
 
 bubblewrap needs user namespaces. Many containers (a default Docker container among
-them) do not allow them; there `--confine` says so and does not start — it never runs
-a trial unconfined. The network is not confined: the agent must reach glass and its
-model. What the sandbox cannot see — a hook that adds to the prompt, a page a tool
-fetches — the scan of every model call still does, on every platform.
+them) do not allow them. Where no sandbox can run, `glass ab run` says so, runs the
+agent unconfined and records why (the report's *kept out* line: `not confined (…)`);
+with `--leak-term`/`--leak-file` every model call is still scanned. The network is not
+confined: the agent must reach glass and its model. What the sandbox cannot see — a
+hook that adds to the prompt, a page a tool fetches — the scan still does.
+
+![Each trial's agent runs in a box holding its copy and its login; your machine stays outside; the only way out is a gate to glass, which scans every model call.](images/glass-ab-isolation.png)
+
+**`--box`** runs each trial's agent in a container instead: coding's agent box
+(`coding box build`), an image with claude, copilot, opencode and pi in it. Inside it
+is always Linux, so it is the same on macOS, Windows (Docker Desktop) and Linux. The
+agent gets:
+
+| | |
+|---|---|
+| its trial copy | read-write, at the same path (on Windows `C:\x` is `/c/x`); a copy that shares git objects with your repository gets its own first |
+| a home of its own | an empty tmpfs, holding the agent's **login** and nothing else: claude's credentials and account (copied from the box home volume, `--box-home`, default `coding-box-home`; its project state left out), opencode's and pi's from the host. Never a session store, a prompt history or a file history — they hold earlier trials' answers. A login token the agent refreshes is written back to the volume |
+| the host's provider config | pi's agent dir without its sessions, opencode's config — copies in the trial directory |
+| the network | an `--internal` network whose only other member is the box's gate. The gate forwards the glass daemon's port, so every model call passes glass and its scan, and for claude runs a proxy limited to its login hosts. Nothing else of the host or the internet is reachable |
+| the environment | what the session sets (glass routing, loopback URLs pointed at the gate) and a login given by env; not the host's own |
+
+The agent is the image's build of it, so both variants run the same one, and claude
+runs under the box's built-in guard. Its version is the image's, not the host's, and
+so is its model catalog: a model id the host's opencode knows may be missing in the
+box's, or reached by another API. `docker run --rm --entrypoint <agent> coding-agent-box
+--version` says which. A path in `--agent-arg` is passed as it is but not mounted: the
+box sees its copy and nothing else. Where the box cannot start — no Docker, no image —
+`glass ab run --box` says what to do and does not start: unlike `--confine`, it names a
+setup you can make, not a platform's limit. Logins:
+
+- **claude** — a login made inside the box once (`coding --claude --box`), or
+  `ANTHROPIC_API_KEY` / `CLAUDE_CODE_OAUTH_TOKEN`.
+- **copilot** — its login lives in the OS keychain, which no container can read: export
+  `COPILOT_GITHUB_TOKEN` (`GH_HOST` too for a GitHub Enterprise host). glass passes it in
+  by name; it never appears on a command line.
+- **opencode**, **pi** — their own login files, from the host.
+
+What differs between platforms is only how the gate reaches glass's daemon on
+127.0.0.1, and glass picks it from the Docker engine, not the OS: a desktop engine
+(Docker Desktop on macOS, Windows or Linux, and in WSL through its integration;
+Rancher Desktop, OrbStack) reaches the host's loopback itself; a native engine (Linux,
+or dockerd inside WSL) does not, so for the run glass forwards the Docker bridge's
+address to the daemon. The agent in the box sees the same either way. `--box` and `--confine` are two
+ways to confine the agent; give one.
 
 ### One server, two weights
 
@@ -224,8 +268,10 @@ Means are per trial, latencies over calls. `--json` has the same per variant plu
 and every trial; `--csv` is one row per trial.
 
 !!! warning "What the numbers do not say"
-    - **Quality is your check, nothing else.** glass has no LLM judge and does not read
-      the answers. A check that passes too easily makes every variant look good.
+    - **Quality is your check, nothing else.** glass does not read the answers. The
+      check can be a test, or a script that has a model grade the answer against a
+      reference (run it outside glass, or the reference passes through the daemon). A
+      check that passes too easily makes every variant look good.
     - **Few trials are noisy.** With three rounds, a difference smaller than the ± spread
       is not a difference. Repeat more before concluding.
     - **Latency is measured at glass**, between the agent and the model server: the
@@ -233,6 +279,29 @@ and every trial; `--csv` is one row per trial.
       (that is in wall time).
     - TTFT, tool calls and reasoning tokens are recorded from the release that brought
       `glass ab` on; calls recorded before it read as not measured (—), never as 0.
+
+### While it runs
+
+`glass ui` → **A/B** polls the experiment every few seconds:
+
+- **Progress** — trials done of planned, the mean trial's length, and the time left at
+  that pace.
+- **The running trial** — its step (copy → switch model, with `--before-trial` → agent →
+  check) and how long it has been in it; during the agent run, its model calls so far,
+  output tokens, tokens per second, when the last call finished, and its session.
+- **A bar per trial**, to one scale: the model switch in grey, the agent run in the
+  variant's colour, the check lighter, with each trial's outcome. The running trial
+  grows as it runs; the trials still to come are outlined at the mean trial's length.
+- **Where the time goes** — hints that appear only when the measurements show the cause:
+  slow generation (output tokens per second of call time, below 25, with what shortens
+  it: a quantised GGUF on a local llama.cpp server, a faster endpoint), trials that ran
+  until `--timeout` and the share of the time they took, with a bound from the other
+  runs' median, a `--before-trial` hook or a check taking 15 % or more of the time, and
+  trials whose agent made three times the median number of calls.
+
+`glass ab run` prints the same hints under *where the time goes* at the end, and
+`--json` carries them as `advice`, the running trial as `current` and the pace as
+`progress`.
 
 ### Where it lives
 
@@ -288,5 +357,5 @@ Anything you can vary between two `glass <agent>` runs:
 
 ## Not included
 
-No LLM judge, no significance test, no parallel trials, and no comparison of different
+No built-in judge (a `--check` can call one), no significance test, no parallel trials, and no comparison of different
 agents within one `glass ab` experiment (variants differ in the model only).
