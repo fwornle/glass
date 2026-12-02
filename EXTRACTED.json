@@ -3,15 +3,15 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "94840f3dd4516636850b94bce135b45d456379f8",
+      "sha": "967a0d9ae2a0c773cfd503dd352e355a9f78996c",
       "dirty": false
     },
     "proxy": {
-      "sha": "17893ba4348c9c6ff4e9beb9fd8cbed374eb526d",
+      "sha": "955c1d90da2e8dff43f04688edb278f39f48599d",
       "dirty": false
     }
   },
-  "manifest": "92889e35ffccebf24040c402f3aa900d7f988ad6b5fb70d6803951f93d353e4c",
+  "manifest": "2f99b5714ad5e896a28cfbf97874c9529b25a75a9bee6d0588da23a7deae4a37",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "5e5398b3f9687bdcff003f0e2e93b49687d07d5d53fe540c23c04ec9e9f679e6",
@@ -45,7 +45,7 @@
     "docs/assets/overview.js": "98ecba4bbdbef7fbc9548c2dafc06976403f3318bbff9360d7f618e6bf04cbb1",
     "docs/assets/tabbed-toc.js": "81ed2dba4963b6d10a182ff923b85ccab85fac8b5e19ce461bdf57b0a5c807d9",
     "docs/cluster.md": "f148bfc90215abf8daa32272719da46683712d6afde69cc2fc4379fb41b14358",
-    "docs/comparing-runs.md": "cf73d0bb59580376334db044cfdfe3c073759dd7d7b25c2f9f5c8079429abe6d",
+    "docs/comparing-runs.md": "3f586bf78ce5b196a0d27be3d89a9731011c8cba294533f12009dde34923eed2",
     "docs/connectivity.md": "aff4f234da1706b3ea33569246191249b37271b17ce27275a4a034a58f8d69d2",
     "docs/context-window.md": "9e50526bb32ac5113ff91838fa3b920a448378e0aa3584612d88c837d1939ed3",
     "docs/development.md": "4be929a5cf488f18af3301edf2f512b253b51c2658d97f4f2ddb000420eccee7",
@@ -99,7 +99,7 @@
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
     "docs/models.md": "22380458a858fb30b420b3a7e9a6b66cb99562eac29c88e209d17b8d780c1824",
     "docs/offload.md": "0b7a15aac3988d08da8e8ae6ef53d88cc128effbef1056d522afeb0dfe12494f",
-    "docs/overview.md": "1ad6994d88afaeb903a70a9b61388dc7e2756cbe9905248675a94e0dce9beb22",
+    "docs/overview.md": "35db92ab025e9a6f636bfcdfe1d7050290493b4e0d2944bca5ce3572b5719d1d",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
     "docs/puml/_standard-style.puml": "c0d793f8dbcbf305650674089ee9df0e3298e136ea29d10bab588cdddbba5c8f",
     "docs/puml/glass-ab-isolation.puml": "4dd4f26258e2e49ba577e4fbd1a8dc50a51e4c97a5f71fda08aed31b86f93867",
@@ -123,7 +123,7 @@
     "lib/cost/copilot-pricing.mjs": "9459a0a9609ef0dc001386d7126c7b48e1084efaa5da1c149b98ffacd5d88d97",
     "lib/experiments/timeline-read.mjs": "5b4737732cd1323aa2c478f03cdabf4e20547af7cef8eb85484a6a05ba91eddd",
     "lib/features/vendor/js-yaml.cjs": "c738b0020702aa631abd8de23a902a3079d99d3060e44166955cb51f570881c4",
-    "lib/glass/ab-cli.mjs": "9d594e87b61d4b243384db6358c3110a1c76847a42a1444ea136fa50bbee11a5",
+    "lib/glass/ab-cli.mjs": "22528847f1b10fac8fa081a77208fcde17912cc02bc81f36eda66c1e5fa392d2",
     "lib/glass/ab-confine.mjs": "3020a611d15590dffc76d266343e051b7a7e899320ab128c48092302b75dd2c3",
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
     "lib/glass/ab.mjs": "357949ba323ee9e1717f90cc54e745093ccf324b66c1f017018a144f5dfd5b86",
@@ -177,7 +177,8 @@
     "lib/presence/hid-idle.mjs": "0a7014a5db3b05f0a18f52c084cef23ede12aff14447f5d44f7d69c99ad9dbf7",
     "lib/proxy/proxy-paths.cjs": "1b308ae87d2d884621d71ec6120a40b87ca8ad4ed1e67d9549e13dbdd36defa9",
     "lib/scope/resolve.cjs": "10226241d0557547ab01f7a1fe3a570a413eb4740e28aed2d225f5f5d12f4364",
-    "lib/sealed-box/box.mjs": "4ee4bfde8a2636a835ad7caa39c0f76da174f6c61ec25273a965609edf8294e4",
+    "lib/sealed-box/box.mjs": "77e523510b805fdf08b03e76be7beac337495e292856e7244228d81486b74e70",
+    "lib/sealed-box/engine.mjs": "ad82b4d8d936d6e91da70304319ac0da9a47ae8929de640fc6a7c602e51aa739",
     "lib/sealed-box/mcp-relay.mjs": "206ed00cce1ca1f243c3dec3094ade57a4ac287a471989b446a4b485c8ce0f04",
     "lib/sealed-box/stage.mjs": "1c1416ae9d9dc4d04fdbc81cc45479da561419527e91c7a8c0c3ae66949b0efa",
     "lib/statusline/browser-tab.mjs": "f117f36df1c45c98eba8b67053068bb89a56834fa34e744c7a48af3569c54739",
@@ -189,7 +190,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "8917e60a12a8db5913bedfd54573487d8aefa39c359865667d1698db71a9f6e4",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "b0b665cf1674bc837f06c328c45e9900d72cf70f536ba57699a66479abc014fc",
+    "package.json": "0d322af281fe8dae1c2c0ae9e21e75c19b52610a6c2fa1fafee3e8cc8a8bb31e",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -234,7 +235,7 @@
     "tests/network.test.mjs": "86ccf81c267ed708c3c576b89353a95acb6d5e0ed8e15e03a01199f05e654601",
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/routing.test.mjs": "6678210cbd484bc7c78165638e1b986f6fcc3980ed2b513926999525e29898b6",
-    "tests/sealed-box.test.mjs": "a1be2e5f138c1a364d7e595591992bdbae8e8e1ef31cb6052f00aad8fad0cec5",
+    "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/statusline.test.mjs": "964f662fbbb64cdbd18a52a49b558264b8de9b580b615807c6cd5b18ff55a27c",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "ui/assets/CostTab-B3vezGsK.js": "bd0385c9ba12d0ed9d9ed1dd30a51a7eda9a0b029e1832cce11b873833a58be5",
