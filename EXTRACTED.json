@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "a996c644ece1799390fb84016cfc66405f02b620",
+      "sha": "efac6c5eacc655be17ebfccb5fb6946f3216545d",
       "dirty": false
     },
     "proxy": {
@@ -97,7 +97,7 @@
     "docs/index.md": "ad7afe63cf25578ecf684f8a5f4164165dfedc3fad3ccdb6bed00ff338c0afaa",
     "docs/job-classes-overview.md": "2ae32fb5f05580d5bdd765ed8db611e3048f5eb44d69581a0b3ba15b7e84cfd1",
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
-    "docs/models.md": "22380458a858fb30b420b3a7e9a6b66cb99562eac29c88e209d17b8d780c1824",
+    "docs/models.md": "c07f9d764f4a27789a06e122e283a25a2e8b489536d004755d3db916b1f79cce",
     "docs/offload.md": "0b7a15aac3988d08da8e8ae6ef53d88cc128effbef1056d522afeb0dfe12494f",
     "docs/overview.md": "35db92ab025e9a6f636bfcdfe1d7050290493b4e0d2944bca5ce3572b5719d1d",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
@@ -190,7 +190,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "8917e60a12a8db5913bedfd54573487d8aefa39c359865667d1698db71a9f6e4",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "a2e4aab4088bbc734a26d66cf216c7a1c6e23fd60ac401688498eec530a1db10",
+    "package.json": "0d850f51c85d9a4feb5553e7ed4babf350894c05e15aac54e77ecdc6f453bc7e",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
