@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "e8f58ec38834acd004b8078310fc79e30556e915",
+      "sha": "a996c644ece1799390fb84016cfc66405f02b620",
       "dirty": false
     },
     "proxy": {
@@ -148,7 +148,7 @@
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
-    "lib/glass/ui-api.mjs": "a7c2f81639c190c7571618da4786d0f55141b5ae23414ff91a73536f34cb3e0f",
+    "lib/glass/ui-api.mjs": "a3b894da88c29425996cd5a64d60293a411239840277bbd56744360879e5229f",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
     "lib/glass/wiring.mjs": "9ac64ba4eeaa61fe81b2e93639327dc3973b3798fff7d9ad785fab1ef261e3ac",
     "lib/history/paths.cjs": "7bd86f1bdcf66b91fff2151eded041b011ed3e312df0285819641ebd7373bcbe",
@@ -226,7 +226,7 @@
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
     "tests/cluster.test.mjs": "db626c5cd2514eafcbb10d5a27cc39a87fc9e2fe3318d691b44d21548fd9d384",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "7ccfdda8eb33d2cccdd50518375dc3ab8e230707368cbc505a5318da6e9cb613",
+    "tests/combined.test.mjs": "4156bc1fb69fc5bb91b9f02902abcf1372e92c2487b5fce9412ca4119750b61b",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "f98bcfa1e4ff20b38fa5460363416f917fafa72d5c73f2f2caebb3c7114e9135",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
@@ -238,16 +238,16 @@
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-B3vezGsK.js": "bd0385c9ba12d0ed9d9ed1dd30a51a7eda9a0b029e1832cce11b873833a58be5",
-    "ui/assets/JobClassesTab-DCQ8zxxR.js": "be4a0ae60b096c9113238c36d4573fa2174163dd431729a962fece126aa54ab6",
-    "ui/assets/TrialsTab-G1SZmGPX.js": "02505484eec753b2b8792c440e64b8b5ba31e0d0b61aa5f92fda78dfeeef7224",
+    "ui/assets/CostTab-Cg85nNAw.js": "33680688de4eefa3185d1a4e3d38c1f33db63169ab33b2bd16c85fdaf58a3db2",
+    "ui/assets/JobClassesTab-CUOQEEoe.js": "858f6444b7e7f7b102ba698edbe4aa5f5bbad01521a57cabbec85278cafad602",
+    "ui/assets/TrialsTab-MlEneocS.js": "2a6d2486495c02975b58ca582f8c40e49411d146a3c728ef5c46ded3cfa71f72",
     "ui/assets/index-D2o5w62r.css": "cf0d6746a525e3d4c2e13aafc295bb4a48599dbae52c50c891f29b1bf2ab5526",
-    "ui/assets/index-DbU9sT4x.js": "c084d78636b05fd171004f184d05d51a583e593d6d98767473348cdc5c9e7875",
+    "ui/assets/index-DoCyCzBo.js": "52894784c673ea2047f22070c797971f41deeb70692b47d3b5446216255c9f0a",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "ad859dd0b7b4a27d22d08f1bfa69d922811c9ae63ec5b3b78afb1693b611a556"
+    "ui/index.html": "ca9e1fec9c14c46f33b36f876beed4b9bc2d88f1a023b5180e87e0e2bec87d67"
   }
 }
