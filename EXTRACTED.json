@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "967a0d9ae2a0c773cfd503dd352e355a9f78996c",
+      "sha": "e8f58ec38834acd004b8078310fc79e30556e915",
       "dirty": false
     },
     "proxy": {
@@ -114,7 +114,7 @@
     "docs/puml/interception-sequence.puml": "fb5b5f14b619f372420e54b05a75cc895fe4cfe4429993f320f4f9e583625b6d",
     "docs/puml/release-pipeline.puml": "51782d7d8cb66d8a5087d279b50a4a8e472cc083289e1dadec0f3fd88b4e71a1",
     "docs/reference.md": "a3432143f86b6c1f5b2160dc0192d172703b1e99bbcaf27e8beb93174e7a31a2",
-    "docs/status-line.md": "a80b8dd70c602f1f3cee2d12b11ca42443917793edafcf55327cfee545e7fe2a",
+    "docs/status-line.md": "51c585d1b05494040af59642ab55e0255842e1bb3cd1c95502c18e32402d4290",
     "docs/token-usage.md": "bd6841820bcb6ac782ce5dca60ab554c2f36a159c5c57fbca8828844fd50d4e5",
     "docs/troubleshooting.md": "8457cde03760ee59d542e0c2413bd736bf92e51cfcb7a9c1cb1584752e82c576",
     "docs/tutorial-job-classes.md": "e6fbde84bd95ea5bcc14d987786a5ff5c52c6b345e0ce00866b94a9c419cf66f",
@@ -146,7 +146,7 @@
     "lib/glass/pi-relay-extension.mjs": "ed8b47a64b63533bc071afc5ca25ea99433aee6168bbd63a9600070eaddde33c",
     "lib/glass/routing.mjs": "203afeda5cff8f3d598cd6dbc06549e64543bc84e66bac364bdff3a5e54c9bf1",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
-    "lib/glass/statusline.mjs": "2cf31ea576a209a27fa4c72f5b0587b126275f78f0b6fbbb0399a8c7f5cf7c64",
+    "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
     "lib/glass/ui-api.mjs": "a7c2f81639c190c7571618da4786d0f55141b5ae23414ff91a73536f34cb3e0f",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
@@ -190,7 +190,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "8917e60a12a8db5913bedfd54573487d8aefa39c359865667d1698db71a9f6e4",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "0d322af281fe8dae1c2c0ae9e21e75c19b52610a6c2fa1fafee3e8cc8a8bb31e",
+    "package.json": "a2e4aab4088bbc734a26d66cf216c7a1c6e23fd60ac401688498eec530a1db10",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -236,7 +236,7 @@
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/routing.test.mjs": "6678210cbd484bc7c78165638e1b986f6fcc3980ed2b513926999525e29898b6",
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
-    "tests/statusline.test.mjs": "964f662fbbb64cdbd18a52a49b558264b8de9b580b615807c6cd5b18ff55a27c",
+    "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "ui/assets/CostTab-B3vezGsK.js": "bd0385c9ba12d0ed9d9ed1dd30a51a7eda9a0b029e1832cce11b873833a58be5",
     "ui/assets/JobClassesTab-DCQ8zxxR.js": "be4a0ae60b096c9113238c36d4573fa2174163dd431729a962fece126aa54ab6",
