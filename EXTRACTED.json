@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "e24c08245fd5b34be5f7b6c5fe631c79115aa475",
+      "sha": "447c5f42bb3710b41d6714e23b486c88cca08442",
       "dirty": false
     },
     "proxy": {
@@ -11,7 +11,7 @@
       "dirty": false
     }
   },
-  "manifest": "2f99b5714ad5e896a28cfbf97874c9529b25a75a9bee6d0588da23a7deae4a37",
+  "manifest": "02dac098c8fafd333d4376fad41b6e9ebaf0d3db2f2e94792724833bd5fa55ee",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "5e5398b3f9687bdcff003f0e2e93b49687d07d5d53fe540c23c04ec9e9f679e6",
@@ -97,7 +97,7 @@
     "docs/index.md": "ad7afe63cf25578ecf684f8a5f4164165dfedc3fad3ccdb6bed00ff338c0afaa",
     "docs/job-classes-overview.md": "2ae32fb5f05580d5bdd765ed8db611e3048f5eb44d69581a0b3ba15b7e84cfd1",
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
-    "docs/models.md": "c07f9d764f4a27789a06e122e283a25a2e8b489536d004755d3db916b1f79cce",
+    "docs/models.md": "60f03513298aece2a59427d7b8b787d49cd1ba18916400615acda8af8134c465",
     "docs/offload.md": "0b7a15aac3988d08da8e8ae6ef53d88cc128effbef1056d522afeb0dfe12494f",
     "docs/overview.md": "35db92ab025e9a6f636bfcdfe1d7050290493b4e0d2944bca5ce3572b5719d1d",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
@@ -144,7 +144,7 @@
     "lib/glass/offload-store.mjs": "2f62b71e12132f01e3ad500f9dffce8da1547a3b67942240808a347d8fedd1b1",
     "lib/glass/open-url.mjs": "8045ef1dc766e395849189636d0b79d5ff90831fc4da6aeefb1493a33bdbcdd2",
     "lib/glass/pi-relay-extension.mjs": "ed8b47a64b63533bc071afc5ca25ea99433aee6168bbd63a9600070eaddde33c",
-    "lib/glass/release-notes.mjs": "dd7b130f39d7777fe7905e85420f94924517a827686f71daaeff3475bc0d835e",
+    "lib/glass/release-notes.mjs": "57ffe01cfad3c61de01dc09a660752bc8fc2ed811db10295e0a616e44fb6e15b",
     "lib/glass/routing.mjs": "203afeda5cff8f3d598cd6dbc06549e64543bc84e66bac364bdff3a5e54c9bf1",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
@@ -177,6 +177,7 @@
     "lib/paths/index.mjs": "1d04dc77ffe39e4617b6f1501a71f43cc98d407da791625949ca281534f6ed0a",
     "lib/presence/hid-idle.mjs": "0a7014a5db3b05f0a18f52c084cef23ede12aff14447f5d44f7d69c99ad9dbf7",
     "lib/proxy/proxy-paths.cjs": "1b308ae87d2d884621d71ec6120a40b87ca8ad4ed1e67d9549e13dbdd36defa9",
+    "lib/release/release-notes.mjs": "b1c980ac01c52624c0475ea171492ae6d0b95b9e05accd955c3ca522b7fd617c",
     "lib/scope/resolve.cjs": "10226241d0557547ab01f7a1fe3a570a413eb4740e28aed2d225f5f5d12f4364",
     "lib/sealed-box/box.mjs": "77e523510b805fdf08b03e76be7beac337495e292856e7244228d81486b74e70",
     "lib/sealed-box/engine.mjs": "ad82b4d8d936d6e91da70304319ac0da9a47ae8929de640fc6a7c602e51aa739",
@@ -191,7 +192,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "8917e60a12a8db5913bedfd54573487d8aefa39c359865667d1698db71a9f6e4",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "b5d71ede3d2df13962cd7f198a3bb9cce0456a0ebfbcc0ce25efa3dd4d43ca8c",
+    "package.json": "12f6af1ad7cfae80fd1f42becb012e021cd1ccbf77e12fb85567f431dd127d30",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -240,25 +241,34 @@
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-Cg85nNAw.js": "33680688de4eefa3185d1a4e3d38c1f33db63169ab33b2bd16c85fdaf58a3db2",
-    "ui/assets/JobClassesTab-CUOQEEoe.js": "858f6444b7e7f7b102ba698edbe4aa5f5bbad01521a57cabbec85278cafad602",
-    "ui/assets/TrialsTab-MlEneocS.js": "2a6d2486495c02975b58ca582f8c40e49411d146a3c728ef5c46ded3cfa71f72",
+    "ui/assets/CostTab-DifnZyCZ.js": "c2c7dc95835dfd8a64e96cc6347ca5866b52be4abf9f05b9efa7864ed90a081f",
+    "ui/assets/JobClassesTab-BaxWuyWC.js": "822c6aefb109173945e908e355edd4c304304a97bf7c9d7214cfc78e4b6c369d",
+    "ui/assets/TrialsTab-CGf7WAtz.js": "2e96622900a24aa9915c98ddb99db44003e1777e6e17d80925cb6d5105cd932c",
+    "ui/assets/index-BJB854Ua.js": "2c2d80343a83fe50ef369000915c3c9580aa75cda01464e25d6693e91d7945c4",
     "ui/assets/index-D2o5w62r.css": "cf0d6746a525e3d4c2e13aafc295bb4a48599dbae52c50c891f29b1bf2ab5526",
-    "ui/assets/index-DoCyCzBo.js": "52894784c673ea2047f22070c797971f41deeb70692b47d3b5446216255c9f0a",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "ca9e1fec9c14c46f33b36f876beed4b9bc2d88f1a023b5180e87e0e2bec87d67"
+    "ui/index.html": "bfe12e9a8018fecf7a965a8abc87a35420a30625b04616853e48d428a0df3507"
   },
   "release": {
-    "version": "0.1.109",
+    "version": "0.1.110",
     "since": {
-      "version": "0.1.108",
-      "coding": "efac6c5eacc655be17ebfccb5fb6946f3216545d"
+      "version": "0.1.109",
+      "coding": "e24c08245fd5b34be5f7b6c5fe631c79115aa475"
     },
-    "summary": "release notes for each release, and glass release-notes",
-    "changes": []
+    "summary": "the Models page shows hidden accounts",
+    "changes": [
+      {
+        "title": "coding release-notes: the newest releases' notes, shared with glass",
+        "ref": "fwornle/coding#69"
+      },
+      {
+        "title": "feat(glass): Models page shows hidden accounts and opens the Accounts dialog",
+        "ref": "fwornle/coding#71"
+      }
+    ]
   }
 }
