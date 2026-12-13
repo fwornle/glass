@@ -71,6 +71,7 @@ export const BAND_ORDER = ['small', 'medium', 'high'];
 export const SKIP = Object.freeze({
   DISABLED: 'classifier disabled',
   NOT_FROM_CALLER: 'route declares a fixed band',
+  BACKGROUND: 'background job: its band is a deliberate choice',
   ALREADY_LOWEST: 'declared band is already the lowest',
   MID_LOOP: 'turn is inside a tool loop',
   TOO_LARGE: 'request body is larger than the eligibility threshold',
@@ -113,8 +114,14 @@ export const SKIP = Object.freeze({
  * @param {number} input.maxBytes     eligibility ceiling on total message bytes
  * @returns {{eligible: boolean, reason: string}}
  */
-export function classifierEligibility({ bandSource, declaredBand, messages, maxBytes = 20000 }) {
+export function classifierEligibility({ bandSource, declaredBand, messages, maxBytes = 20000, routeClass = '' }) {
   const no = (reason) => ({ eligible: false, reason });
+
+  // A background service that hands its band over (bg-okm-*: OKM's own
+  // fast / standard / premium settings) chose it as deliberately as one whose
+  // route pins it. The classifier is for foreground turns, where the band is a
+  // default nobody picked for this prompt.
+  if (routeClass === 'background') return no(SKIP.BACKGROUND);
 
   // Only routes that delegate the band. resolveRoute reports that as either
   // 'caller' (the caller supplied one) or a string starting 'defaults.' (it
@@ -236,12 +243,13 @@ export async function classifyRequest({
   maxBytes = 20000,
   allowedBands = ['small'],
   verdictFn = null,
+  routeClass = '',
 }) {
   const unchanged = (detail) => ({ band: declaredBand, changed: false, source: '', detail });
 
   if (!enabled) return unchanged(SKIP.DISABLED);
 
-  const gate = classifierEligibility({ bandSource, declaredBand, messages, maxBytes });
+  const gate = classifierEligibility({ bandSource, declaredBand, messages, maxBytes, routeClass });
   if (!gate.eligible) return unchanged(gate.reason);
 
   const text = lastUserText(messages);
