@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "01405710b82018cc5d5dac31d28d0b68d66f9f2d",
+      "sha": "02a23a7c9ce93e91a1a22413ffe95df927bf680d",
       "dirty": false
     },
     "proxy": {
@@ -122,9 +122,9 @@
     "docs/token-usage.md": "bd6841820bcb6ac782ce5dca60ab554c2f36a159c5c57fbca8828844fd50d4e5",
     "docs/troubleshooting.md": "8457cde03760ee59d542e0c2413bd736bf92e51cfcb7a9c1cb1584752e82c576",
     "docs/tutorial-job-classes.md": "e6fbde84bd95ea5bcc14d987786a5ff5c52c6b345e0ce00866b94a9c419cf66f",
-    "lib/align/apply.mjs": "b9ef958c8294562b99b07bc257d2084cd18c643a68250fdbd41ad751c098e67a",
-    "lib/align/changesets.mjs": "e74fa9f70c715e6dbb9254c66b923dc29210dbc1cf341ac5c56306baa9a19c77",
-    "lib/align/check.mjs": "e2946f494dc28fec77f23495491b684245e4c8e2189d20e1c402a0f971367671",
+    "lib/align/apply.mjs": "37a6d2c3cd16d57a0acd2dda60a57c6cca42772b52651fb7cd26844d48ce1a12",
+    "lib/align/changesets.mjs": "4c5050bca2be1e46ebded4b0e018db1912b6aecb05ca6ad59c4038da8939efb7",
+    "lib/align/check.mjs": "0005f0643a46efa8688a315109c30371aa7ba8d7fcc898b5444e5c54ae6cd82f",
     "lib/align/cli.mjs": "39fb7035a6dfa05f0cec60dfb5ab302aaa37d3750b93b3dfd604aeaf8ab71996",
     "lib/align/config.mjs": "59081b418788b44ae59babd29a9f6f99117713937fd01eca1d01102dd3560e56",
     "lib/align/doctor.mjs": "80aa95e2dda32976f82d51c2d00c5477eedc726bf3b485fbd8ca92a7f0da8f54",
@@ -135,7 +135,7 @@
     "lib/align/retrieve.mjs": "315f40800e0583d827bf13b583f7cad6901d5414ce110721ebfbafe9fc75e4c7",
     "lib/align/review-store.mjs": "a14a82ca0f1d8fc927aa036e15699f22220cf858394754becaaed5a3c80ad737",
     "lib/align/snapshot.mjs": "2fdf60170506196f7d526f0560ac3b1756abc8fe83fb35692ad17f0ec29f9005",
-    "lib/align/ui-server.mjs": "ffd3d172711f8faa4d07e5fe3fbdc2257288e4ced6b0aee1340a775f265d880c",
+    "lib/align/ui-server.mjs": "22c58a981fed3a17009b7ffa9c0b11d194d40c502ad6b323d1e7c759dcef6d77",
     "lib/attribution/repo-router.mjs": "4cf80c35c8fee940f7f06da918b68b90f6d120768959f8de8c52ec76239e7439",
     "lib/cost/billing-rules.mjs": "f262b9b2f0d4ebd7e17a0227b6c130eb3278f2901dc9196290209bf8cdaf7636",
     "lib/cost/copilot-pricing.mjs": "9459a0a9609ef0dc001386d7126c7b48e1084efaa5da1c149b98ffacd5d88d97",
@@ -323,6 +323,10 @@
       {
         "title": "chore(glass): 0.1.112 — glass align (source alignment)",
         "ref": "coding@ace3e3483"
+      },
+      {
+        "title": "fix(align): review fixes from rapid-toolkit #169 (align 0.1.1)",
+        "ref": "coding@02a23a7c9"
       }
     ]
   }
