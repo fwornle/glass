@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "02a23a7c9ce93e91a1a22413ffe95df927bf680d",
+      "sha": "5556c66f9ff438739e86a5b380c1b11c7d0ac263",
       "dirty": false
     },
     "proxy": {
@@ -211,7 +211,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "e09434fd69285e47c3c5cc9abebab09a862218cacf427a682f09612d5286aa85",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "2a1c76c51ece38e6923000fe3181e8440a8beb72fb831778038481a7c2d61f35",
+    "package.json": "e8eeddc19443f1d2cf137c4807168417df37581cbd9cc8cf2c9ef1ad5a3d0ddd",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -273,7 +273,7 @@
     "ui/index.html": "72c7f85ec86e962afca95f098dbb14ce64da52a31aca3e86ffcbdea56f825181"
   },
   "release": {
-    "version": "0.1.112",
+    "version": "0.1.113",
     "since": {
       "version": "0.1.111",
       "coding": "2f42b8289fe5aea447c7d8ef1b72135288def988",
@@ -327,6 +327,10 @@
       {
         "title": "fix(align): review fixes from rapid-toolkit #169 (align 0.1.1)",
         "ref": "coding@02a23a7c9"
+      },
+      {
+        "title": "chore(glass): 0.1.113 — align review fixes",
+        "ref": "coding@5556c66f9"
       }
     ]
   }
