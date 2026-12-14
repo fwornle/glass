@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "5556c66f9ff438739e86a5b380c1b11c7d0ac263",
+      "sha": "9f72fa97463cbd3943404ff0d9df8f8185bbb6c2",
       "dirty": false
     },
     "proxy": {
@@ -11,7 +11,7 @@
       "dirty": false
     }
   },
-  "manifest": "038d83a2e6537e3cdc838851ed51d081fba69e06982e85bc15e9883bbcdad7dc",
+  "manifest": "789b137868abb1b949d2956a1a55ea80e16299b2a6cc7b06fa6dc2d09f1d6597",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "5e5398b3f9687bdcff003f0e2e93b49687d07d5d53fe540c23c04ec9e9f679e6",
@@ -20,7 +20,7 @@
     ".gitignore": "ffad799ea223e3aac2d8640e2098393517995bbd0415c9cfabf49ad05c038901",
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
-    "README.md": "f059944a658d7b91f768ac315aff0a16aa1aa11fe7e4a066ef170cbe8f683a13",
+    "README.md": "f7c44ae2fdc67fd176ea5ba4a0977b589c4833bda860e04c807fab717930bc01",
     "align-ui/assets/index-BlRlA4aP.js": "ae74d57f6050a286b79d20451d5e83dc50a7831ecc95680e7f377658a307bb97",
     "align-ui/assets/index-CiFItPzK.css": "ed00c9877c45f3ddd39d6cdb0475115cd57f4dd69d210c6bc5dbfb5df824dec8",
     "align-ui/index.html": "5d6e24bedd3601104c1d2ea8ee51a7e0d82a9f0ff2ce93d10b208979e8a0c269",
@@ -42,7 +42,7 @@
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
     "docs/_tiers/token-usage.deep.md": "ec689f9b713d67113c3ea08645fce1a6e133282de1df8eb17c8685863e30570c",
     "docs/_tiers/troubleshooting.deep.md": "d993228d4abe35ea0d34f47f99d2aa8bd7f233cdefa4154c7a4e404f7aa90b5a",
-    "docs/align.md": "0fbe5069fb31361b9314233a53a60c3f7941f89294aa1ddb79c15641aba4f011",
+    "docs/align.md": "5e42d7fb15a66b0651ffdc8ce8f39c76e59fa50a6ab9b011b24bebd2a47a9353",
     "docs/architecture.md": "94467aa82e03cfbba07b4f0e0c9b567b2590277db3af829a5b54d109e7f6623a",
     "docs/assets/header-decks.js": "4a9750e99062ab17df023638cddb9b62b97b43e98fb8b79f3de7d4dbe572fe11",
     "docs/assets/overview.css": "b46ee1bc44946d483aee1bfe81825194a42b343c9020d63f6737d287b098838c",
@@ -145,7 +145,7 @@
     "lib/glass/ab-confine.mjs": "3020a611d15590dffc76d266343e051b7a7e899320ab128c48092302b75dd2c3",
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
     "lib/glass/ab.mjs": "357949ba323ee9e1717f90cc54e745093ccf324b66c1f017018a144f5dfd5b86",
-    "lib/glass/cli.mjs": "7dbe1dad23556d9eccd84d9af40966c200b65f8da9b0058a4f53151684d990b5",
+    "lib/glass/cli.mjs": "6b35c96324994078365e8eb86b4cab7299ad96e8a335adab94b2425ca41fd9d9",
     "lib/glass/client.mjs": "36cb784d4b55cdff379cbffffb86b9a53e0d1a9706564abc8ee78f4b03a1a75c",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
@@ -164,6 +164,7 @@
     "lib/glass/pi-relay-extension.mjs": "ed8b47a64b63533bc071afc5ca25ea99433aee6168bbd63a9600070eaddde33c",
     "lib/glass/release-notes.mjs": "57ffe01cfad3c61de01dc09a660752bc8fc2ed811db10295e0a616e44fb6e15b",
     "lib/glass/routing.mjs": "203afeda5cff8f3d598cd6dbc06549e64543bc84e66bac364bdff3a5e54c9bf1",
+    "lib/glass/skills.mjs": "64f3f03d55406d4f2bf20c25fb07defbfda4643f302955739da32bc0132c0720",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
@@ -211,7 +212,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "e09434fd69285e47c3c5cc9abebab09a862218cacf427a682f09612d5286aa85",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "e8eeddc19443f1d2cf137c4807168417df37581cbd9cc8cf2c9ef1ad5a3d0ddd",
+    "package.json": "e0800312b9eb3b88ee4fd5cae8bbdd012ce4f405f9d3ab097e33021a81fc19e8",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -241,6 +242,7 @@
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
     "proxy/proxy-bridge/usage-api.mjs": "62a73df7af8f02433e4cf4a3fa370ca557ad6bcb6253dd38b80b1b550b1e60f0",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
+    "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
     "tests/ab-leak.test.mjs": "2de6e9d071ae1ec2b10b6b2a668ae1e64d54595a784fed0d3479dbfa8b5f7e58",
     "tests/ab.test.mjs": "78ecb5e2a67cc6aa8219f84e59b9a731b172cd27cada42d8d013044bd9ecf3e5",
     "tests/agent-mouse.test.mjs": "5983f113735275500795f6929056d74107ebc15d7faa6638c80a0d47ab32171c",
@@ -258,6 +260,7 @@
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
     "tests/routing.test.mjs": "6678210cbd484bc7c78165638e1b986f6fcc3980ed2b513926999525e29898b6",
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
+    "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "ui/assets/CostTab-D9UM57Uy.js": "d8bf83a7e9c9fa0ee59dc20dcb3c01ec0560d68a112ec8e59a762343450527c2",
@@ -273,64 +276,16 @@
     "ui/index.html": "72c7f85ec86e962afca95f098dbb14ce64da52a31aca3e86ffcbdea56f825181"
   },
   "release": {
-    "version": "0.1.113",
+    "version": "0.1.114",
     "since": {
-      "version": "0.1.111",
-      "coding": "2f42b8289fe5aea447c7d8ef1b72135288def988",
-      "proxy": "c6a915edca54b7e2d972a232735bc6dde11029ae"
+      "version": "0.1.113",
+      "coding": "5556c66f9ff438739e86a5b380c1b11c7d0ac263",
+      "proxy": "27d9638f8dc847f796f5b4c42a5c6cf08dc74bc5"
     },
     "changes": [
       {
-        "title": "fix(glass): release notes list work merged without a PR, and the proxy's",
-        "ref": "fwornle/coding#80"
-      },
-      {
-        "title": "feat(align): source alignment A1 — compare Confluence, packs and code",
-        "ref": "coding@620036c4c"
-      },
-      {
-        "title": "feat(align): A2 — findings as source-edit changesets, reviewed in the Changes view",
-        "ref": "coding@3a0b08a32"
-      },
-      {
-        "title": "feat(align): A3 — align apply carries out accepted findings; config button",
-        "ref": "coding@a9b8f7faa"
-      },
-      {
-        "title": "feat(align): A4 — incremental re-checks, precision from accept/reject, Align chip",
-        "ref": "coding@6be734300"
-      },
-      {
-        "title": "feat(align): A5 — standalone package (manifest, extractor, install check), align doctor",
-        "ref": "coding@4fe2d7268"
-      },
-      {
-        "title": "feat(align): finding identity across runs; submit withdraws resolved findings",
-        "ref": "coding@20c554113"
-      },
-      {
-        "title": "feat(align): align ui — the review page, against a KB or a local review store",
-        "ref": "coding@38bbb06a4"
-      },
-      {
-        "title": "feat(align): coding and glass integration",
-        "ref": "coding@00ef8a7eb"
-      },
-      {
-        "title": "docs(align): Source Alignment page; curation covers source edits, withdraw, the Align chip; deck and glass reference; km-core 0.2.5",
-        "ref": "coding@d6e13613e"
-      },
-      {
-        "title": "chore(glass): 0.1.112 — glass align (source alignment)",
-        "ref": "coding@ace3e3483"
-      },
-      {
-        "title": "fix(align): review fixes from rapid-toolkit #169 (align 0.1.1)",
-        "ref": "coding@02a23a7c9"
-      },
-      {
-        "title": "chore(glass): 0.1.113 — align review fixes",
-        "ref": "coding@5556c66f9"
+        "title": "feat(glass): ship the align skill (glass skills) and the align review page — 0.1.114",
+        "ref": "coding@0ab305e40"
       }
     ]
   }
