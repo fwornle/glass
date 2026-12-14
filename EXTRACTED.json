@@ -3,15 +3,15 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "2f42b8289fe5aea447c7d8ef1b72135288def988",
+      "sha": "01405710b82018cc5d5dac31d28d0b68d66f9f2d",
       "dirty": false
     },
     "proxy": {
-      "sha": "c6a915edca54b7e2d972a232735bc6dde11029ae",
+      "sha": "27d9638f8dc847f796f5b4c42a5c6cf08dc74bc5",
       "dirty": false
     }
   },
-  "manifest": "02dac098c8fafd333d4376fad41b6e9ebaf0d3db2f2e94792724833bd5fa55ee",
+  "manifest": "038d83a2e6537e3cdc838851ed51d081fba69e06982e85bc15e9883bbcdad7dc",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "5e5398b3f9687bdcff003f0e2e93b49687d07d5d53fe540c23c04ec9e9f679e6",
@@ -20,7 +20,10 @@
     ".gitignore": "ffad799ea223e3aac2d8640e2098393517995bbd0415c9cfabf49ad05c038901",
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
-    "README.md": "ba2a76376bddd450dd5862795160d8dcb70938cd7635a3b5ceae5da5dfa7be3e",
+    "README.md": "f059944a658d7b91f768ac315aff0a16aa1aa11fe7e4a066ef170cbe8f683a13",
+    "align-ui/assets/index-BlRlA4aP.js": "ae74d57f6050a286b79d20451d5e83dc50a7831ecc95680e7f377658a307bb97",
+    "align-ui/assets/index-CiFItPzK.css": "ed00c9877c45f3ddd39d6cdb0475115cd57f4dd69d210c6bc5dbfb5df824dec8",
+    "align-ui/index.html": "5d6e24bedd3601104c1d2ea8ee51a7e0d82a9f0ff2ce93d10b208979e8a0c269",
     "bin/glass.mjs": "46b6f2865bf9523761abe0c8773d94ddbdc575a228dff4215eedf7bfad9e3dcd",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
     "config/redaction/redaction-patterns.json": "b676f618434a026f7607519e1184c3c80c1e101559be5738e9cc26cf213d9635",
@@ -39,6 +42,7 @@
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
     "docs/_tiers/token-usage.deep.md": "ec689f9b713d67113c3ea08645fce1a6e133282de1df8eb17c8685863e30570c",
     "docs/_tiers/troubleshooting.deep.md": "d993228d4abe35ea0d34f47f99d2aa8bd7f233cdefa4154c7a4e404f7aa90b5a",
+    "docs/align.md": "0fbe5069fb31361b9314233a53a60c3f7941f89294aa1ddb79c15641aba4f011",
     "docs/architecture.md": "94467aa82e03cfbba07b4f0e0c9b567b2590277db3af829a5b54d109e7f6623a",
     "docs/assets/header-decks.js": "4a9750e99062ab17df023638cddb9b62b97b43e98fb8b79f3de7d4dbe572fe11",
     "docs/assets/overview.css": "b46ee1bc44946d483aee1bfe81825194a42b343c9020d63f6737d287b098838c",
@@ -113,11 +117,25 @@
     "docs/puml/glass-value-map.puml": "5cf1b7c3994de8d9b839c3ae3b328b9a940ad6c8075ad12f0d125796e641d3bb",
     "docs/puml/interception-sequence.puml": "fb5b5f14b619f372420e54b05a75cc895fe4cfe4429993f320f4f9e583625b6d",
     "docs/puml/release-pipeline.puml": "51782d7d8cb66d8a5087d279b50a4a8e472cc083289e1dadec0f3fd88b4e71a1",
-    "docs/reference.md": "73988cf1ffef459a27d064402198953a373fe1395e2a00d84c70f1e16ca6d3fc",
+    "docs/reference.md": "a2bfcc34c62a38b4a3b3d34b5ac6a10c3e851adf556dfb8bb775daf7d1e4639e",
     "docs/status-line.md": "51c585d1b05494040af59642ab55e0255842e1bb3cd1c95502c18e32402d4290",
     "docs/token-usage.md": "bd6841820bcb6ac782ce5dca60ab554c2f36a159c5c57fbca8828844fd50d4e5",
     "docs/troubleshooting.md": "8457cde03760ee59d542e0c2413bd736bf92e51cfcb7a9c1cb1584752e82c576",
     "docs/tutorial-job-classes.md": "e6fbde84bd95ea5bcc14d987786a5ff5c52c6b345e0ce00866b94a9c419cf66f",
+    "lib/align/apply.mjs": "b9ef958c8294562b99b07bc257d2084cd18c643a68250fdbd41ad751c098e67a",
+    "lib/align/changesets.mjs": "e74fa9f70c715e6dbb9254c66b923dc29210dbc1cf341ac5c56306baa9a19c77",
+    "lib/align/check.mjs": "e2946f494dc28fec77f23495491b684245e4c8e2189d20e1c402a0f971367671",
+    "lib/align/cli.mjs": "39fb7035a6dfa05f0cec60dfb5ab302aaa37d3750b93b3dfd604aeaf8ab71996",
+    "lib/align/config.mjs": "59081b418788b44ae59babd29a9f6f99117713937fd01eca1d01102dd3560e56",
+    "lib/align/doctor.mjs": "80aa95e2dda32976f82d51c2d00c5477eedc726bf3b485fbd8ca92a7f0da8f54",
+    "lib/align/judge.mjs": "b3e0dd22533f5e3d19d744cd84c5766c3286aeaa9dfeda106d3b343ce55ec433",
+    "lib/align/precision.mjs": "4443d7bbde97f3101d0c1cb649feefa277948274c24bc10b570822ff4bdf2305",
+    "lib/align/quotes.mjs": "fc90beee1e3d07c043fe1199676508b53d671efd70504988b3168e9daf69631c",
+    "lib/align/report.mjs": "51b6b7732346235a1d1a0037d72a12881591f265f311b65704734ee4e7fce1d2",
+    "lib/align/retrieve.mjs": "315f40800e0583d827bf13b583f7cad6901d5414ce110721ebfbafe9fc75e4c7",
+    "lib/align/review-store.mjs": "a14a82ca0f1d8fc927aa036e15699f22220cf858394754becaaed5a3c80ad737",
+    "lib/align/snapshot.mjs": "2fdf60170506196f7d526f0560ac3b1756abc8fe83fb35692ad17f0ec29f9005",
+    "lib/align/ui-server.mjs": "ffd3d172711f8faa4d07e5fe3fbdc2257288e4ced6b0aee1340a775f265d880c",
     "lib/attribution/repo-router.mjs": "4cf80c35c8fee940f7f06da918b68b90f6d120768959f8de8c52ec76239e7439",
     "lib/cost/billing-rules.mjs": "f262b9b2f0d4ebd7e17a0227b6c130eb3278f2901dc9196290209bf8cdaf7636",
     "lib/cost/copilot-pricing.mjs": "9459a0a9609ef0dc001386d7126c7b48e1084efaa5da1c149b98ffacd5d88d97",
@@ -127,7 +145,7 @@
     "lib/glass/ab-confine.mjs": "3020a611d15590dffc76d266343e051b7a7e899320ab128c48092302b75dd2c3",
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
     "lib/glass/ab.mjs": "357949ba323ee9e1717f90cc54e745093ccf324b66c1f017018a144f5dfd5b86",
-    "lib/glass/cli.mjs": "82194e61a7d4a913f1cb653ea5cc078dafd8ec8f26d07a5d8d80534f6639d68d",
+    "lib/glass/cli.mjs": "7dbe1dad23556d9eccd84d9af40966c200b65f8da9b0058a4f53151684d990b5",
     "lib/glass/client.mjs": "36cb784d4b55cdff379cbffffb86b9a53e0d1a9706564abc8ee78f4b03a1a75c",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
@@ -156,6 +174,7 @@
     "lib/job-classes/measure.mjs": "5e1ea45c177af3514561464bc7416cb7ce8c78f9c6e0fb670975e61330bcc2bb",
     "lib/job-classes/noise.mjs": "bcfaf7cde9686a0570e49290fd1a79410a6bd5fb25b573f223f3d62b149524f9",
     "lib/job-classes/prompts.mjs": "18e5a1a5b49e103bcc5d4cee1cb25b11ba126f6d89b4c36889a0b8c2c658fdc7",
+    "lib/llm/proxy-complete.mjs": "c8db0b74afe6f59a27fa2f1194cc4c670232ca9ed9d3ef58ba74719878f20f5f",
     "lib/lsl/adapters/claude-subagent-path.mjs": "1bc309a3f9b28a760c8c3af2a1f69cbbaa8d9fcf327d12275d8d405cc32a60df",
     "lib/lsl/adapters/index.mjs": "8940b095716640e667014326210b6dcae6789659da54179a4f3b715f16cc2978",
     "lib/lsl/opencode-dbs.cjs": "3ec5728dcb473a0317aec1402e86ba2402f26c8154a71dc35de6a2405f44a317",
@@ -190,9 +209,9 @@
     "lib/statusline/visible-cell-width.cjs": "ff6a0f08f5deb2320d710645450c902aee209ff772189b5067232fd66a600226",
     "lib/teams/config.cjs": "724aae3dfeb3246aec20679a71566a9406c99d06afbb8f99c51ad026f5b6a5a0",
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
-    "mkdocs.yml": "8917e60a12a8db5913bedfd54573487d8aefa39c359865667d1698db71a9f6e4",
+    "mkdocs.yml": "e09434fd69285e47c3c5cc9abebab09a862218cacf427a682f09612d5286aa85",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "3dbbed522dd238c88196f0615f980d58f58e19d8187b7abbd6340c9c86f9d66c",
+    "package.json": "2a1c76c51ece38e6923000fe3181e8440a8beb72fb831778038481a7c2d61f35",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -254,12 +273,57 @@
     "ui/index.html": "72c7f85ec86e962afca95f098dbb14ce64da52a31aca3e86ffcbdea56f825181"
   },
   "release": {
-    "version": "0.1.111",
+    "version": "0.1.112",
     "since": {
-      "version": "0.1.110",
-      "coding": "447c5f42bb3710b41d6714e23b486c88cca08442"
+      "version": "0.1.111",
+      "coding": "2f42b8289fe5aea447c7d8ef1b72135288def988",
+      "proxy": "c6a915edca54b7e2d972a232735bc6dde11029ae"
     },
-    "summary": "background jobs keep their band; box knowledge relay",
-    "changes": []
+    "changes": [
+      {
+        "title": "fix(glass): release notes list work merged without a PR, and the proxy's",
+        "ref": "fwornle/coding#80"
+      },
+      {
+        "title": "feat(align): source alignment A1 — compare Confluence, packs and code",
+        "ref": "coding@620036c4c"
+      },
+      {
+        "title": "feat(align): A2 — findings as source-edit changesets, reviewed in the Changes view",
+        "ref": "coding@3a0b08a32"
+      },
+      {
+        "title": "feat(align): A3 — align apply carries out accepted findings; config button",
+        "ref": "coding@a9b8f7faa"
+      },
+      {
+        "title": "feat(align): A4 — incremental re-checks, precision from accept/reject, Align chip",
+        "ref": "coding@6be734300"
+      },
+      {
+        "title": "feat(align): A5 — standalone package (manifest, extractor, install check), align doctor",
+        "ref": "coding@4fe2d7268"
+      },
+      {
+        "title": "feat(align): finding identity across runs; submit withdraws resolved findings",
+        "ref": "coding@20c554113"
+      },
+      {
+        "title": "feat(align): align ui — the review page, against a KB or a local review store",
+        "ref": "coding@38bbb06a4"
+      },
+      {
+        "title": "feat(align): coding and glass integration",
+        "ref": "coding@00ef8a7eb"
+      },
+      {
+        "title": "docs(align): Source Alignment page; curation covers source edits, withdraw, the Align chip; deck and glass reference; km-core 0.2.5",
+        "ref": "coding@d6e13613e"
+      },
+      {
+        "title": "chore(glass): 0.1.112 — glass align (source alignment)",
+        "ref": "coding@ace3e3483"
+      }
+    ]
   }
 }
