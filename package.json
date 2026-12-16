@@ -1,6 +1,6 @@
 {
   "name": "glass",
-  "version": "0.1.114",
+  "version": "0.1.115",
   "description": "Token measurement and context-window insight for coding agents",
   "private": true,
   "type": "module",
@@ -10,7 +10,8 @@
   "license": "MIT",
   "homepage": "https://fwornle.github.io/glass/",
   "bin": {
-    "glass": "bin/glass.mjs"
+    "glass": "bin/glass.mjs",
+    "glass-exec": "bin/glass-exec"
   },
   "files": [
     "bin",
