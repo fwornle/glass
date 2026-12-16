@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "55ec77f88049475f4078853bb59581e4cc3b9ee1",
+      "sha": "b07e272994f1c4feb69a9f19c0a346206611efb9",
       "dirty": false
     },
     "proxy": {
@@ -33,16 +33,17 @@
     "docs/_tiers/comparing-runs.deep.md": "6c2198b214b1e4bc04d95ad07de3cfe84392c7b1de8abc476b8928c4ab9fd921",
     "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
     "docs/_tiers/development.deep.md": "ae1a48bf98dee066d1452891b9189d681ea6629679dbd735080e7ae3b684a4dc",
+    "docs/_tiers/gas-city.deep.md": "1236a1d1b70e6e13bac9a6e93f879a8ede76f4f95bebca031da947f5339c1b06",
     "docs/_tiers/getting-started.deep.md": "cc71a8256f4fa31d8053bb691bcf326a2887a2241dd7b0acd4d3792cbe832a6a",
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
     "docs/_tiers/models.deep.md": "f030abb316f8963dedde4c6a367f38f1ffb4cbeaf27fcc89fafe6c28b963ce9f",
     "docs/_tiers/offload.deep.md": "e031b87b8f51cc922a4155449ba7e41ef937fa5a715899c88f47ca6b8c03c733",
     "docs/_tiers/privacy.deep.md": "004ab71742c4f8b54978735cc5abb1403d345a9f6b0940808a04037bce2fcfd1",
-    "docs/_tiers/reference.deep.md": "99ccebc579e79b3d01d6a6b7914c081d2e026b01ab4cf831fc0a2b2de5c2fb36",
+    "docs/_tiers/reference.deep.md": "897813ee750193bb06296060b9f91ab4f4381d921021d05940cea5a432e5b2a7",
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
     "docs/_tiers/token-usage.deep.md": "ec689f9b713d67113c3ea08645fce1a6e133282de1df8eb17c8685863e30570c",
-    "docs/_tiers/troubleshooting.deep.md": "eab83c6dc5ca7b60c19149ad61d47c665a4cd7892d174864b9fe35d35ef69e23",
+    "docs/_tiers/troubleshooting.deep.md": "4daae56e69e6471f0450562a69de991e7768fee7814371581f7f9216f1b33214",
     "docs/align.md": "5e42d7fb15a66b0651ffdc8ce8f39c76e59fa50a6ab9b011b24bebd2a47a9353",
     "docs/architecture.md": "94467aa82e03cfbba07b4f0e0c9b567b2590277db3af829a5b54d109e7f6623a",
     "docs/assets/header-decks.js": "4a9750e99062ab17df023638cddb9b62b97b43e98fb8b79f3de7d4dbe572fe11",
@@ -51,9 +52,10 @@
     "docs/assets/tabbed-toc.js": "8d0eccdf5887f9718766cadd2f89888ddcf925e1dc447ceaeb3dc308ac43da37",
     "docs/cluster.md": "f148bfc90215abf8daa32272719da46683712d6afde69cc2fc4379fb41b14358",
     "docs/comparing-runs.md": "3f586bf78ce5b196a0d27be3d89a9731011c8cba294533f12009dde34923eed2",
-    "docs/connectivity.md": "aff4f234da1706b3ea33569246191249b37271b17ce27275a4a034a58f8d69d2",
+    "docs/connectivity.md": "dde4582527b080f657f6b9c725b9b73d2a7c27ba67798edae9cab222c6b95164",
     "docs/context-window.md": "9e50526bb32ac5113ff91838fa3b920a448378e0aa3584612d88c837d1939ed3",
     "docs/development.md": "4be929a5cf488f18af3301edf2f512b253b51c2658d97f4f2ddb000420eccee7",
+    "docs/gas-city.md": "c78e2150f903742518c2648115f7ec79148c608d53f34043d068db2a691da14e",
     "docs/getting-started.md": "811eaac1f4f0a2aaeb5a7c5ca9aa56b0cbc32f33b3194d28b750cd31f0bf45f2",
     "docs/images/glass-ab-isolation.png": "021e96a5f2d3d18af9a91db201beb19d91a97c55154d8cb1443fa2ee61deb1e6",
     "docs/images/glass-architecture.png": "86b64bd939f0f9c9b61332163caa81cd6aff32e2f102ea4d72d9e2d00144a463",
@@ -61,6 +63,7 @@
     "docs/images/glass-connectivity-paths.png": "879da38d21d1a8dc71ded3a50e71d7c766e554b541b660bc622a6ba442fe9069",
     "docs/images/glass-connectivity-recovery.png": "5f67819557cbc8cd5b1ba858b9257d22ada0f5c7368a5fe37769cb2b13f5cfac",
     "docs/images/glass-copilot-coverage.png": "895bfcc1dc22c6e8dfe447e951ad7e81dfc973740b5f3cc60a9ef61de594267b",
+    "docs/images/glass-exec-launch.png": "314af8d341fa4dc981db3e4c5a78fd14a119c459fbdcdddb9b2134b493f69ddd",
     "docs/images/glass-job-classes-split.png": "18cfa9bdb816cf345d2c63747d629248b979dae847210892fd97106442f89688",
     "docs/images/glass-measurement-flow.png": "e48410f57f014a3f81f226d9c21f613980148194d675d5424c7dbc449b68225b",
     "docs/images/glass-value-map.png": "a215c932c774c8998572277b7ced19a87d91f08d200a515a45bdb4aa824de4ed",
@@ -104,7 +107,7 @@
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
     "docs/models.md": "60f03513298aece2a59427d7b8b787d49cd1ba18916400615acda8af8134c465",
     "docs/offload.md": "0b7a15aac3988d08da8e8ae6ef53d88cc128effbef1056d522afeb0dfe12494f",
-    "docs/overview.md": "35db92ab025e9a6f636bfcdfe1d7050290493b4e0d2944bca5ce3572b5719d1d",
+    "docs/overview.md": "7d12845fcf7e7da7bb1812b527fcc75eabc20f515298fb2563e7b17a9709abd3",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
     "docs/puml/_standard-style.puml": "c0d793f8dbcbf305650674089ee9df0e3298e136ea29d10bab588cdddbba5c8f",
     "docs/puml/glass-ab-isolation.puml": "4dd4f26258e2e49ba577e4fbd1a8dc50a51e4c97a5f71fda08aed31b86f93867",
@@ -113,15 +116,16 @@
     "docs/puml/glass-connectivity-paths.puml": "fd2d1952be438190f00f206c7b41a83770fab0b8feb6cc69717c25a54fb5de61",
     "docs/puml/glass-connectivity-recovery.puml": "8046dd9e981bd16b0519e1390deffeca316244faeed51b15ca24985edcc04c29",
     "docs/puml/glass-copilot-coverage.puml": "0927b1e33cf1807e74db70712331a6b7099b63a5e1524d5f48330946639a3f6e",
+    "docs/puml/glass-exec-launch.puml": "d6dd0b5535032c24976dfad42e9386440b5445f8e626ba19d6721083b8ff31ba",
     "docs/puml/glass-job-classes-split.puml": "9e92346a712d565920d14a96e496b7ac7c01ec5efee7c6f5d2a5fee5ffcd53e4",
     "docs/puml/glass-measurement-flow.puml": "32d075af36b331d81ea10b62b57f60666c1ba5dd43ed5911a5b3bfc32e548ca1",
     "docs/puml/glass-value-map.puml": "5cf1b7c3994de8d9b839c3ae3b328b9a940ad6c8075ad12f0d125796e641d3bb",
     "docs/puml/interception-sequence.puml": "fb5b5f14b619f372420e54b05a75cc895fe4cfe4429993f320f4f9e583625b6d",
     "docs/puml/release-pipeline.puml": "51782d7d8cb66d8a5087d279b50a4a8e472cc083289e1dadec0f3fd88b4e71a1",
-    "docs/reference.md": "65160080dc03374208c20a112771ea8276834edf29d66851c7f5f6256e5733d3",
+    "docs/reference.md": "a282b07d5d08554a940b6d307d2979a175bae25d05b713a257f86bbc359bb856",
     "docs/status-line.md": "51c585d1b05494040af59642ab55e0255842e1bb3cd1c95502c18e32402d4290",
     "docs/token-usage.md": "bd6841820bcb6ac782ce5dca60ab554c2f36a159c5c57fbca8828844fd50d4e5",
-    "docs/troubleshooting.md": "1a5dc6cca6e9d1e73cb9afa900f2001cc4785ac035fce05dcfd134f1ab1915f2",
+    "docs/troubleshooting.md": "1cf55dfbb1079689a2ffed3599f499085cdacdaf36414835eb4c880c5649bca7",
     "docs/tutorial-job-classes.md": "e6fbde84bd95ea5bcc14d987786a5ff5c52c6b345e0ce00866b94a9c419cf66f",
     "lib/agents/agent-versions.mjs": "5f86a546c570b81d5f0d616654b513c8769385df30bff80d35458bd655fc719b",
     "lib/align/apply.mjs": "37a6d2c3cd16d57a0acd2dda60a57c6cca42772b52651fb7cd26844d48ce1a12",
@@ -195,8 +199,8 @@
     "lib/network/location-hysteresis.mjs": "bc380bf8fc36c9a41a86db49d68bcbaecdf2a9351ee33295e66149c825337302",
     "lib/network/location-probe.mjs": "a62ffe5b80e66df31bb37e12eef303f1895de71808e0dced65dac2a26233bf68",
     "lib/network/network-change-watcher.mjs": "488253098da79af5c57e5124213985f0c3b39ee86f7ebfc2a72eaa6060f16d34",
-    "lib/paths/data-home.cjs": "6a80f9f1f142c322e6abcae52b9d78ecba86e6055098dc4be84f683ce279c371",
-    "lib/paths/index.mjs": "1d04dc77ffe39e4617b6f1501a71f43cc98d407da791625949ca281534f6ed0a",
+    "lib/paths/data-home.cjs": "bb00d25cc726b4e10a3dcf3a9b8d25f9c6157664e5543d8465fbb2966c581e7c",
+    "lib/paths/index.mjs": "62c0560575ab17e62372b64c1d4903018910b6c5cafcc60e567422f5186e3219",
     "lib/presence/hid-idle.mjs": "0a7014a5db3b05f0a18f52c084cef23ede12aff14447f5d44f7d69c99ad9dbf7",
     "lib/proxy/proxy-paths.cjs": "1b308ae87d2d884621d71ec6120a40b87ca8ad4ed1e67d9549e13dbdd36defa9",
     "lib/release/release-notes.mjs": "b1c980ac01c52624c0475ea171492ae6d0b95b9e05accd955c3ca522b7fd617c",
@@ -212,9 +216,9 @@
     "lib/statusline/visible-cell-width.cjs": "ff6a0f08f5deb2320d710645450c902aee209ff772189b5067232fd66a600226",
     "lib/teams/config.cjs": "724aae3dfeb3246aec20679a71566a9406c99d06afbb8f99c51ad026f5b6a5a0",
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
-    "mkdocs.yml": "e09434fd69285e47c3c5cc9abebab09a862218cacf427a682f09612d5286aa85",
+    "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "f62cf3691bf5b85bec83739c422154ab40fd91425f641b1057add8b120fb2a2e",
+    "package.json": "bd0fece4072aa244021fb51d4664dd0499c860e4c988bd77d2ba3e47dec5a2a9",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "4c355971338bbfcd39b9c9cbb7af16eda08112380bc5a151a6daa3b9f08aed3f",
@@ -278,17 +282,21 @@
     "ui/index.html": "72c7f85ec86e962afca95f098dbb14ce64da52a31aca3e86ffcbdea56f825181"
   },
   "release": {
-    "version": "0.1.116",
+    "version": "0.1.117",
     "since": {
-      "version": "0.1.115",
-      "coding": "5543af2ed98c73ba75f2ef60d4174161d56775f7",
+      "version": "0.1.116",
+      "coding": "55ec77f88049475f4078853bb59581e4cc3b9ee1",
       "proxy": "27d9638f8dc847f796f5b4c42a5c6cf08dc74bc5"
     },
-    "summary": "glass doctor checks agent minimum versions (OpenCode 1.17.0)",
+    "summary": "Gas City and other launchers documented",
     "changes": [
       {
-        "title": "feat(agents): minimum agent versions, checked by glass doctor, the OpenCode launcher and install.sh",
-        "ref": "coding@131b03b33"
+        "title": "docs(launchers): Gas City and other launchers, for coding and glass",
+        "ref": "coding@44dc7d1ca"
+      },
+      {
+        "title": "feat(kb): dolt sql-server runtime, connection paths and health probe",
+        "ref": "coding@e625e9349"
       }
     ]
   }
