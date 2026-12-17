@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "cabab6cb7511e1da90fe7555939052e1cff08a58",
+      "sha": "dbe5ff5d530e968b5a9c332ad708a848155fcb24",
       "dirty": false
     },
     "proxy": {
@@ -219,7 +219,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "b009d29eff97a1a47d61bbea60ae41f18a3474090e50737c577c4faaf5c50dd1",
+    "package.json": "8a9654c4262c21d092754315500658f006fb66f2cb1420d6dd2690dfa07e9a2a",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -271,55 +271,26 @@
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-5ppPAuyT.js": "f2f6fb09c89e6a32341a35656b6a101976fd87d3a4ab2c2b54ef67a5d5f5036a",
-    "ui/assets/JobClassesTab-D1pyjeLH.js": "2cad3dd4956d6381ec2c9595d4361483f7c4836acad2bbdec480accb6c51e4c6",
-    "ui/assets/TrialsTab-CX41KYfC.js": "24fd67d7751635968cceaebf541afa3c3b25b6b9f1c89e3aa136983a9123ed18",
-    "ui/assets/index-Cdua_RdW.js": "6d6f2cc0241a6c837ff81765f225ed2092e4801ce92f9921dfd68255c7823b00",
+    "ui/assets/CostTab-CXpeC28o.js": "6f63912e9c7884f0d85a0cb6d0458a732076d62914f7acefb7f55deb8c0bef48",
+    "ui/assets/JobClassesTab-C2rvxIwy.js": "d0bebb29742173c8527e9a1db8ce5b0d5cd69872106b9e99a43da54d62edc684",
+    "ui/assets/TrialsTab-DGo7rnbP.js": "4d36e54877c0c3753067984278c60bb94a50ff52fd1bba3013758d92f7964e25",
     "ui/assets/index-CtCPfbK4.css": "4ffe067864a1216ab0f48962cf600a415c09b4b70bf80328592ceefdf34a972b",
+    "ui/assets/index-EyEofyVh.js": "c1e1e2c6151428eb5cb1badb4594c2004aee3195365b0ef4c437f1b4f942443d",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "42efeb756c1bfc68405e466bb04a2bd25a50aaa8362c9a4ba8574d89d81ecf32"
+    "ui/index.html": "9e6cb97592939046f5636c3c8ba0f961f2e4dbe86d4a1369ec711ff143c69337"
   },
   "release": {
-    "version": "0.1.118",
+    "version": "0.1.119",
     "since": {
-      "version": "0.1.117",
-      "coding": "b07e272994f1c4feb69a9f19c0a346206611efb9",
-      "proxy": "27d9638f8dc847f796f5b4c42a5c6cf08dc74bc5"
+      "version": "0.1.118",
+      "coding": "cabab6cb7511e1da90fe7555939052e1cff08a58",
+      "proxy": "3e2a3a7ea3d1728b9b15d17fabaa15beabe2e645"
     },
-    "summary": "routing telemetry — who served each call, why it fell back, cache reported",
-    "changes": [
-      {
-        "title": "fix(statusline,sl): gauge uses Claude Code's used_percentage; /sl reads only log tails",
-        "ref": "coding@c91abd419"
-      },
-      {
-        "title": "chore(kb): retire LevelDB for good — tripwire, wider guard, residue removed",
-        "ref": "coding@548478893"
-      },
-      {
-        "title": "fix(glass): a client hanging up mid-request no longer ends the daemon",
-        "ref": "coding@d47a58d57"
-      },
-      {
-        "title": "fix(teams): a linked git worktree is its main checkout's project",
-        "ref": "coding@2357a8514"
-      },
-      {
-        "title": "feat(glass): routing telemetry over every routed call — failure classes, totals, cache reported",
-        "ref": "fwornle/coding#96"
-      },
-      {
-        "title": "fix(glass): close the token DB before the telemetry test removes its temp dir (Windows EBUSY)",
-        "ref": "fwornle/coding#98"
-      },
-      {
-        "title": "feat(routing): one failure vocabulary and routing telemetry for the chain and the offload router",
-        "ref": "proxy#109"
-      }
-    ]
+    "summary": "the Routing list says why a call fell back",
+    "changes": []
   }
 }
