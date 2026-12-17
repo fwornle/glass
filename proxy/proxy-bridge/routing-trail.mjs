@@ -22,7 +22,94 @@
 // per row buys nothing. '' also makes "was anything unusual about this call?" a
 // falsy check rather than a parse.
 //
+// ── Telemetry fields ─────────────────────────────────────────────────────────
+// A routed call carries `target` (who served it: `local` = a self-hosted
+// endpoint, `cloud` = a hosted provider, `none` = nothing answered) and, when
+// the provider meant to serve it did not, `fallbackReason` (a failure class,
+// FALLBACK_REASONS). A call glass's offload router kept on the provider by
+// policy carries `skipCode` instead (SKIP_CODES — not a failure). A call nothing
+// answered carries `finalStatus`. Such a row always has a trail, so the empty
+// contract above holds for every other row, not for these.
+//
 // PURE — no I/O, no clock, no process.env. The caller supplies everything.
+
+/** Who served the call: the local endpoint, the agent's own provider, or nobody. */
+export const TARGETS = Object.freeze(['local', 'cloud', 'none']);
+
+/**
+ * The failure classes — the ONE vocabulary for why a provider did not serve a call,
+ * whichever path tried it: the fallback chain (server.mjs, classifyFailure() in
+ * routing-config.mjs, whose `retry_on` is validated against this list) and glass's
+ * offload router (offload.mjs). Stored per failed attempt (`attempts[].error`) and,
+ * for the first one, as the row's `fallbackReason`. `overloaded` is a provider that
+ * answered "busy" (429 from a self-hosted endpoint, 503 with Retry-After or overload
+ * wording, the offload router's in-flight limit) — distinct from one that is down.
+ */
+export const FAILURE_CLASSES = Object.freeze([
+  'quota_exhausted', 'content_filtered', 'provider_unavailable', 'network_error', 'timeout', 'gateway_5xx', 'overloaded',
+]);
+
+/** A failure no class covers: a genuine client or model error (stored as 'error'). */
+export const FAILURE_OTHER = 'error';
+
+/** Why the intended provider did not serve a call: a failure class, or FAILURE_OTHER. */
+export const FALLBACK_REASONS = Object.freeze([...FAILURE_CLASSES, FAILURE_OTHER]);
+
+/**
+ * Map a provider error message onto one of FAILURE_CLASSES, or null
+ * when it is a genuine client/model error that must NOT trigger a fallback.
+ * This is the ONE place a message becomes a routing decision.
+ *
+ * Lives next to FAILURE_CLASSES because the vocabulary it emits is the one
+ * routing-config.mjs validates `retry_on` against — keeping them apart is how
+ * `timeout` was able to hide inside `network_error` untested. routing-config.mjs
+ * re-exports it.
+ *
+ * Order matters twice over:
+ *   - quota is checked before the generic 4xx/5xx tests, because a quota refusal
+ *     often arrives AS a 402/429 and must not be misread as a plain gateway blip
+ *     (one means "this account is spent", the other "try again");
+ *   - `timeout` is checked before `gateway_5xx`, so "gateway timeout" keeps the
+ *     deadline semantics it has always had rather than acquiring 5xx ones.
+ *
+ * `aborted` is grouped with the timeouts on the same reasoning: the client gave
+ * up waiting. Whether the deadline was ours or theirs, waiting again on the same
+ * provider cannot help.
+ *
+ * `content_filtered` comes first: the provider's own filter refused the prompt
+ * (CONTENT_FILTERED, see assertNotFiltered in shim-tools.mjs). It is a class so
+ * an operator CAN list it in `retry_on`, but it is not listed by default —
+ * re-sending a prompt one provider's safety filter refused to another provider
+ * is a policy decision, not a transport retry.
+ *
+ * `overloaded` needs the HTTP answer itself (`ctx`), so only a caller that has it can
+ * produce it — glass's offload router does; the chain passes a message only and keeps
+ * exactly the classes it always had. It is the provider saying "busy, not down": a 429
+ * from a self-hosted endpoint (no quota to exhaust there), or a 503 with Retry-After or
+ * overload wording. The 503 split is a heuristic — only the wording tells busy from down.
+ *
+ * @param {string} msg provider error message
+ * @param {{status?: number, retryAfter?: string, body?: string, selfHosted?: boolean}} [ctx]
+ * @returns {'quota_exhausted'|'content_filtered'|'provider_unavailable'|'network_error'|'timeout'|'gateway_5xx'|'overloaded'|null}
+ */
+export function classifyFailure(msg, ctx = {}) {
+  const m = String(msg || '');
+  if (ctx.status === 429 && ctx.selfHosted) return 'overloaded';
+  if (ctx.status === 503 && (ctx.retryAfter || /overload|busy|capacity|queue|too many|rate.?limit/i.test(`${ctx.body || ''} ${m}`))) return 'overloaded';
+  if (/CONTENT_FILTERED/.test(m)) return 'content_filtered';
+  if (/QUOTA_EXHAUSTED|quota[_ ]exceeded|rate limit|\b429\b|\b402\b/i.test(m)) return 'quota_exhausted';
+  if (/AUTH_ERROR|unauthorized|\b401\b|\b403\b|PROVIDER_UNAVAILABLE|not configured|no dispatch arm/i.test(m)) return 'provider_unavailable';
+  if (/ECONNRESET|ECONNREFUSED|ENOTFOUND|EPIPE|socket hang up|fetch failed|network/i.test(m)) return 'network_error';
+  if (/timeout|timed out|aborted/i.test(m)) return 'timeout';
+  if (/\b50[0234]\b|bad gateway|service unavailable|gateway timeout/i.test(m)) return 'gateway_5xx';
+  return null;
+}
+
+/** Why a call stayed on the provider without local being a candidate (not a fallback). */
+export const SKIP_CODES = Object.freeze([
+  'offload_off', 'agent_not_offloadable', 'agent_off', 'no_endpoint', 'wire_unsupported', 'request_unreadable',
+  'session_promoted', 'turn_unknown', 'turn_kept', 'band_not_offloaded', 'no_model', 'too_large',
+]);
 
 /**
  * Build the trail object. Returns null when there is nothing to report, which
@@ -52,6 +139,10 @@ export function buildRoutingTrail({
   runtimeDropped = [],
   offloadSkipped = '',
   classifier = '',
+  target = '',
+  fallbackReason = '',
+  skipCode = '',
+  finalStatus = '',
 } = {}) {
   const trail = {};
 
@@ -91,7 +182,27 @@ export function buildRoutingTrail({
   // for a field the dashboard would never GROUP BY.
   if (classifier) trail.classifier = String(classifier);
 
+  if (TARGETS.includes(target)) trail.target = target;
+  if (FALLBACK_REASONS.includes(fallbackReason)) trail.fallbackReason = fallbackReason;
+  if (SKIP_CODES.includes(skipCode)) trail.skipCode = skipCode;
+  if (finalStatus) trail.finalStatus = String(finalStatus).slice(0, 60);
+
   return Object.keys(trail).length ? trail : null;
+}
+
+/**
+ * A stored trail with more fields merged in — for facts learned after the row's
+ * routing columns were built (what the response reported, that nothing answered).
+ * An unreadable trail is replaced.
+ *
+ * @param {string} raw
+ * @param {object} patch fields of buildRoutingTrail
+ * @returns {string}
+ */
+export function stampTrail(raw, patch) {
+  const base = parseRoutingTrail(raw) || {};
+  const merged = buildRoutingTrail({ ...base, ...patch });
+  return merged ? JSON.stringify({ ...base, ...merged }) : '';
 }
 
 /**
@@ -153,5 +264,5 @@ export function parseRoutingTrail(raw) {
  * @returns {string}
  */
 export function normalizeFailureClass(failureClass) {
-  return failureClass || 'error';
+  return failureClass || FAILURE_OTHER;
 }

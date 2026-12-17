@@ -33,7 +33,7 @@
 // key and which of ITS models serves each band; an unconfigured offload is off.
 
 import { BAND_ORDER, classifyRequest, CLASSIFIER_RUBRIC } from './prompt-classifier.mjs';
-import { serializeRoutingTrail } from './routing-trail.mjs';
+import { classifyFailure, normalizeFailureClass, serializeRoutingTrail } from './routing-trail.mjs';
 import {
   createTurnBandMemory, nextSessionRecord, sessionTurn, sessionVerdict, toolsInCurrentTurn, turnBandKey,
 } from './turn-band.mjs';
@@ -210,6 +210,22 @@ export function targetVerdictFn({ fetch, cfg, key, timeoutMs = 4000 }) {
 }
 
 /**
+ * The failure class of a local-endpoint failure — the chain's vocabulary
+ * (routing-trail FAILURE_CLASSES), with the HTTP answer as context so a busy
+ * endpoint reads `overloaded` rather than down. The endpoint is self-hosted: a 429
+ * there is load, not a spent quota. A timeout is `timeout`; a failed connection
+ * (no status) is `network_error`; an answer no class covers is `error`.
+ *
+ * @param {{status?: number, body?: string, retryAfter?: string, message?: string, timedOut?: boolean}} f
+ * @returns {string}
+ */
+export function classifyLocalFailure({ status = 0, body = '', retryAfter = '', message = '', timedOut = false } = {}) {
+  if (timedOut) return 'timeout';
+  if (!status) return classifyFailure(message) || 'network_error';
+  return normalizeFailureClass(classifyFailure(`HTTP ${status} ${message}`, { status, retryAfter, body, selfHosted: true }));
+}
+
+/**
  * The offloader one daemon holds. getConfig() is read per call, so a change made
  * in the UI applies to the next call with no restart.
  *
@@ -241,17 +257,22 @@ export function createOffloader({
   const counters = { offloaded: 0, fellBack: 0, classified: 0, downgraded: 0, inherited: 0, promoted: 0 };
 
   /**
-   * @returns {Promise<{offload: boolean, reason: string, band: string, bandSource: string, model?: string, classifier?: string, estTokens?: number}>}
+   * @returns {Promise<{offload: boolean, code: string, fallbackReason: string, reason: string, band: string, bandSource: string, model?: string, classifier?: string, estTokens?: number}>}
+   *   `code` names the policy gate that kept the call (routing-trail SKIP_CODES); when local was
+   *   the intended target and cannot serve, `code` is '' and `fallbackReason` is a failure class.
    */
   async function decide({ agent, wire, body }) {
     const cfg = normalizeOffloadConfig(getConfig());
-    const keep = (reason, extra = {}) => ({ offload: false, reason, band: '', bandSource: '', ...extra });
-    if (!cfg.enabled) return keep('offload off');
-    if (!OFFLOAD_AGENTS.includes(agent)) return keep(`${agent || 'this agent'} is not offloadable`);
-    if (!cfg.agents[agent]) return keep(`offload off for ${agent}`);
-    if (!cfg.target.url) return keep('no endpoint configured');
-    if (wire !== 'chat') return keep('Responses API call — only chat/completions is offloaded');
-    if (!body || !Array.isArray(body.messages)) return keep('request not readable');
+    // `code` is a skip code (routing-trail SKIP_CODES: kept by policy, not a failure);
+    // a call local was meant to serve and cannot is kept with a failure class instead.
+    const keep = (code, reason, extra = {}) => ({ offload: false, code, reason, band: '', bandSource: '', fallbackReason: '', ...extra });
+    const fallback = (failureClass, reason, extra = {}) => keep('', reason, { ...extra, fallbackReason: failureClass });
+    if (!cfg.enabled) return keep('offload_off', 'offload off');
+    if (!OFFLOAD_AGENTS.includes(agent)) return keep('agent_not_offloadable', `${agent || 'this agent'} is not offloadable`);
+    if (!cfg.agents[agent]) return keep('agent_off', `offload off for ${agent}`);
+    if (!cfg.target.url) return keep('no_endpoint', 'no endpoint configured');
+    if (wire !== 'chat') return keep('wire_unsupported', 'Responses API call — only chat/completions is offloaded');
+    if (!body || !Array.isArray(body.messages)) return keep('request_unreadable', 'request not readable');
 
     // The turn's first call records what it got, offloaded or kept, so its loop
     // calls can follow it. A loop call records nothing: it did not decide.
@@ -261,19 +282,21 @@ export function createOffloader({
       if (!inLoop) {
         turnBands.remember(turnKey, {
           offloaded: result.offload, band: result.band, bandSource: result.bandSource, reason: result.reason,
+          fallbackReason: result.fallbackReason,
         });
       }
       return { ...result, turnKey };
     };
 
-    if (!health.usable(cfg)) return finish(keep(`${cfg.target.name} not reachable`));
+    // A down endpoint keeps every call on the provider, but only a call that would have gone local is a fallback.
+    const down = !health.usable(cfg);
 
     // A turn's first call in a promoted session is not judged at all.
     const { sessionKey, turn: turnIndex } = inLoop ? { sessionKey: '', turn: 0 } : sessionTurn(body.messages, agent);
     const session = sessionKey ? sessionBands.recall(sessionKey) : undefined;
     const promoted = sessionVerdict(session, turnIndex);
     if (promoted) {
-      return finish(keep(`session promoted to the provider at turn ${promoted.since} (band ${promoted.band})`, {
+      return finish(keep('session_promoted', `session promoted to the provider at turn ${promoted.since} (band ${promoted.band})`, {
         band: promoted.band, bandSource: 'session',
       }));
     }
@@ -281,8 +304,13 @@ export function createOffloader({
     let turn = null;
     if (inLoop) {
       turn = turnBands.recall(turnKey);
-      if (!turn) return finish(keep('turn carries tool results — its first call was not seen'));
-      if (!turn.offloaded) return finish(keep(`turn carries tool results — its first call stayed on the provider (${turn.reason || 'kept'})`));
+      if (!turn) return finish(keep('turn_unknown', 'turn carries tool results — its first call was not seen'));
+      // A loop call follows its turn's first call, so it inherits that call's fallback reason.
+      if (!turn.offloaded) {
+        return finish(keep('turn_kept', `turn carries tool results — its first call stayed on the provider (${turn.reason || 'kept'})`, {
+          fallbackReason: turn.fallbackReason || '',
+        }));
+      }
     }
 
     const declared = callerBand(wire, body);
@@ -293,8 +321,8 @@ export function createOffloader({
       // Inside the loop of an offloaded turn: its first call's band, unjudged.
       band = turn.band;
       bandSource = 'turn';
-      counters.inherited += 1;
-    } else if (cfg.classifier) {
+      if (!down) counters.inherited += 1;
+    } else if (cfg.classifier && !down) {
       counters.classified += 1;
       const verdict = await classifyRequest({
         enabled: true,
@@ -308,20 +336,26 @@ export function createOffloader({
       if (verdict.changed) { band = verdict.band; bandSource = 'classifier'; counters.downgraded += 1; }
     }
     const decided = { band, bandSource, classifier };
-    if (sessionKey) {
+    // A down endpoint cannot be asked, and a decision taken without it must not move the session's record.
+    if (sessionKey && !down) {
       const next = nextSessionRecord(session, { turn: turnIndex, band, offloadable: cfg.bands.includes(band) });
       if (next) {
         if (next.promoted) counters.promoted += 1;
         sessionBands.remember(sessionKey, next);
       }
     }
-    if (!cfg.bands.includes(band)) return finish(keep(`band ${band} not offloaded`, decided));
+    if (!cfg.bands.includes(band)) return finish(keep('band_not_offloaded', `band ${band} not offloaded`, decided));
     const model = cfg.target.models[band];
-    if (!model) return finish(keep(`no ${cfg.target.name} model chosen for ${band}`, decided));
+    if (!model) return finish(keep('no_model', `no ${cfg.target.name} model chosen for ${band}`, decided));
     const estTokens = estimateInputTokens(body);
-    if (estTokens > cfg.maxInputTokens) return finish(keep(`~${estTokens} input tokens > ${cfg.maxInputTokens}`, { ...decided, estTokens }));
-    if (inFlight >= cfg.maxInFlight) return finish(keep(`${cfg.target.name} busy (${inFlight} in flight)`, { ...decided, estTokens }));
-    return finish({ offload: true, reason: '', ...decided, model, estTokens });
+    if (estTokens > cfg.maxInputTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${cfg.maxInputTokens}`, { ...decided, estTokens }));
+    // Down: the class of the health probe's own failure (refused → network_error, …).
+    if (down) {
+      const why = health.state?.error || 'not reachable';
+      return finish(fallback(classifyLocalFailure({ message: why }), `${cfg.target.name} not reachable`, { ...decided, estTokens }));
+    }
+    if (inFlight >= cfg.maxInFlight) return finish(fallback('overloaded', `${cfg.target.name} busy (${inFlight} in flight)`, { ...decided, estTokens }));
+    return finish({ offload: true, code: '', fallbackReason: '', reason: '', ...decided, model, estTokens });
   }
 
   /**
@@ -356,7 +390,9 @@ export function createOffloader({
       });
       if (!r.ok) {
         const detail = await r.text().catch(() => '');
-        throw new Error(`HTTP ${r.status}${detail ? `: ${detail.slice(0, 120)}` : ''}`);
+        const failure = new Error(`HTTP ${r.status}${detail ? `: ${detail.slice(0, 120)}` : ''}`);
+        failure.failureClass = classifyLocalFailure({ status: r.status, body: detail, retryAfter: r.headers.get('retry-after') || '', message: detail.slice(0, 200) });
+        throw failure;
       }
       const isSse = (r.headers.get('content-type') || '').includes('text/event-stream');
       if (!isSse) {
@@ -391,16 +427,18 @@ export function createOffloader({
       try { reader?.cancel(); } catch { /* already closed */ }
       counters.fellBack += 1;
       const msg = ctl.signal.aborted ? String(ctl.signal.reason?.message || 'timeout') : String(err?.message || err);
+      // No status means the connection itself failed (refused, reset, DNS).
+      const fallbackReason = err?.failureClass || classifyLocalFailure({ timedOut: ctl.signal.aborted, message: msg });
       // The call is going to the provider after all, so the rest of the turn
       // follows it there rather than retrying a target that just failed and
       // splitting the loop across two caches.
       if (decision.turnKey) {
         turnBands.remember(decision.turnKey, {
           offloaded: false, band: decision.band, bandSource: decision.bandSource,
-          reason: `${cfg.target.name} failed: ${msg.slice(0, 120)}`,
+          reason: `${cfg.target.name} failed: ${msg.slice(0, 120)}`, fallbackReason,
         });
       }
-      return { served: false, error: msg.slice(0, 200), ms: now() - t0 };
+      return { served: false, error: msg.slice(0, 200), ms: now() - t0, fallbackReason };
     } finally {
       inFlight -= 1;
     }
@@ -409,19 +447,31 @@ export function createOffloader({
   return { decide, serve, counters, turnBands, sessionBands, inFlight: () => inFlight };
 }
 
-/** The routing columns for a call that went through decide(). */
+/**
+ * The routing columns for a call that went through decide(). Telemetry rides in the
+ * trail: `target` is who served the call, `fallbackReason` is set when local was a
+ * candidate and did not serve it.
+ */
 export function offloadRowFields({ agent, cfg, decision, outcome, fromProvider }) {
   const target = targetProviderId(cfg.target.name);
   if (decision.offload && outcome?.served) {
     return {
       provider: target,
       route_key: `fg-chat/${agent}`, route_band: decision.band, band_source: decision.bandSource,
-      offloaded_from: fromProvider, attempt_trail: '',
+      offloaded_from: fromProvider, attempt_trail: serializeRoutingTrail({ target: 'local' }),
     };
   }
   const trail = decision.offload
-    ? serializeRoutingTrail({ attempts: [{ provider: target, model: decision.model, error: outcome?.error || 'failed', ms: outcome?.ms }] })
-    : serializeRoutingTrail({ offloadSkipped: decision.reason, classifier: decision.classifier || '' });
+    ? serializeRoutingTrail({
+      // The class, never the endpoint's message: a message can echo request content
+      // into the DB (the same rule as the chain's attempts in server.mjs).
+      attempts: [{ provider: target, model: decision.model, error: normalizeFailureClass(outcome?.fallbackReason), ms: outcome?.ms }],
+      target: 'cloud', fallbackReason: normalizeFailureClass(outcome?.fallbackReason),
+    })
+    : serializeRoutingTrail({
+      offloadSkipped: decision.reason, classifier: decision.classifier || '',
+      target: 'cloud', skipCode: decision.code, fallbackReason: decision.fallbackReason,
+    });
   return {
     route_key: `fg-chat/${agent}`, route_band: decision.band || '', band_source: decision.bandSource || '',
     offloaded_from: '', attempt_trail: trail,

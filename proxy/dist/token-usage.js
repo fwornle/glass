@@ -665,14 +665,14 @@ export function initTokenDb(overrideDataDir) {
         process.stderr.write(`[token-usage] call-facts column migration failed (non-fatal): ${err.message}\n`);
     }
     // -----------------------------------------------------------------------
-    // Call timing + shape — ttft_ms, tool_calls (see TokenUsageRow). Nullable on
+    // Call timing + shape — ttft_ms, tool_calls, cache_reported (see TokenUsageRow). Nullable on
     // purpose: NULL is "not measured", which a DEFAULT 0 would hide. Same
     // PRAGMA-guarded, additive, non-fatal shape as the blocks above.
     // -----------------------------------------------------------------------
     try {
         const cols10 = db.prepare(`PRAGMA table_info(token_usage)`).all();
         const existingTiming = new Set(cols10.map(c => c.name));
-        for (const name of ['ttft_ms', 'tool_calls']) {
+        for (const name of ['ttft_ms', 'tool_calls', 'cache_reported']) {
             if (!existingTiming.has(name)) {
                 db.exec(`ALTER TABLE token_usage ADD COLUMN ${name} INTEGER`);
             }
@@ -812,8 +812,8 @@ export function initTokenDb(overrideDataDir) {
       route_key, route_band, route_step, offloaded_from, chain_position,
       attempt_trail, routing_source,
       conversation_key, turn_index, band_source, project,
-      upstream, call_kind, ttft_ms, tool_calls
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      upstream, call_kind, ttft_ms, tool_calls, cache_reported
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
     // Local id counter for this machine's USER_HASH. Seeded LATE (after
     // hydrate runs, see below) so peer-row imports tagged with USER_HASH
@@ -1092,7 +1092,7 @@ export function logCall(handle, row) {
             // fabricated turn 0 that would group with every other unkeyed row.
             row.conversation_key ?? '', row.turn_index ?? 0, row.band_source ?? '', sanitizeProject(row.project), sanitizeUpstream(row.upstream), CALL_KINDS.has(row.call_kind ?? '') ? row.call_kind : '', 
             // NULL unless measured (see TokenUsageRow): an explicit null, never undefined.
-            measuredCount(row.ttft_ms), measuredCount(row.tool_calls));
+            measuredCount(row.ttft_ms), measuredCount(row.tool_calls), row.cache_reported === true ? 1 : row.cache_reported === false ? 0 : null);
         };
         // D-11: coordinated, DB-authoritative id allocation with retry-on-conflict.
         // For the MACHINE hash the in-process counter (handle.nextLocalId) is a fast
