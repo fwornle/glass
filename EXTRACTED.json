@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "635804442e9e714eab02c7bd678b44f10db181f8",
+      "sha": "cabab6cb7511e1da90fe7555939052e1cff08a58",
       "dirty": false
     },
     "proxy": {
@@ -265,7 +265,7 @@
     "tests/network.test.mjs": "86ccf81c267ed708c3c576b89353a95acb6d5e0ed8e15e03a01199f05e654601",
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
-    "tests/routing-telemetry.test.mjs": "b9e3fc1d5ce4d26081c43142fd29de399643db059269ae8f14d2b97c5d25b1ca",
+    "tests/routing-telemetry.test.mjs": "17ffcfe7a6153f6a654743ac96a76ac0343bac0f41813cad1dcbd7285cb0ff09",
     "tests/routing.test.mjs": "e7e79e3c71a1d6c74024ff334b44220bfbe2b425c2cbf31191a99c459076c828",
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
@@ -311,6 +311,10 @@
       {
         "title": "feat(glass): routing telemetry over every routed call — failure classes, totals, cache reported",
         "ref": "fwornle/coding#96"
+      },
+      {
+        "title": "fix(glass): close the token DB before the telemetry test removes its temp dir (Windows EBUSY)",
+        "ref": "fwornle/coding#98"
       },
       {
         "title": "feat(routing): one failure vocabulary and routing telemetry for the chain and the offload router",
