@@ -1,6 +1,6 @@
 # Generated repository — this workflow comes from coding/glass/overlay.
 # Daemon, interception and CLI tests on every platform glass installs on
-# natively (Linux, macOS and Windows), then the
+# natively (macOS in macos.yml, which never blocks this one), then the
 # install check: pack → npm install -g (offline) → one measured run per agent →
 # uninstall → HOME unchanged.
 #
@@ -23,11 +23,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         node: ['22.13.0', '22.x']
-        exclude:
-          - os: macos-latest
-            node: '22.13.0'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
