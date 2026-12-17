@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "dbe5ff5d530e968b5a9c332ad708a848155fcb24",
+      "sha": "3ea4a6240ae235da0515e0be540faa58ed785b71",
       "dirty": false
     },
     "proxy": {
@@ -11,11 +11,12 @@
       "dirty": false
     }
   },
-  "manifest": "0f93582c00d11f327c645781f0dc00d0a00f46460f82688c72446c130b996d92",
+  "manifest": "e5c9a53ffe9159b37d250ea930702476fd9d832dbb1746fc03169e657569dca1",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
-    ".github/workflows/ci.yml": "5e5398b3f9687bdcff003f0e2e93b49687d07d5d53fe540c23c04ec9e9f679e6",
+    ".github/workflows/ci.yml": "8d2f61e1de79f0548bbbd23bb4f550e184d6ab4798fa7f452e77f947b48afae9",
     ".github/workflows/docs.yml": "348f5acf565784ebe84e54460f34bc9b155c7d9b84aae132216a614fb063d3e6",
+    ".github/workflows/macos.yml": "82a9647cfd14d216ce742770ac680e8a7e3b1a71cd64e1d41a9ec1defe81b823",
     ".github/workflows/release.yml": "1782323c8880e5b7f27c666201b245f7a58e6c4a774e63e158b1cadd4b402388",
     ".gitignore": "ffad799ea223e3aac2d8640e2098393517995bbd0415c9cfabf49ad05c038901",
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
@@ -291,6 +292,15 @@
       "proxy": "3e2a3a7ea3d1728b9b15d17fabaa15beabe2e645"
     },
     "summary": "the Routing list says why a call fell back",
-    "changes": []
+    "changes": [
+      {
+        "title": "ci(glass): macOS tests in their own non-blocking workflow",
+        "ref": "fwornle/coding#100"
+      },
+      {
+        "title": "ci(glass): macOS tests weekly and on dispatch, not on PRs",
+        "ref": "fwornle/coding#101"
+      }
+    ]
   }
 }
