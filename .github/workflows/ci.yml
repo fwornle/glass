@@ -1,6 +1,6 @@
 # Generated repository — this workflow comes from coding/glass/overlay.
 # Daemon, interception and CLI tests on every platform glass installs on
-# natively (macOS in macos.yml, which never blocks this one), then the
+# natively (macOS weekly and on demand in macos.yml), then the
 # install check: pack → npm install -g (offline) → one measured run per agent →
 # uninstall → HOME unchanged.
 #
