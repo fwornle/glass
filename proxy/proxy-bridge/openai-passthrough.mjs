@@ -29,7 +29,12 @@ import {
 import { createOpenAIUsageTap, tapCapturesRawBodies, ttftOf } from './measurement.mjs';
 import { responsesToChatBody } from './shim-tools.mjs';
 import { normalizeOffloadConfig, offloadRowFields } from './offload.mjs';
+import { stampTrail } from './routing-trail.mjs';
 import { errorDetail } from './log-format.mjs';
+
+const NO_USAGE = Object.freeze({
+  input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0, sawUsage: false, model: '', rawResponse: '', toolCalls: 0, cacheReported: false,
+});
 
 /** 'chat' | 'responses' | null (a path this tap does not measure). */
 export function openAIWireOf(url) {
@@ -143,11 +148,23 @@ export async function handleOpenAIPassthrough(req, res, {
     routing = offloadRowFields({ agent, cfg, decision, outcome, fromProvider: provider });
   }
 
+  // A routed call that nothing answered still gets its row (zero tokens), so the routing
+  // history counts it; only calls the offload router looked at are written this way.
+  const recordUnserved = (finalStatus) => {
+    if (!routing || !chatBody) return;
+    measurement.recordOpenAITap({
+      provider, wire, body: chatBody, proc, agent, project, requestId: `oa-unserved-${randomUUID()}`, taskId,
+      usage: NO_USAGE, latencyMs: Date.now() - startTime, captureRaw: false, upstream: upstreamBase, callKind, unserved: true,
+      routing: { ...routing, attempt_trail: stampTrail(routing.attempt_trail, { target: 'none', finalStatus }) },
+    });
+  };
+
   const { upstream, lastErr } = await forwardWithRetry(upstreamUrl(upstreamBase, req.url), {
     method: 'POST', headers: fwdHeaders, body,
   }, { fetch, attempts, backoffMs, logErr, label: `openai ${wire}` });
   if (!upstream) {
     logErr(`openai ${wire} forward failed after ${attempts} attempts (non-fatal): ${errorDetail(lastErr)}`);
+    recordUnserved('cloud_unreachable');
     res.writeHead(502, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ error: { type: 'api_error', message: `proxy forward failed after ${attempts} attempts: ${lastErr?.message || lastErr}` } }));
     return;
@@ -162,7 +179,8 @@ export async function handleOpenAIPassthrough(req, res, {
     isSse, onChunk: (v) => usageTap.sseChunk(v), onBody: (b) => usageTap.jsonBody(b), logErr, label: `openai ${wire}`,
   });
 
-  if (upstream.ok && chatBody) {
+  if (!upstream.ok) recordUnserved(`cloud_http_${upstream.status}`);
+  else if (chatBody) {
     measurement.recordOpenAITap({
       // A routing upstream (this proxy, as an opencode provider) names the account
       // that answered; the label the agent gave the router is not a provider.

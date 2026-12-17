@@ -198,7 +198,7 @@ export function bindCompleteTaskId(body, procName) {
 export function createAnthropicUsageTap({ captureRaw = false, now = Date.now } = {}) {
   // firstTokenAt / toolCalls: as on the OpenAI tap (createOpenAIUsageTap) — the
   // first content_block_delta of a stream, and the tool_use blocks the model emitted.
-  const u = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, sawUsage: false, rawResponse: '', firstTokenAt: null, toolCalls: 0 };
+  const u = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, sawUsage: false, rawResponse: '', firstTokenAt: null, toolCalls: 0, cacheReported: false };
   const decoder = new TextDecoder();
   let sseBuf = '';
   return {
@@ -223,6 +223,7 @@ export function createAnthropicUsageTap({ captureRaw = false, now = Date.now } =
             // carries no cache fields). Both flat + cache_creation-object forms.
             const c = parseUsageCache(d.message.usage);
             u.cacheRead = c.cacheRead; u.cacheWrite = c.cacheWrite;
+            u.cacheReported = typeof d.message.usage.cache_read_input_tokens === 'number';
             u.sawUsage = true;
           } else if (d.type === 'message_delta' && d.usage) {
             // message_delta.usage.output_tokens is the CUMULATIVE final count.
@@ -243,6 +244,7 @@ export function createAnthropicUsageTap({ captureRaw = false, now = Date.now } =
           u.output = j.usage.output_tokens ?? 0;
           const c = parseUsageCache(j.usage);
           u.cacheRead = c.cacheRead; u.cacheWrite = c.cacheWrite;
+          u.cacheReported = typeof j.usage.cache_read_input_tokens === 'number';
           u.sawUsage = true;
         }
       } catch { /* not JSON — no usage to tap */ }
@@ -277,12 +279,16 @@ export function createOpenAIUsageTap({ wire = 'chat', captureRaw = false, now = 
   const u = {
     input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0, sawUsage: false, model: '', rawResponse: '',
     firstTokenAt: null, toolCalls: 0,
+    // Did the backend say how many tokens it served from cache? cacheRead 0 alone cannot tell.
+    cacheReported: false,
   };
   const decoder = new TextDecoder();
   let sseBuf = '';
   const toolKeys = new Set();
   const take = (usage, model) => {
     if (!usage || typeof usage !== 'object') return;
+    const details = wire === 'responses' ? usage.input_tokens_details : usage.prompt_tokens_details;
+    u.cacheReported = typeof details?.cached_tokens === 'number' && Number.isFinite(details.cached_tokens);
     if (wire === 'responses') {
       const r = parseResponsesUsage(usage);
       u.input = r.input; u.output = r.output; u.cacheRead = r.cache_read_tokens;
@@ -622,6 +628,8 @@ export function createMeasurement({ dataDir, tokenDb, redactRawBody, canonicalMo
           total_tokens: total,
           cache_read_tokens: cacheRead,   // WIRE-02: surfaced separately from total
           cache_write_tokens: cacheWrite,
+          // Did the response carry a cache count at all (see TokenUsageRow.cache_reported)?
+          cache_reported: usage.cacheReported === true,
           latency_ms: latencyMs,
           ttft_ms: ttftMs,
           tool_calls: usage.toolCalls ?? null,
@@ -741,11 +749,13 @@ export function createMeasurement({ dataDir, tokenDb, redactRawBody, canonicalMo
      * Write what the OpenAI-wire measuring passthrough measured for one call: the
      * token_usage row, its context-turns line and (opt-in) the redacted raw
      * bodies. `body` is the chat-shaped request (a Responses-API request converted
-     * with responsesToChatBody). A no-op without a token DB or without usage.
+     * with responsesToChatBody). A no-op without a token DB or without usage, unless
+     * `unserved`: a routed call nothing answered, written with zero tokens so the
+     * routing history shows it.
      */
-    recordOpenAITap({ provider, wire, body, proc, agent, project, requestId, taskId, usage, latencyMs, ttftMs = null, captureRaw, upstream = '', callKind = '', routing = null }) {
+    recordOpenAITap({ provider, wire, body, proc, agent, project, requestId, taskId, usage, latencyMs, ttftMs = null, captureRaw, upstream = '', callKind = '', routing = null, unserved = false }) {
       const db = tokenDb();
-      if (!db || !usage.sawUsage) return;
+      if (!db || (!usage.sawUsage && !unserved)) return;
       const rawModel = usage.model || body?.model || 'unknown';
       const model = canonicalModel(rawModel) || rawModel;
       const total = usage.input + usage.output;
@@ -768,7 +778,7 @@ export function createMeasurement({ dataDir, tokenDb, redactRawBody, canonicalMo
           ttft_ms: ttftMs,
           tool_calls: usage.toolCalls ?? null,
           prompt_preview: promptPreview(body?.messages),
-          tokens_estimated: total === 0 ? 1 : 0,
+          tokens_estimated: total === 0 && !unserved ? 1 : 0,
           agent,
           user_hash: adapterUserHash(agent),
           tool_call_id: requestId,
@@ -789,11 +799,14 @@ export function createMeasurement({ dataDir, tokenDb, redactRawBody, canonicalMo
           call_kind: callKind,
           // An opt-in offload (offload.mjs) did decide: its route columns.
           ...(routing || {}),
+          // Did the response carry a cache count at all? Unknown for a call nothing answered.
+          cache_reported: unserved ? null : usage.cacheReported === true,
         });
         log(`openai ${wire} tap: ${proc} model=${model} in=${usage.input} out=${usage.output} task=${taskId || '(none)'} req=${requestId || '(none)'}`);
       } catch (err) {
         logErr(`openai ${wire} token log failed (non-fatal): ${err?.message || err}`);
       }
+      if (unserved) return;
       writeOpenAICapture({
         label: `openai ${wire}`,
         body,
