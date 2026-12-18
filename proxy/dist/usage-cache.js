@@ -31,10 +31,11 @@ function num(v) {
  */
 export function parseUsageCache(usage) {
     if (!usage || typeof usage !== 'object') {
-        return { cacheRead: 0, cacheWrite: 0 };
+        return { cacheRead: 0, cacheWrite: 0, reported: false };
     }
     const u = usage;
     const cacheRead = num(u.cache_read_input_tokens);
+    const reported = typeof u.cache_read_input_tokens === 'number' && Number.isFinite(u.cache_read_input_tokens);
     let cacheWrite = 0;
     if (typeof u.cache_creation_input_tokens === 'number' && Number.isFinite(u.cache_creation_input_tokens)) {
         cacheWrite = u.cache_creation_input_tokens;
@@ -44,7 +45,7 @@ export function parseUsageCache(usage) {
             cacheWrite += num(v);
         }
     }
-    return { cacheRead, cacheWrite };
+    return { cacheRead, cacheWrite, reported };
 }
 /**
  * Extract prompt-cache accounting from an OpenAI-wire `usage` object
@@ -64,16 +65,19 @@ export function parseUsageCache(usage) {
  */
 export function parseOpenAICache(usage) {
     if (!usage || typeof usage !== 'object') {
-        return { cache_read_tokens: 0, cache_write_tokens: 0 };
+        return { cache_read_tokens: 0, cache_write_tokens: 0, cache_reported: false };
     }
     const u = usage;
     const details = u.prompt_tokens_details;
     let cacheRead = 0;
+    let reported = false;
     if (details && typeof details === 'object') {
-        cacheRead = num(details.cached_tokens);
+        const c = details.cached_tokens;
+        cacheRead = num(c);
+        reported = typeof c === 'number' && Number.isFinite(c);
     }
     // OpenAI has no cache-creation/write counter — always 0.
-    return { cache_read_tokens: cacheRead, cache_write_tokens: 0 };
+    return { cache_read_tokens: cacheRead, cache_write_tokens: 0, cache_reported: reported };
 }
 /**
  * Fresh (uncached) prompt tokens from an OpenAI-wire `usage` object.
@@ -132,14 +136,16 @@ export function openAIFreshInputTokens(usage) {
  */
 export function parseResponsesUsage(usage) {
     if (!usage || typeof usage !== 'object')
-        return { input: 0, output: 0, cache_read_tokens: 0, cache_write_tokens: 0 };
+        return { input: 0, output: 0, cache_read_tokens: 0, cache_write_tokens: 0, cache_reported: false };
     const u = usage;
     const details = u.input_tokens_details;
-    const cached = details && typeof details === 'object' ? num(details.cached_tokens) : 0;
+    const raw = details && typeof details === 'object' ? details.cached_tokens : undefined;
+    const cached = num(raw);
     return {
         input: Math.max(0, num(u.input_tokens) - cached),
         output: num(u.output_tokens),
         cache_read_tokens: cached,
         cache_write_tokens: 0,
+        cache_reported: typeof raw === 'number' && Number.isFinite(raw),
     };
 }

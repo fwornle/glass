@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "805a6fc09983b05775fe78bf5bb749b647fe51a9",
+      "sha": "dc8ee4d6a3c7b51daf8fced3b09670e6a73ee098",
       "dirty": false
     },
     "proxy": {
-      "sha": "3e2a3a7ea3d1728b9b15d17fabaa15beabe2e645",
+      "sha": "ea97c84db469f258201ef2f3ce54d74edcdc6a07",
       "dirty": false
     }
   },
@@ -170,7 +170,7 @@
     "lib/glass/open-url.mjs": "8045ef1dc766e395849189636d0b79d5ff90831fc4da6aeefb1493a33bdbcdd2",
     "lib/glass/pi-relay-extension.mjs": "ed8b47a64b63533bc071afc5ca25ea99433aee6168bbd63a9600070eaddde33c",
     "lib/glass/release-notes.mjs": "57ffe01cfad3c61de01dc09a660752bc8fc2ed811db10295e0a616e44fb6e15b",
-    "lib/glass/routing.mjs": "16d9a544d0b8db7cd3f5f5489683aafae7ea44037e7b64b6190b553361066f96",
+    "lib/glass/routing.mjs": "52d4f4eba8e3b292093545fcbf5d904232af565eaaaea68954cf046009979c48",
     "lib/glass/skills.mjs": "64f3f03d55406d4f2bf20c25fb07defbfda4643f302955739da32bc0132c0720",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
@@ -220,11 +220,11 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "8c453ab915aa5fafeebe1b577b5d91c853e25cbba64d79a14a7e0b1100194378",
+    "package.json": "40db16c4b701052b64a1f07c0b042c284d26976ffa3b19435d6dfb6956fcfa6a",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
-    "proxy/dist/usage-cache.js": "4faff1e1a7b20826f5a2cd1b67784797fd26987e0be07159d242da7ea063a003",
+    "proxy/dist/usage-cache.js": "0d98ee92027c74811adb15c03afc1bdd1992a02dcfa9bc5eede4fdceafd93eaf",
     "proxy/proxy-bridge/anthropic-forward.mjs": "0b374ac257e03d0d89caabaa7f3f4d9ee65f93f39ae9e777d0fcda9c5ff6f960",
     "proxy/proxy-bridge/anthropic-headers.mjs": "80324cd288c6d7ee89062fe1f9974b3c05ba903944f9bb1a74a2b264b857ebaa",
     "proxy/proxy-bridge/context-capture.mjs": "b07bcb8a498db26180b99e726657b66dfcb70538eb67b6a75f4613446daa46e9",
@@ -266,44 +266,40 @@
     "tests/network.test.mjs": "86ccf81c267ed708c3c576b89353a95acb6d5e0ed8e15e03a01199f05e654601",
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
-    "tests/routing-telemetry.test.mjs": "98a47155da1408f9f12f2c9a46112805f7bf20ff71cd6e72c00ee124b3dcec09",
+    "tests/routing-telemetry.test.mjs": "ffea60197c123372776733c8755d9cd4df3d9dc79a8d32d0a07ace847e2f7cfc",
     "tests/routing.test.mjs": "abd4b0fcf13e91f955c2cac7485be4e08e534fb0d4c5aebd16f2bdaa25c063b3",
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-gT2IiIhM.js": "251bf16c0d76c970fa70f98aa3b4688ad259cf198d9ab17aef0ec147d86a9dc7",
-    "ui/assets/JobClassesTab-D6yNo6KV.js": "154f0ebc6d0fee71a348595d2d82bb6784a08e3bb9773c8a5175f7c3b4eb915a",
-    "ui/assets/TrialsTab-BdJHTK6k.js": "6bff80651ee6557969c2eb7c9502d9fd5eefbb074a9a7a5cc55b7a6a47960afc",
-    "ui/assets/index-CDZz5593.js": "4cf8c22f57a5e8ed1249292ae338c91a694a890a51327faedc4c8d45c143b5d7",
+    "ui/assets/CostTab-Bbk4T4u_.js": "c0f237436449d0398d27f1f589e5e0e18ab19d179a52a60f5f78d75ba4064069",
+    "ui/assets/JobClassesTab-YTQ-98cl.js": "c06dd24547a055760766ba6f00a4e4eb8570e7f322450d49e5e6a67df8f26283",
+    "ui/assets/TrialsTab-cz2J20wY.js": "f42ecebf758b46a586d60484867b4f244ac6c4ca0462ba05a6326276365fb084",
     "ui/assets/index-CtCPfbK4.css": "4ffe067864a1216ab0f48962cf600a415c09b4b70bf80328592ceefdf34a972b",
+    "ui/assets/index-DAY_8WMj.js": "a27686d24d2d8105c0a78db36b9a61c00101b3be94204a92686521dc9af1f1d4",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "c628da7fba2fc1b332c304d3ee6829a720d0691affa5a08812cca7de42f0d29a"
+    "ui/index.html": "806bb5839743bd9f8c04c29d422d2bcc20cca9533ee0c938d2a31b88ef5dd1dd"
   },
   "release": {
-    "version": "0.1.120",
+    "version": "0.1.121",
     "since": {
-      "version": "0.1.119",
-      "coding": "dbe5ff5d530e968b5a9c332ad708a848155fcb24",
+      "version": "0.1.120",
+      "coding": "805a6fc09983b05775fe78bf5bb749b647fe51a9",
       "proxy": "3e2a3a7ea3d1728b9b15d17fabaa15beabe2e645"
     },
-    "summary": "routing tiles and totals count the whole window",
+    "summary": "cache hit share counts cache writes; chain rows record cache_reported",
     "changes": [
       {
-        "title": "ci(glass): macOS tests in their own non-blocking workflow",
-        "ref": "fwornle/coding#100"
+        "title": "fix(glass): cache hit share counts cache writes as prompt",
+        "ref": "fwornle/coding#104"
       },
       {
-        "title": "ci(glass): macOS tests weekly and on dispatch, not on PRs",
-        "ref": "fwornle/coding#101"
-      },
-      {
-        "title": "fix(glass): routing tiles and totals count the whole window; Served by shows none",
-        "ref": "fwornle/coding#102"
+        "title": "fix(chain): record cache_reported on fallback-chain rows",
+        "ref": "proxy#110"
       }
     ]
   }
