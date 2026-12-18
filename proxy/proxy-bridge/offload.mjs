@@ -43,7 +43,9 @@ export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 export const DEFAULT_OFFLOAD = Object.freeze({
   enabled: false,
   agents: Object.freeze({ opencode: false, pi: false, copilot: false }),
-  target: Object.freeze({ name: 'local', url: '', models: Object.freeze({ small: '', medium: '', high: '' }) }),
+  // thinking: per band, true/false sets chat_template_kwargs.enable_thinking on
+  // the offloaded call; a band left out keeps the model's own default.
+  target: Object.freeze({ name: 'local', url: '', models: Object.freeze({ small: '', medium: '', high: '' }), thinking: Object.freeze({}) }),
   bands: Object.freeze(['small']),
   classifier: false,
   maxInputTokens: 3000,
@@ -70,6 +72,7 @@ export function normalizeOffloadConfig(raw = {}) {
   const r = raw && typeof raw === 'object' ? raw : {};
   const t = r.target && typeof r.target === 'object' ? r.target : {};
   const m = t.models && typeof t.models === 'object' ? t.models : {};
+  const th = t.thinking && typeof t.thinking === 'object' && !Array.isArray(t.thinking) ? t.thinking : {};
   // A bare http://host:port is the server's root, not its OpenAI API: the
   // compatible servers answer under /v1, and a gateway may forward anything else
   // to a backend — /models on the cluster gateway does, and fails with the
@@ -85,6 +88,8 @@ export function normalizeOffloadConfig(raw = {}) {
       name: String(t.name || DEFAULT_OFFLOAD.target.name).trim().slice(0, 40) || DEFAULT_OFFLOAD.target.name,
       url: /^https?:\/\/[^\s]+$/.test(url) ? url : '',
       models: Object.fromEntries(BAND_ORDER.map((b) => [b, String(m[b] || '').trim().slice(0, 200)])),
+      // Only a real boolean counts: "false" or 0 from a hand edit is not a choice.
+      thinking: Object.fromEntries(BAND_ORDER.filter((b) => typeof th[b] === 'boolean').map((b) => [b, th[b]])),
     },
     bands: Array.isArray(r.bands) ? bands : [...DEFAULT_OFFLOAD.bands],
     classifier: r.classifier === true,
@@ -377,6 +382,17 @@ export function createOffloader({
     let reader = null;
     try {
       const out = { ...body, model: decision.model };
+      // A reasoning model (qwen3.8-27b) thinks by default, and on a short
+      // foreground prompt the thinking IS the latency: measured on turing2
+      // 2026-12-18, thinking off answers a short prompt in ~0.2 s. The band's
+      // setting wins over the agent's for enable_thinking only; anything else
+      // the agent put in chat_template_kwargs travels unchanged.
+      const think = cfg.target.thinking[decision.band];
+      if (typeof think === 'boolean') {
+        const sent = body.chat_template_kwargs && typeof body.chat_template_kwargs === 'object' && !Array.isArray(body.chat_template_kwargs)
+          ? body.chat_template_kwargs : {};
+        out.chat_template_kwargs = { ...sent, enable_thinking: think };
+      }
       if (out.stream === true) out.stream_options = { ...(out.stream_options || {}), include_usage: true };
       const r = await fetch(`${cfg.target.url}/chat/completions`, {
         method: 'POST',
