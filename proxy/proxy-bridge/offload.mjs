@@ -43,7 +43,9 @@ export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 export const DEFAULT_OFFLOAD = Object.freeze({
   enabled: false,
   agents: Object.freeze({ opencode: false, pi: false, copilot: false }),
-  target: Object.freeze({ name: 'local', url: '', models: Object.freeze({ small: '', medium: '', high: '' }) }),
+  // thinking: per band, true/false sets chat_template_kwargs.enable_thinking on
+  // the offloaded call; a band left out keeps the model's own default.
+  target: Object.freeze({ name: 'local', url: '', models: Object.freeze({ small: '', medium: '', high: '' }), thinking: Object.freeze({}) }),
   bands: Object.freeze(['small']),
   classifier: false,
   maxInputTokens: 3000,
@@ -70,6 +72,7 @@ export function normalizeOffloadConfig(raw = {}) {
   const r = raw && typeof raw === 'object' ? raw : {};
   const t = r.target && typeof r.target === 'object' ? r.target : {};
   const m = t.models && typeof t.models === 'object' ? t.models : {};
+  const th = t.thinking && typeof t.thinking === 'object' && !Array.isArray(t.thinking) ? t.thinking : {};
   // A bare http://host:port is the server's root, not its OpenAI API: the
   // compatible servers answer under /v1, and a gateway may forward anything else
   // to a backend — /models on the cluster gateway does, and fails with the
@@ -85,6 +88,8 @@ export function normalizeOffloadConfig(raw = {}) {
       name: String(t.name || DEFAULT_OFFLOAD.target.name).trim().slice(0, 40) || DEFAULT_OFFLOAD.target.name,
       url: /^https?:\/\/[^\s]+$/.test(url) ? url : '',
       models: Object.fromEntries(BAND_ORDER.map((b) => [b, String(m[b] || '').trim().slice(0, 200)])),
+      // Only a real boolean counts: "false" or 0 from a hand edit is not a choice.
+      thinking: Object.fromEntries(BAND_ORDER.filter((b) => typeof th[b] === 'boolean').map((b) => [b, th[b]])),
     },
     bands: Array.isArray(r.bands) ? bands : [...DEFAULT_OFFLOAD.bands],
     classifier: r.classifier === true,
@@ -111,9 +116,56 @@ export function callerBand(wire, body) {
   return { band: 'medium', source: 'model' };
 }
 
-/** ~4 characters per token over the JSON the target would receive. */
+/**
+ * Characters per token of the self-hosted target's tokenizer on what agents send.
+ * Measured 2026-12-18 against the cluster's own prompt_tokens: a CLAUDE.md 4.09,
+ * JavaScript 3.66, YAML 3.59. 3.5 errs towards a larger estimate, so a prompt at
+ * the size limit is kept rather than sent to prefill past the foreground budget.
+ */
+export const CHARS_PER_TOKEN = 3.5;
+/** The chat template's per-message wrapping (role markers, separators). */
+export const MESSAGE_OVERHEAD_TOKENS = 5;
+/**
+ * What one image costs as input on a vision model (a provider resizes it first, so
+ * its encoded size says little). Only used for the reported estimate: a request
+ * carrying images is kept off a text-only target before size is considered.
+ */
+export const IMAGE_TOKENS = 1600;
+
+const isImagePart = (v) => ['image_url', 'image', 'input_image'].includes(v?.type);
+
+/** Characters of text and number of images in a request body's messages/tools. */
+function measure(v, acc, depth = 0) {
+  if (depth > 64 || v == null) return acc;
+  if (typeof v === 'string') { acc.chars += v.length; return acc; }
+  if (typeof v === 'number' || typeof v === 'boolean') { acc.chars += String(v).length; return acc; }
+  if (Array.isArray(v)) { for (const x of v) measure(x, acc, depth + 1); return acc; }
+  if (typeof v === 'object') {
+    // The image's payload (base64, often hundreds of KB) is not text the model reads.
+    if (isImagePart(v)) { acc.images += 1; return acc; }
+    for (const [k, x] of Object.entries(v)) { acc.chars += k.length; measure(x, acc, depth + 1); }
+  }
+  return acc;
+}
+
+/**
+ * Input size of a request in the target's tokens: the text it carries (string
+ * values and keys, not the JSON escaping around them) at CHARS_PER_TOKEN, plus the
+ * template's per-message overhead and IMAGE_TOKENS per image. Dividing the JSON by
+ * 4 counted a base64 screenshot as ~77K tokens and kept every later turn of the
+ * session as "too large" (a 32K-token pi turn was estimated at ~96K).
+ */
 export function estimateInputTokens(body) {
-  try { return Math.ceil(JSON.stringify({ m: body?.messages, t: body?.tools }).length / 4); } catch { return Infinity; }
+  try {
+    const messages = Array.isArray(body?.messages) ? body.messages : [];
+    const { chars, images } = measure([messages, body?.tools ?? []], { chars: 0, images: 0 });
+    return Math.ceil(chars / CHARS_PER_TOKEN) + messages.length * MESSAGE_OVERHEAD_TOKENS + images * IMAGE_TOKENS;
+  } catch { return Infinity; }
+}
+
+/** How many images a request's messages carry (image_url / image / input_image parts). */
+export function countImages(body) {
+  try { return measure(body?.messages ?? [], { chars: 0, images: 0 }).images; } catch { return 0; }
 }
 
 /**
@@ -347,6 +399,10 @@ export function createOffloader({
     if (!cfg.bands.includes(band)) return finish(keep('band_not_offloaded', `band ${band} not offloaded`, decided));
     const model = cfg.target.models[band];
     if (!model) return finish(keep('no_model', `no ${cfg.target.name} model chosen for ${band}`, decided));
+    // The target is text-only (the cluster answers 400 "At most 0 image(s)"), so an image
+    // anywhere in the history keeps the call — and every later turn that still carries it.
+    const images = countImages(body);
+    if (images > 0) return finish(keep('has_images', `request carries ${images} image(s); ${cfg.target.name} takes text only`, decided));
     const estTokens = estimateInputTokens(body);
     if (estTokens > cfg.maxInputTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${cfg.maxInputTokens}`, { ...decided, estTokens }));
     // Down: the class of the health probe's own failure (refused → network_error, …).
@@ -377,6 +433,17 @@ export function createOffloader({
     let reader = null;
     try {
       const out = { ...body, model: decision.model };
+      // A reasoning model (qwen3.8-27b) thinks by default, and on a short
+      // foreground prompt the thinking IS the latency: measured on turing2
+      // 2026-12-18, thinking off answers a short prompt in ~0.2 s. The band's
+      // setting wins over the agent's for enable_thinking only; anything else
+      // the agent put in chat_template_kwargs travels unchanged.
+      const think = cfg.target.thinking[decision.band];
+      if (typeof think === 'boolean') {
+        const sent = body.chat_template_kwargs && typeof body.chat_template_kwargs === 'object' && !Array.isArray(body.chat_template_kwargs)
+          ? body.chat_template_kwargs : {};
+        out.chat_template_kwargs = { ...sent, enable_thinking: think };
+      }
       if (out.stream === true) out.stream_options = { ...(out.stream_options || {}), include_usage: true };
       const r = await fetch(`${cfg.target.url}/chat/completions`, {
         method: 'POST',
