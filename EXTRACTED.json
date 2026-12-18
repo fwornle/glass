@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "dc8ee4d6a3c7b51daf8fced3b09670e6a73ee098",
+      "sha": "2a080be656b130f49de62c2db448fc38d3ff676d",
       "dirty": false
     },
     "proxy": {
-      "sha": "ea97c84db469f258201ef2f3ce54d74edcdc6a07",
+      "sha": "e599efa273b5c06b26a4098758ccee24dce5aca9",
       "dirty": false
     }
   },
@@ -170,7 +170,7 @@
     "lib/glass/open-url.mjs": "8045ef1dc766e395849189636d0b79d5ff90831fc4da6aeefb1493a33bdbcdd2",
     "lib/glass/pi-relay-extension.mjs": "ed8b47a64b63533bc071afc5ca25ea99433aee6168bbd63a9600070eaddde33c",
     "lib/glass/release-notes.mjs": "57ffe01cfad3c61de01dc09a660752bc8fc2ed811db10295e0a616e44fb6e15b",
-    "lib/glass/routing.mjs": "52d4f4eba8e3b292093545fcbf5d904232af565eaaaea68954cf046009979c48",
+    "lib/glass/routing.mjs": "ae2d9edd016ea733ad73a5353b6a6671f6dfe86d43dbc1b25c943f0ff5a163e0",
     "lib/glass/skills.mjs": "64f3f03d55406d4f2bf20c25fb07defbfda4643f302955739da32bc0132c0720",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
@@ -220,7 +220,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "40db16c4b701052b64a1f07c0b042c284d26976ffa3b19435d6dfb6956fcfa6a",
+    "package.json": "2725b22cde59fb233941b399a141b25b0315284d3a08a28e018e808b1643348f",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,7 +243,7 @@
     "proxy/proxy-bridge/openai-passthrough.mjs": "ad787d236cbd94bb5fe7ad0152f6ce2e1ecd9b5d654e995fc491eca7597d1e58",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
-    "proxy/proxy-bridge/routing-trail.mjs": "e8ef19133cb6e2a79a050d007dbabc9bfa3160899cea47d409ee8a27a700e98a",
+    "proxy/proxy-bridge/routing-trail.mjs": "314ba7bbec70a10869cc86ece43e6968bcb885db5449337eb45d2d2c3411fb58",
     "proxy/proxy-bridge/shim-tools.mjs": "28ca685e132e4d4f0accab4ec8c1ee8568d426975fffca75c2b19268475c4b9b",
     "proxy/proxy-bridge/turn-band.mjs": "6f7a6e301266b5f428ccbe8203b71e6304f504756d43248bb84420d7eaa6dbef",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
@@ -266,40 +266,40 @@
     "tests/network.test.mjs": "86ccf81c267ed708c3c576b89353a95acb6d5e0ed8e15e03a01199f05e654601",
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
-    "tests/routing-telemetry.test.mjs": "ffea60197c123372776733c8755d9cd4df3d9dc79a8d32d0a07ace847e2f7cfc",
+    "tests/routing-telemetry.test.mjs": "6977c643079a2a3ba747a1026be5dcf920397a837b91b5bdf28995838bd2c217",
     "tests/routing.test.mjs": "abd4b0fcf13e91f955c2cac7485be4e08e534fb0d4c5aebd16f2bdaa25c063b3",
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-Bbk4T4u_.js": "c0f237436449d0398d27f1f589e5e0e18ab19d179a52a60f5f78d75ba4064069",
-    "ui/assets/JobClassesTab-YTQ-98cl.js": "c06dd24547a055760766ba6f00a4e4eb8570e7f322450d49e5e6a67df8f26283",
-    "ui/assets/TrialsTab-cz2J20wY.js": "f42ecebf758b46a586d60484867b4f244ac6c4ca0462ba05a6326276365fb084",
+    "ui/assets/CostTab-BX760oOZ.js": "c71a28a08da7beac801cb7846bf1083315eed0636d0dc8a2af21af200ffcd061",
+    "ui/assets/JobClassesTab-dzrs8eXt.js": "241c4f5b5b99d1b31599c17c3862c9e515b49dcc5562d715128fca1bba7da9e2",
+    "ui/assets/TrialsTab-Cc-J7piZ.js": "8e26111de1b384e2acaaa2d9ce776a84df224ae23466d8e94c83e9591ac620c5",
     "ui/assets/index-CtCPfbK4.css": "4ffe067864a1216ab0f48962cf600a415c09b4b70bf80328592ceefdf34a972b",
-    "ui/assets/index-DAY_8WMj.js": "a27686d24d2d8105c0a78db36b9a61c00101b3be94204a92686521dc9af1f1d4",
+    "ui/assets/index-Dfo_X5pk.js": "c249b46a303aa54d2b90e802a01fa629c0526d4e3f6a94f249aab3602634fbc8",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "806bb5839743bd9f8c04c29d422d2bcc20cca9533ee0c938d2a31b88ef5dd1dd"
+    "ui/index.html": "87253199187213b55b2c793e7c6d3214ef3587d8b78bf5687a669835098d12b8"
   },
   "release": {
-    "version": "0.1.121",
+    "version": "0.1.122",
     "since": {
-      "version": "0.1.120",
-      "coding": "805a6fc09983b05775fe78bf5bb749b647fe51a9",
-      "proxy": "3e2a3a7ea3d1728b9b15d17fabaa15beabe2e645"
+      "version": "0.1.121",
+      "coding": "dc8ee4d6a3c7b51daf8fced3b09670e6a73ee098",
+      "proxy": "ea97c84db469f258201ef2f3ce54d74edcdc6a07"
     },
-    "summary": "cache hit share counts cache writes; chain rows record cache_reported",
+    "summary": "falls back when the cluster rejects a model name",
     "changes": [
       {
-        "title": "fix(glass): cache hit share counts cache writes as prompt",
-        "ref": "fwornle/coding#104"
+        "title": "fix(glass): an offload nothing answered is failed, not offloaded",
+        "ref": "coding@ccac35ca2"
       },
       {
-        "title": "fix(chain): record cache_reported on fallback-chain rows",
-        "ref": "proxy#110"
+        "title": "fix(glass): neutral provider names in the unserved-offload telemetry test",
+        "ref": "fwornle/coding#107"
       }
     ]
   }
