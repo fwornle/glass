@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "8a639277bd99078af60d42c19a1ddb1737bc329f",
+      "sha": "99525c2bdd1dbd90e852bc806810448240b6c26c",
       "dirty": false
     },
     "proxy": {
-      "sha": "7cabd3de0bc55b8afab086ed6e489677a0a6259e",
+      "sha": "f80816446d82073a05cc88ed38c5362ea87cacdb",
       "dirty": false
     }
   },
@@ -220,7 +220,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "a0abed8fc61df773c9cc904a9eb07672773464cb693cfa62055a78852410e4f4",
+    "package.json": "52b473d24d3b98357d4a786df9529f09b50d781e7f7b0a0a165e37957ba45c3e",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -239,11 +239,11 @@
     "proxy/proxy-bridge/model-canonical.mjs": "cecffe2ae82b8faca557fecd4fc41378ac48450a220d48cad9b00e5b7deafa58",
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
-    "proxy/proxy-bridge/offload.mjs": "726896f30983a63c4bd1d390aea274ceb741cb3eefc65d4663510d2b235e5798",
+    "proxy/proxy-bridge/offload.mjs": "c270825e231b15458f54c68264b46cfe36ad989a9b843bf855666177d0897697",
     "proxy/proxy-bridge/openai-passthrough.mjs": "ad787d236cbd94bb5fe7ad0152f6ce2e1ecd9b5d654e995fc491eca7597d1e58",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
-    "proxy/proxy-bridge/routing-trail.mjs": "314ba7bbec70a10869cc86ece43e6968bcb885db5449337eb45d2d2c3411fb58",
+    "proxy/proxy-bridge/routing-trail.mjs": "c5c7210bb2cbe53992144ccb2f599fb9dffab0ab2a923d9a3b2861310bd221bb",
     "proxy/proxy-bridge/shim-tools.mjs": "28ca685e132e4d4f0accab4ec8c1ee8568d426975fffca75c2b19268475c4b9b",
     "proxy/proxy-bridge/turn-band.mjs": "6f7a6e301266b5f428ccbe8203b71e6304f504756d43248bb84420d7eaa6dbef",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
@@ -285,28 +285,17 @@
     "ui/index.html": "9c8d8fa183f1f8d069e2070c8665c6844a6b0ab2a05a86f899ffa79dc85cddd8"
   },
   "release": {
-    "version": "0.1.123",
+    "version": "0.1.124",
     "since": {
-      "version": "0.1.122",
-      "coding": "2a080be656b130f49de62c2db448fc38d3ff676d",
-      "proxy": "e599efa273b5c06b26a4098758ccee24dce5aca9"
+      "version": "0.1.123",
+      "coding": "8a639277bd99078af60d42c19a1ddb1737bc329f",
+      "proxy": "7cabd3de0bc55b8afab086ed6e489677a0a6259e"
     },
+    "summary": "offload sizes prompts in target tokens and keeps image turns off text-only endpoints",
     "changes": [
       {
-        "title": "feat(offload): per-machine offload settings in the LLM Routing dialog; thinking per band in glass",
-        "ref": "coding@1edf83612"
-      },
-      {
-        "title": "chore(glass): release 0.1.123",
-        "ref": "coding@d9a68b494"
-      },
-      {
-        "title": "docs(glass): a generic offload endpoint in the example, not an internal host",
-        "ref": "coding@429ce59d9"
-      },
-      {
-        "title": "Per-machine offload settings: API, fail-safe overlay, offload thinking per band",
-        "ref": "proxy#115"
+        "title": "fix(offload): estimate prompts in target tokens; keep image turns off text-only targets",
+        "ref": "proxy#116"
       }
     ]
   }
