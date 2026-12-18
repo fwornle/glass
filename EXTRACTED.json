@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "3ea4a6240ae235da0515e0be540faa58ed785b71",
+      "sha": "805a6fc09983b05775fe78bf5bb749b647fe51a9",
       "dirty": false
     },
     "proxy": {
@@ -30,7 +30,7 @@
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
     "config/redaction/redaction-patterns.json": "b676f618434a026f7607519e1184c3c80c1e101559be5738e9cc26cf213d9635",
     "docs/_tiers/architecture.deep.md": "a28b6fccacf62e5ceae82c2af8106ce5c7f4d169a3752440c6c21846a3ee93a9",
-    "docs/_tiers/cluster.deep.md": "71d160303becf1d030e9b0a8e962aa937aff0b573e55642e4bf9bde0c7863f86",
+    "docs/_tiers/cluster.deep.md": "1f4f73ce1f3d43845d791c14f07094df97bcfb129ef4191498da6bd9bfeacfc8",
     "docs/_tiers/comparing-runs.deep.md": "6c2198b214b1e4bc04d95ad07de3cfe84392c7b1de8abc476b8928c4ab9fd921",
     "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
     "docs/_tiers/development.deep.md": "ae1a48bf98dee066d1452891b9189d681ea6629679dbd735080e7ae3b684a4dc",
@@ -39,7 +39,7 @@
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
     "docs/_tiers/models.deep.md": "f030abb316f8963dedde4c6a367f38f1ffb4cbeaf27fcc89fafe6c28b963ce9f",
-    "docs/_tiers/offload.deep.md": "1e4a2a07cbddb03ea8b39c9f3831e217d2e148fdf0cb787b07b7a41b54a19424",
+    "docs/_tiers/offload.deep.md": "6680f41ef290ccc224e3d3d8dcd67fbd86d837450dd3de033a16006d690a26a6",
     "docs/_tiers/privacy.deep.md": "004ab71742c4f8b54978735cc5abb1403d345a9f6b0940808a04037bce2fcfd1",
     "docs/_tiers/reference.deep.md": "a5de4625120893a40403640527764eb6a7e504fe5c32834a3be7c40891cfa39a",
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
@@ -51,7 +51,7 @@
     "docs/assets/overview.css": "b46ee1bc44946d483aee1bfe81825194a42b343c9020d63f6737d287b098838c",
     "docs/assets/overview.js": "98ecba4bbdbef7fbc9548c2dafc06976403f3318bbff9360d7f618e6bf04cbb1",
     "docs/assets/tabbed-toc.js": "8d0eccdf5887f9718766cadd2f89888ddcf925e1dc447ceaeb3dc308ac43da37",
-    "docs/cluster.md": "1e38bbb0191e29be4efb0cfd984ebf2b5be71bd941bcc882eaff9127dd524391",
+    "docs/cluster.md": "e4a185ac5c63beeb35f5a4a905b3505013606c3fb8bea328ac81311b10ae303b",
     "docs/comparing-runs.md": "3f586bf78ce5b196a0d27be3d89a9731011c8cba294533f12009dde34923eed2",
     "docs/connectivity.md": "dde4582527b080f657f6b9c725b9b73d2a7c27ba67798edae9cab222c6b95164",
     "docs/context-window.md": "9e50526bb32ac5113ff91838fa3b920a448378e0aa3584612d88c837d1939ed3",
@@ -170,12 +170,12 @@
     "lib/glass/open-url.mjs": "8045ef1dc766e395849189636d0b79d5ff90831fc4da6aeefb1493a33bdbcdd2",
     "lib/glass/pi-relay-extension.mjs": "ed8b47a64b63533bc071afc5ca25ea99433aee6168bbd63a9600070eaddde33c",
     "lib/glass/release-notes.mjs": "57ffe01cfad3c61de01dc09a660752bc8fc2ed811db10295e0a616e44fb6e15b",
-    "lib/glass/routing.mjs": "88f20561059be4c7fa399ce3e14b527af4cc1116c64f2f425b86c3b05a999c52",
+    "lib/glass/routing.mjs": "16d9a544d0b8db7cd3f5f5489683aafae7ea44037e7b64b6190b553361066f96",
     "lib/glass/skills.mjs": "64f3f03d55406d4f2bf20c25fb07defbfda4643f302955739da32bc0132c0720",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
-    "lib/glass/ui-api.mjs": "a44f9b1f2f1ee5ce510650ab0524739309eff3aadad89d8ce70176df0ba91309",
+    "lib/glass/ui-api.mjs": "4ef749ee57904a6bdc1bbe62c96fa5101d2604b752f042d6b54fa2aa3d1b13b3",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
     "lib/glass/wiring.mjs": "9ac64ba4eeaa61fe81b2e93639327dc3973b3798fff7d9ad785fab1ef261e3ac",
     "lib/history/paths.cjs": "7bd86f1bdcf66b91fff2151eded041b011ed3e312df0285819641ebd7373bcbe",
@@ -220,7 +220,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "8a9654c4262c21d092754315500658f006fb66f2cb1420d6dd2690dfa07e9a2a",
+    "package.json": "8c453ab915aa5fafeebe1b577b5d91c853e25cbba64d79a14a7e0b1100194378",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -266,32 +266,32 @@
     "tests/network.test.mjs": "86ccf81c267ed708c3c576b89353a95acb6d5e0ed8e15e03a01199f05e654601",
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
-    "tests/routing-telemetry.test.mjs": "17ffcfe7a6153f6a654743ac96a76ac0343bac0f41813cad1dcbd7285cb0ff09",
-    "tests/routing.test.mjs": "e7e79e3c71a1d6c74024ff334b44220bfbe2b425c2cbf31191a99c459076c828",
+    "tests/routing-telemetry.test.mjs": "98a47155da1408f9f12f2c9a46112805f7bf20ff71cd6e72c00ee124b3dcec09",
+    "tests/routing.test.mjs": "abd4b0fcf13e91f955c2cac7485be4e08e534fb0d4c5aebd16f2bdaa25c063b3",
     "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-CXpeC28o.js": "6f63912e9c7884f0d85a0cb6d0458a732076d62914f7acefb7f55deb8c0bef48",
-    "ui/assets/JobClassesTab-C2rvxIwy.js": "d0bebb29742173c8527e9a1db8ce5b0d5cd69872106b9e99a43da54d62edc684",
-    "ui/assets/TrialsTab-DGo7rnbP.js": "4d36e54877c0c3753067984278c60bb94a50ff52fd1bba3013758d92f7964e25",
+    "ui/assets/CostTab-gT2IiIhM.js": "251bf16c0d76c970fa70f98aa3b4688ad259cf198d9ab17aef0ec147d86a9dc7",
+    "ui/assets/JobClassesTab-D6yNo6KV.js": "154f0ebc6d0fee71a348595d2d82bb6784a08e3bb9773c8a5175f7c3b4eb915a",
+    "ui/assets/TrialsTab-BdJHTK6k.js": "6bff80651ee6557969c2eb7c9502d9fd5eefbb074a9a7a5cc55b7a6a47960afc",
+    "ui/assets/index-CDZz5593.js": "4cf8c22f57a5e8ed1249292ae338c91a694a890a51327faedc4c8d45c143b5d7",
     "ui/assets/index-CtCPfbK4.css": "4ffe067864a1216ab0f48962cf600a415c09b4b70bf80328592ceefdf34a972b",
-    "ui/assets/index-EyEofyVh.js": "c1e1e2c6151428eb5cb1badb4594c2004aee3195365b0ef4c437f1b4f942443d",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "9e6cb97592939046f5636c3c8ba0f961f2e4dbe86d4a1369ec711ff143c69337"
+    "ui/index.html": "c628da7fba2fc1b332c304d3ee6829a720d0691affa5a08812cca7de42f0d29a"
   },
   "release": {
-    "version": "0.1.119",
+    "version": "0.1.120",
     "since": {
-      "version": "0.1.118",
-      "coding": "cabab6cb7511e1da90fe7555939052e1cff08a58",
+      "version": "0.1.119",
+      "coding": "dbe5ff5d530e968b5a9c332ad708a848155fcb24",
       "proxy": "3e2a3a7ea3d1728b9b15d17fabaa15beabe2e645"
     },
-    "summary": "the Routing list says why a call fell back",
+    "summary": "routing tiles and totals count the whole window",
     "changes": [
       {
         "title": "ci(glass): macOS tests in their own non-blocking workflow",
@@ -300,6 +300,10 @@
       {
         "title": "ci(glass): macOS tests weekly and on dispatch, not on PRs",
         "ref": "fwornle/coding#101"
+      },
+      {
+        "title": "fix(glass): routing tiles and totals count the whole window; Served by shows none",
+        "ref": "fwornle/coding#102"
       }
     ]
   }
