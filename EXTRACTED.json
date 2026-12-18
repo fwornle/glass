@@ -300,6 +300,10 @@
       {
         "title": "fix(glass): neutral provider names in the unserved-offload telemetry test",
         "ref": "fwornle/coding#107"
+      },
+      {
+        "title": "fix(proxy): fall back to the next provider when a self-hosted endpoint rejects the model name (a 404 naming the model)",
+        "ref": "proxy#112"
       }
     ]
   }
