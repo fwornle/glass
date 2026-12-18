@@ -116,56 +116,9 @@ export function callerBand(wire, body) {
   return { band: 'medium', source: 'model' };
 }
 
-/**
- * Characters per token of the self-hosted target's tokenizer on what agents send.
- * Measured 2026-12-18 against the cluster's own prompt_tokens: a CLAUDE.md 4.09,
- * JavaScript 3.66, YAML 3.59. 3.5 errs towards a larger estimate, so a prompt at
- * the size limit is kept rather than sent to prefill past the foreground budget.
- */
-export const CHARS_PER_TOKEN = 3.5;
-/** The chat template's per-message wrapping (role markers, separators). */
-export const MESSAGE_OVERHEAD_TOKENS = 5;
-/**
- * What one image costs as input on a vision model (a provider resizes it first, so
- * its encoded size says little). Only used for the reported estimate: a request
- * carrying images is kept off a text-only target before size is considered.
- */
-export const IMAGE_TOKENS = 1600;
-
-const isImagePart = (v) => ['image_url', 'image', 'input_image'].includes(v?.type);
-
-/** Characters of text and number of images in a request body's messages/tools. */
-function measure(v, acc, depth = 0) {
-  if (depth > 64 || v == null) return acc;
-  if (typeof v === 'string') { acc.chars += v.length; return acc; }
-  if (typeof v === 'number' || typeof v === 'boolean') { acc.chars += String(v).length; return acc; }
-  if (Array.isArray(v)) { for (const x of v) measure(x, acc, depth + 1); return acc; }
-  if (typeof v === 'object') {
-    // The image's payload (base64, often hundreds of KB) is not text the model reads.
-    if (isImagePart(v)) { acc.images += 1; return acc; }
-    for (const [k, x] of Object.entries(v)) { acc.chars += k.length; measure(x, acc, depth + 1); }
-  }
-  return acc;
-}
-
-/**
- * Input size of a request in the target's tokens: the text it carries (string
- * values and keys, not the JSON escaping around them) at CHARS_PER_TOKEN, plus the
- * template's per-message overhead and IMAGE_TOKENS per image. Dividing the JSON by
- * 4 counted a base64 screenshot as ~77K tokens and kept every later turn of the
- * session as "too large" (a 32K-token pi turn was estimated at ~96K).
- */
+/** ~4 characters per token over the JSON the target would receive. */
 export function estimateInputTokens(body) {
-  try {
-    const messages = Array.isArray(body?.messages) ? body.messages : [];
-    const { chars, images } = measure([messages, body?.tools ?? []], { chars: 0, images: 0 });
-    return Math.ceil(chars / CHARS_PER_TOKEN) + messages.length * MESSAGE_OVERHEAD_TOKENS + images * IMAGE_TOKENS;
-  } catch { return Infinity; }
-}
-
-/** How many images a request's messages carry (image_url / image / input_image parts). */
-export function countImages(body) {
-  try { return measure(body?.messages ?? [], { chars: 0, images: 0 }).images; } catch { return 0; }
+  try { return Math.ceil(JSON.stringify({ m: body?.messages, t: body?.tools }).length / 4); } catch { return Infinity; }
 }
 
 /**
@@ -399,10 +352,6 @@ export function createOffloader({
     if (!cfg.bands.includes(band)) return finish(keep('band_not_offloaded', `band ${band} not offloaded`, decided));
     const model = cfg.target.models[band];
     if (!model) return finish(keep('no_model', `no ${cfg.target.name} model chosen for ${band}`, decided));
-    // The target is text-only (the cluster answers 400 "At most 0 image(s)"), so an image
-    // anywhere in the history keeps the call — and every later turn that still carries it.
-    const images = countImages(body);
-    if (images > 0) return finish(keep('has_images', `request carries ${images} image(s); ${cfg.target.name} takes text only`, decided));
     const estTokens = estimateInputTokens(body);
     if (estTokens > cfg.maxInputTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${cfg.maxInputTokens}`, { ...decided, estTokens }));
     // Down: the class of the health probe's own failure (refused → network_error, …).

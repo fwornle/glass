@@ -7,7 +7,7 @@
       "dirty": false
     },
     "proxy": {
-      "sha": "f80816446d82073a05cc88ed38c5362ea87cacdb",
+      "sha": "7cabd3de0bc55b8afab086ed6e489677a0a6259e",
       "dirty": false
     }
   },
@@ -239,11 +239,11 @@
     "proxy/proxy-bridge/model-canonical.mjs": "cecffe2ae82b8faca557fecd4fc41378ac48450a220d48cad9b00e5b7deafa58",
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
-    "proxy/proxy-bridge/offload.mjs": "c270825e231b15458f54c68264b46cfe36ad989a9b843bf855666177d0897697",
+    "proxy/proxy-bridge/offload.mjs": "726896f30983a63c4bd1d390aea274ceb741cb3eefc65d4663510d2b235e5798",
     "proxy/proxy-bridge/openai-passthrough.mjs": "ad787d236cbd94bb5fe7ad0152f6ce2e1ecd9b5d654e995fc491eca7597d1e58",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
-    "proxy/proxy-bridge/routing-trail.mjs": "c5c7210bb2cbe53992144ccb2f599fb9dffab0ab2a923d9a3b2861310bd221bb",
+    "proxy/proxy-bridge/routing-trail.mjs": "314ba7bbec70a10869cc86ece43e6968bcb885db5449337eb45d2d2c3411fb58",
     "proxy/proxy-bridge/shim-tools.mjs": "28ca685e132e4d4f0accab4ec8c1ee8568d426975fffca75c2b19268475c4b9b",
     "proxy/proxy-bridge/turn-band.mjs": "6f7a6e301266b5f428ccbe8203b71e6304f504756d43248bb84420d7eaa6dbef",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
@@ -307,10 +307,6 @@
       {
         "title": "Per-machine offload settings: API, fail-safe overlay, offload thinking per band",
         "ref": "proxy#115"
-      },
-      {
-        "title": "fix(offload): estimate prompts in target tokens; keep image turns off text-only targets",
-        "ref": "proxy#116"
       }
     ]
   }
