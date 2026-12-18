@@ -44,9 +44,11 @@ export const TARGETS = Object.freeze(['local', 'cloud', 'none']);
  * for the first one, as the row's `fallbackReason`. `overloaded` is a provider that
  * answered "busy" (429 from a self-hosted endpoint, 503 with Retry-After or overload
  * wording, the offload router's in-flight limit) — distinct from one that is down.
+ * `model_not_found` is a provider that answered but does not serve the model id the
+ * band table named (a 404 naming the model): the account is fine, the config is stale.
  */
 export const FAILURE_CLASSES = Object.freeze([
-  'quota_exhausted', 'content_filtered', 'provider_unavailable', 'network_error', 'timeout', 'gateway_5xx', 'overloaded',
+  'quota_exhausted', 'content_filtered', 'provider_unavailable', 'model_not_found', 'network_error', 'timeout', 'gateway_5xx', 'overloaded',
 ]);
 
 /** A failure no class covers: a genuine client or model error (stored as 'error'). */
@@ -90,13 +92,19 @@ export const FALLBACK_REASONS = Object.freeze([...FAILURE_CLASSES, FAILURE_OTHER
  *
  * @param {string} msg provider error message
  * @param {{status?: number, retryAfter?: string, body?: string, selfHosted?: boolean}} [ctx]
- * @returns {'quota_exhausted'|'content_filtered'|'provider_unavailable'|'network_error'|'timeout'|'gateway_5xx'|'overloaded'|null}
+ * `model_not_found` is checked before the generic tests: a 404 naming the model means
+ * this provider does not serve the id its band table picked (a cluster that changed its
+ * served aliases, a retired model). The next provider in the chain picks its own model
+ * from its own band table, so it is unaffected and the call should move on to it.
+ *
+ * @returns {'quota_exhausted'|'content_filtered'|'provider_unavailable'|'model_not_found'|'network_error'|'timeout'|'gateway_5xx'|'overloaded'|null}
  */
 export function classifyFailure(msg, ctx = {}) {
   const m = String(msg || '');
   if (ctx.status === 429 && ctx.selfHosted) return 'overloaded';
   if (ctx.status === 503 && (ctx.retryAfter || /overload|busy|capacity|queue|too many|rate.?limit/i.test(`${ctx.body || ''} ${m}`))) return 'overloaded';
   if (/CONTENT_FILTERED/.test(m)) return 'content_filtered';
+  if (/model[_ ]not[_ ]found|\bmodel\b[^\n]{0,120}\bdoes not exist|\b404\b[^\n]{0,40}\bmodel\b/i.test(m)) return 'model_not_found';
   if (/QUOTA_EXHAUSTED|quota[_ ]exceeded|rate limit|\b429\b|\b402\b/i.test(m)) return 'quota_exhausted';
   if (/AUTH_ERROR|unauthorized|\b401\b|\b403\b|PROVIDER_UNAVAILABLE|not configured|no dispatch arm/i.test(m)) return 'provider_unavailable';
   if (/ECONNRESET|ECONNREFUSED|ENOTFOUND|EPIPE|socket hang up|fetch failed|network/i.test(m)) return 'network_error';
