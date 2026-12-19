@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "0463c8b35e42e3cd2b1b03dcd7f5acae145a1297",
+      "sha": "37768b6c37a55e53735dd6062bf8a31c0c710c9c",
       "dirty": false
     },
     "proxy": {
-      "sha": "cdc53a627250e04a5d1be841b39723456d205f6f",
+      "sha": "6d48ecc1ae3d243b92fd8129e0dd7eb40268571a",
       "dirty": false
     }
   },
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "ef5fc793e40e02dbb432317d998c709978e0842e0306fa1eb57c3cedb5bc8b40",
+    "package.json": "8b8f22a55978b34f28fbd4dc5aad49495d3b2c258936ff2bbded23e4e96bf6b9",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -290,32 +290,16 @@
     "ui/index.html": "4870035e4a6ea1f7c3c6078772e3e1c9126d5ca846abc68bc7a8f9e5f346e572"
   },
   "release": {
-    "version": "0.1.129",
+    "version": "0.1.130",
     "since": {
-      "version": "0.1.128",
-      "coding": "9a07f301aa479add9db7c1a1ac2ac6da3cf916c7",
-      "proxy": "f880488410f11e9f3d88cd1a58fd64464b4a969f"
+      "version": "0.1.129",
+      "coding": "0463c8b35e42e3cd2b1b03dcd7f5acae145a1297",
+      "proxy": "cdc53a627250e04a5d1be841b39723456d205f6f"
     },
     "changes": [
       {
-        "title": "fix(glass): an unhandled rejection no longer takes the daemon down",
-        "ref": "coding@39fe447db"
-      },
-      {
-        "title": "docs(glass): offload keeps a prompt that cannot prefill within its budget",
-        "ref": "coding@6bbb46190"
-      },
-      {
-        "title": "chore(glass): release 0.1.129",
-        "ref": "coding@149cfef71"
-      },
-      {
-        "title": "chore(glass): ship the proxy's prefill-estimate.mjs, which offload.mjs now imports",
-        "ref": "coding@0463c8b35"
-      },
-      {
-        "title": "feat(offload): keep a first call whose prefill cannot fit the band's budget",
-        "ref": "proxy#124"
+        "title": "chore(glass): release 0.1.130",
+        "ref": "coding@37768b6c3"
       }
     ]
   }
