@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "ad9d656063b11dffb105525d9de112a58e2a629b",
+      "sha": "133e40102640b2317af1a3bb854dd7feee424988",
       "dirty": false
     },
     "proxy": {
@@ -29,7 +29,7 @@
     "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
     "config/redaction/redaction-patterns.json": "b676f618434a026f7607519e1184c3c80c1e101559be5738e9cc26cf213d9635",
-    "docs/_tiers/architecture.deep.md": "a28b6fccacf62e5ceae82c2af8106ce5c7f4d169a3752440c6c21846a3ee93a9",
+    "docs/_tiers/architecture.deep.md": "975d10bb9c9d18fce579f1a34e2a55a38b8fa8e820ca091e811e1b6fd7e2d505",
     "docs/_tiers/cluster.deep.md": "ef00e0f84a949bf2baece01b23cc004120f3c46c7dc27984027d07c40ac0597f",
     "docs/_tiers/comparing-runs.deep.md": "6c2198b214b1e4bc04d95ad07de3cfe84392c7b1de8abc476b8928c4ab9fd921",
     "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
@@ -46,7 +46,7 @@
     "docs/_tiers/token-usage.deep.md": "ec689f9b713d67113c3ea08645fce1a6e133282de1df8eb17c8685863e30570c",
     "docs/_tiers/troubleshooting.deep.md": "4daae56e69e6471f0450562a69de991e7768fee7814371581f7f9216f1b33214",
     "docs/align.md": "5e42d7fb15a66b0651ffdc8ce8f39c76e59fa50a6ab9b011b24bebd2a47a9353",
-    "docs/architecture.md": "94467aa82e03cfbba07b4f0e0c9b567b2590277db3af829a5b54d109e7f6623a",
+    "docs/architecture.md": "24da69c1634753bf24ced29b22b51127d96f5987ecddedf50d0c3a1a6ede3ed4",
     "docs/assets/header-decks.js": "4a9750e99062ab17df023638cddb9b62b97b43e98fb8b79f3de7d4dbe572fe11",
     "docs/assets/overview.css": "b46ee1bc44946d483aee1bfe81825194a42b343c9020d63f6737d287b098838c",
     "docs/assets/overview.js": "98ecba4bbdbef7fbc9548c2dafc06976403f3318bbff9360d7f618e6bf04cbb1",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "811d1ec06ff3ec88a4b395137296c7e737f7a3835f5117b2e81ea68034323b34",
+    "package.json": "c689a4a1d007daee95e3e3d6a165bdf0606e963835bb5e84e5629b416d92c2d5",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -290,17 +290,17 @@
     "ui/index.html": "4870035e4a6ea1f7c3c6078772e3e1c9126d5ca846abc68bc7a8f9e5f346e572"
   },
   "release": {
-    "version": "0.1.131",
+    "version": "0.1.132",
     "since": {
-      "version": "0.1.130",
-      "coding": "37768b6c37a55e53735dd6062bf8a31c0c710c9c",
-      "proxy": "6d48ecc1ae3d243b92fd8129e0dd7eb40268571a"
+      "version": "0.1.131",
+      "coding": "ad9d656063b11dffb105525d9de112a58e2a629b",
+      "proxy": "2a10c9750cdb33c648fbcb2108c67ebc11087591"
     },
-    "summary": "requests with many screenshots stay under Copilot's 5 MiB limit",
+    "summary": "docs on Copilot's 5 MiB request limit",
     "changes": [
       {
-        "title": "fix(proxy): keep a request with many screenshots under Copilot's 5 MiB limit",
-        "ref": "proxy#126"
+        "title": "docs(routing): Copilot's 5 MiB request limit and how screenshots are trimmed to fit",
+        "ref": "coding@145164d81"
       }
     ]
   }
