@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "28d5ba409d47a961a23242368ef57576b3772162",
+      "sha": "9a07f301aa479add9db7c1a1ac2ac6da3cf916c7",
       "dirty": false
     },
     "proxy": {
-      "sha": "5e378ce886713dd6490f9feba76bbb91f5e51ff2",
+      "sha": "f880488410f11e9f3d88cd1a58fd64464b4a969f",
       "dirty": false
     }
   },
@@ -106,7 +106,7 @@
     "docs/index.md": "ad7afe63cf25578ecf684f8a5f4164165dfedc3fad3ccdb6bed00ff338c0afaa",
     "docs/job-classes-overview.md": "2ae32fb5f05580d5bdd765ed8db611e3048f5eb44d69581a0b3ba15b7e84cfd1",
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
-    "docs/models.md": "60f03513298aece2a59427d7b8b787d49cd1ba18916400615acda8af8134c465",
+    "docs/models.md": "57020635af3c6a12392a716080d7f441248f49b94f0d3e5a6b1f31b33ff11701",
     "docs/offload.md": "36609d6fed660f81c0561a713634ecb6de9a3739479de702581aeacb942d6efc",
     "docs/overview.md": "c7ff602e71f640c59ac4afdd29546e483f00d3947b2cb43c276b4a1ee77aae7f",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "a4d49b2f2a0bdfd84eb0f0cd433bae27ef68ba05ac5c6f05bcd94862fd3ea14a",
+    "package.json": "0b4bd2dc518ba8744f2599502e25cde1c8fbc69329f1ae5472adac285acc36dc",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -241,7 +241,7 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "2cd548e01a8bf63aed4c9049f61d39c53f5f1e8159f885e71470810cb161a3d7",
-    "proxy/proxy-bridge/offload.mjs": "16f4a4d7980ddbe027bf6f36b5cfd8710874bed0a39bc9a9b8e3656fa48212d2",
+    "proxy/proxy-bridge/offload.mjs": "293f790dda2afa17ed07a55713cc398fc99b10b4df891e7076adf6f677815148",
     "proxy/proxy-bridge/openai-passthrough.mjs": "ad787d236cbd94bb5fe7ad0152f6ce2e1ecd9b5d654e995fc491eca7597d1e58",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
@@ -276,33 +276,37 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-0Mk1iL0O.js": "41c8106a3f0eb19d09528b00e65e085298a74b080ccbba5777fc11eefe923216",
-    "ui/assets/JobClassesTab-C-bKgD_-.js": "27e00b933d69f1a44b0cf654882c8cbe1811de46323322f9c0e42bdf1b799400",
-    "ui/assets/TrialsTab-DAakU1s9.js": "37606cb0b19fb6b1eedfe230bf007507dc6cd1bbd790e9bc4fed816cea854fb7",
+    "ui/assets/CostTab-Dsnxz-He.js": "71ff4e7f7b610f81da2da662ebeb47c9224aef6dda6a2d56af9177e80d49f7f3",
+    "ui/assets/JobClassesTab-Bz8XTyuc.js": "fdf083000b993cdbecc0d394ef4c3b1eb78a602c1209f2bbdc02ad9d52a68e76",
+    "ui/assets/TrialsTab-CW3wHiQN.js": "68d312fbe08c78297fade3e84d22f8f490ec6412cf5158316e4b685dd85e3f76",
     "ui/assets/index-BOLRCbaJ.css": "4926a13231ee96d80dd5f901be6586d60bc89c1c4f9b7f393c4e7399ed0d2ed9",
-    "ui/assets/index-pphKgqZZ.js": "7a6a1ebebab9885be05f4b8120c90aa5e8cfa39e50879ea8b8eaa26a414d1497",
+    "ui/assets/index-DxD3mSgd.js": "c4fbd0a5cf385fcca75b80feb49be976f0485fb5fd7e46fbbfb28604ca84ad27",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "a4b8680b3dd76eef259b64cdee915e4b64b09e9111c94d48f6f2065a41b12227"
+    "ui/index.html": "4870035e4a6ea1f7c3c6078772e3e1c9126d5ca846abc68bc7a8f9e5f346e572"
   },
   "release": {
-    "version": "0.1.127",
+    "version": "0.1.128",
     "since": {
-      "version": "0.1.126",
-      "coding": "034dd9b5cf3a46d77e7cc4f0f088a9e650b2eb06",
-      "proxy": "c886c3e617076d1832bcc945f95425e737ddade7"
+      "version": "0.1.127",
+      "coding": "28d5ba409d47a961a23242368ef57576b3772162",
+      "proxy": "5e378ce886713dd6490f9feba76bbb91f5e51ff2"
     },
     "changes": [
       {
-        "title": "chore(glass): release 0.1.127",
-        "ref": "coding@28d5ba409"
+        "title": "fix(glass-ui): Models page leaves out models that spent no tokens",
+        "ref": "coding@535db07e3"
       },
       {
-        "title": "feat(offload): leave earlier turns' images out instead of keeping the session",
-        "ref": "proxy#122"
+        "title": "chore(glass): release 0.1.128",
+        "ref": "coding@9a07f301a"
+      },
+      {
+        "title": "fix(offload): a timed-out offload no longer crashes the process",
+        "ref": "proxy#123"
       }
     ]
   }
