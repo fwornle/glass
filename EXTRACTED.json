@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "37768b6c37a55e53735dd6062bf8a31c0c710c9c",
+      "sha": "ad9d656063b11dffb105525d9de112a58e2a629b",
       "dirty": false
     },
     "proxy": {
-      "sha": "6d48ecc1ae3d243b92fd8129e0dd7eb40268571a",
+      "sha": "2a10c9750cdb33c648fbcb2108c67ebc11087591",
       "dirty": false
     }
   },
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "8b8f22a55978b34f28fbd4dc5aad49495d3b2c258936ff2bbded23e4e96bf6b9",
+    "package.json": "811d1ec06ff3ec88a4b395137296c7e737f7a3835f5117b2e81ea68034323b34",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -241,8 +241,8 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "2cd548e01a8bf63aed4c9049f61d39c53f5f1e8159f885e71470810cb161a3d7",
-    "proxy/proxy-bridge/offload.mjs": "998df7b0604682f09deaafec89af7e4a0903d38d115e934be53d62e37fe1b986",
-    "proxy/proxy-bridge/openai-passthrough.mjs": "ad787d236cbd94bb5fe7ad0152f6ce2e1ecd9b5d654e995fc491eca7597d1e58",
+    "proxy/proxy-bridge/offload.mjs": "e63f7b9b719e9800e8c243eba9e7a1167e411d0369dadd86e1ecc1bb7a80f21e",
+    "proxy/proxy-bridge/openai-passthrough.mjs": "d9a768e21a9f3fc3f32b5f7da2fb440b7b4311b74635b121100802d5ec76fb54",
     "proxy/proxy-bridge/prefill-estimate.mjs": "4c802a6c9c44314656ed178b98e423eab0df6e2c3cccbb763b9215265a3ca278",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
@@ -290,16 +290,17 @@
     "ui/index.html": "4870035e4a6ea1f7c3c6078772e3e1c9126d5ca846abc68bc7a8f9e5f346e572"
   },
   "release": {
-    "version": "0.1.130",
+    "version": "0.1.131",
     "since": {
-      "version": "0.1.129",
-      "coding": "0463c8b35e42e3cd2b1b03dcd7f5acae145a1297",
-      "proxy": "cdc53a627250e04a5d1be841b39723456d205f6f"
+      "version": "0.1.130",
+      "coding": "37768b6c37a55e53735dd6062bf8a31c0c710c9c",
+      "proxy": "6d48ecc1ae3d243b92fd8129e0dd7eb40268571a"
     },
+    "summary": "requests with many screenshots stay under Copilot's 5 MiB limit",
     "changes": [
       {
-        "title": "chore(glass): release 0.1.130",
-        "ref": "coding@37768b6c3"
+        "title": "fix(proxy): keep a request with many screenshots under Copilot's 5 MiB limit",
+        "ref": "proxy#126"
       }
     ]
   }

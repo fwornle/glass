@@ -199,16 +199,16 @@ function currentTurnStart(messages) {
   return -1;
 }
 
-function replaceImages(v, depth = 0) {
+function replaceImages(v, text = OMITTED_IMAGE_TEXT, depth = 0) {
   if (depth > 64 || v == null || typeof v !== 'object') return { v, n: 0 };
-  if (isImagePart(v)) return { v: { type: 'text', text: OMITTED_IMAGE_TEXT }, n: 1 };
+  if (isImagePart(v)) return { v: { type: 'text', text }, n: 1 };
   let n = 0;
   if (Array.isArray(v)) {
-    const out = v.map((x) => { const r = replaceImages(x, depth + 1); n += r.n; return r.v; });
+    const out = v.map((x) => { const r = replaceImages(x, text, depth + 1); n += r.n; return r.v; });
     return n ? { v: out, n } : { v, n: 0 };
   }
   const out = {};
-  for (const [k, x] of Object.entries(v)) { const r = replaceImages(x, depth + 1); n += r.n; out[k] = r.v; }
+  for (const [k, x] of Object.entries(v)) { const r = replaceImages(x, text, depth + 1); n += r.n; out[k] = r.v; }
   return n ? { v: out, n } : { v, n: 0 };
 }
 
@@ -240,6 +240,50 @@ export function stripOldImages(body) {
     return r.v;
   });
   return { body: omitted ? { ...body, messages: out } : body, current, omitted };
+}
+
+/** What an image dropped to fit a provider's request size limit becomes. */
+export const OVERSIZE_IMAGE_TEXT = "[image omitted: an earlier image, dropped to keep the request under the provider's size limit]";
+
+/**
+ * The most bytes GitHub Copilot's API accepts in one request: 5 MiB. Measured
+ * against the API (5,240,000 bytes pass, 5,250,000 get 413 "Request Entity Too
+ * Large"). A session that reads screenshots back passes it after a dozen or so,
+ * and from then on every turn fails.
+ */
+export const COPILOT_MAX_REQUEST_BYTES = 5 * 1024 * 1024;
+
+const jsonBytes = (v) => Buffer.byteLength(JSON.stringify(v), 'utf8');
+
+/**
+ * Drop images, oldest first, until the request's messages and tools fit in maxBytes.
+ *
+ * An image the model has answered already (one before its last reply) is replaced
+ * by OVERSIZE_IMAGE_TEXT, so the model still sees that one was there. Images after
+ * its last reply — the screenshot it asked for and has not seen yet — are never
+ * dropped; when those alone are over the limit the request goes out as it is and
+ * the provider's own error says so. `maxBytes` = 0 drops every image it may.
+ *
+ * Returns the body unchanged (same object) when it already fits or nothing can go.
+ */
+export function fitImagesToSize(body, maxBytes) {
+  const messages = Array.isArray(body?.messages) ? body.messages : [];
+  // What goes on the wire is the messages and tools; the other fields are a few bytes.
+  let bytes;
+  try { bytes = jsonBytes([messages, body?.tools ?? null]); } catch { return { body, omitted: 0, bytes: 0 }; }
+  if (bytes <= maxBytes) return { body, omitted: 0, bytes };
+  let lastReply = -1;
+  for (let i = messages.length - 1; i >= 0; i -= 1) if (messages[i]?.role === 'assistant') { lastReply = i; break; }
+  const out = messages.slice();
+  let omitted = 0;
+  for (let i = 0; i < lastReply && bytes > maxBytes; i += 1) {
+    const r = replaceImages(out[i], OVERSIZE_IMAGE_TEXT);
+    if (!r.n) continue;
+    bytes -= jsonBytes(out[i]) - jsonBytes(r.v);
+    out[i] = r.v;
+    omitted += r.n;
+  }
+  return { body: omitted ? { ...body, messages: out } : body, omitted, bytes };
 }
 
 /**
