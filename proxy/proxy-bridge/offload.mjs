@@ -32,6 +32,7 @@
 // No URL, model id or host is built in. The user supplies the endpoint, its
 // key and which of ITS models serves each band; an unconfigured offload is off.
 
+import { createPrefillModel } from './prefill-estimate.mjs';
 import { BAND_ORDER, classifyRequest, CLASSIFIER_RUBRIC } from './prompt-classifier.mjs';
 import { classifyFailure, normalizeFailureClass, serializeRoutingTrail } from './routing-trail.mjs';
 import {
@@ -377,9 +378,10 @@ export function createOffloader({
   fetch, getConfig, getKey = () => '', health, now = Date.now,
   turnBands = createTurnBandMemory({ now }),
   sessionBands = createTurnBandMemory({ now, ttlMs: 2 * 60 * 60_000 }),
+  prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
-  const counters = { offloaded: 0, fellBack: 0, classified: 0, downgraded: 0, inherited: 0, promoted: 0 };
+  const counters = { offloaded: 0, fellBack: 0, classified: 0, downgraded: 0, inherited: 0, promoted: 0, tooSlow: 0 };
 
   /**
    * @returns {Promise<{offload: boolean, code: string, fallbackReason: string, reason: string, band: string, bandSource: string, model?: string, classifier?: string, estTokens?: number}>}
@@ -484,6 +486,18 @@ export function createOffloader({
     const maxTokens = cfg.maxInputTokens[band];
     if (estTokens > maxTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${maxTokens} (${band})`, { ...decided, estTokens }));
     decided.imagesOmitted = imagesOmitted;
+    // A turn's first call is a cold prefill on the target (a loop call reuses the
+    // turn's KV cache). One that cannot reach its first byte within the band's
+    // budget would only wait the budget out and be forwarded anyway: keep it now.
+    // A margin of a fifth leaves the answer's first tokens and the network room.
+    if (!inLoop && !down) {
+      const budget = cfg.timeoutMs[band];
+      const prefillMs = prefill.estimateMs(estTokens);
+      if (prefillMs > budget * 0.8) {
+        counters.tooSlow += 1;
+        return finish(keep('too_slow', `~${estTokens} input tokens need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; answer within ${(budget / 1000).toFixed(0)} s (${band})`, { ...decided, estTokens, prefillMs: Math.round(prefillMs) }));
+      }
+    }
     // Down: the class of the health probe's own failure (refused → network_error, …).
     if (down) {
       const why = health.state?.error || 'not reachable';
@@ -491,6 +505,14 @@ export function createOffloader({
     }
     if (inFlight >= cfg.maxInFlight) return finish(fallback('overloaded', `${cfg.target.name} busy (${inFlight} in flight)`, { ...decided, estTokens }));
     return finish({ offload: true, code: '', fallbackReason: '', reason: '', ...decided, model, estTokens });
+  }
+
+  /**
+   * A turn's first call whose first streamed chunk arrived teaches the prefill model (a loop
+   * call hit the cache; a non-streamed answer's time includes the whole decode).
+   */
+  function learnServed(decision, ms) {
+    if (decision.bandSource !== 'turn') prefill.observe(decision.estTokens, ms);
   }
 
   /**
@@ -557,6 +579,7 @@ export function createOffloader({
       reader = r.body.getReader();
       const first = await reader.read();
       clearTimeout(timer);
+      learnServed(decision, now() - t0);
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
       counters.offloaded += 1;
       // From here on the agent has bytes: an error is the agent's to see, never a retry.
@@ -582,6 +605,7 @@ export function createOffloader({
       const msg = ctl.signal.aborted ? String(ctl.signal.reason?.message || 'timeout') : String(err?.message || err);
       // No status means the connection itself failed (refused, reset, DNS).
       const fallbackReason = err?.failureClass || classifyLocalFailure({ timedOut: ctl.signal.aborted, message: msg });
+      if (ctl.signal.aborted && decision.bandSource !== 'turn') prefill.observeTimeout(decision.estTokens, budget);
       // The call is going to the provider after all, so the rest of the turn
       // follows it there rather than retrying a target that just failed and
       // splitting the loop across two caches.
@@ -597,7 +621,7 @@ export function createOffloader({
     }
   }
 
-  return { decide, serve, counters, turnBands, sessionBands, inFlight: () => inFlight };
+  return { decide, serve, counters, turnBands, sessionBands, prefill, inFlight: () => inFlight };
 }
 
 /**
