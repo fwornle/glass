@@ -16,10 +16,13 @@
 // instead; whatever fails there before the first byte falls back to the forward
 // below, unchanged.
 //
-// The one change to the request: a streamed chat/completions call that did not
+// The changes to the request: a streamed chat/completions call that did not
 // ask for usage gets stream_options.include_usage = true, because without it the
 // stream carries no usage at all. The client then sees one extra final chunk with
-// `choices: []`, which the OpenAI wire defines for exactly this option.
+// `choices: []`, which the OpenAI wire defines for exactly this option. And a chat
+// call over its provider's size limit (REQUEST_BYTE_LIMITS) has its oldest images
+// replaced by a note (fitImagesToSize); one the provider still answers 413 is
+// sent once more without any image the model has already seen.
 
 import { randomUUID } from 'node:crypto';
 import { buildAnthropicForwardHeaders } from './anthropic-headers.mjs';
@@ -28,13 +31,20 @@ import {
 } from './anthropic-forward.mjs';
 import { createOpenAIUsageTap, tapCapturesRawBodies, ttftOf } from './measurement.mjs';
 import { responsesToChatBody } from './shim-tools.mjs';
-import { normalizeOffloadConfig, offloadRowFields } from './offload.mjs';
+import { normalizeOffloadConfig, offloadRowFields, fitImagesToSize, COPILOT_MAX_REQUEST_BYTES } from './offload.mjs';
 import { stampTrail } from './routing-trail.mjs';
 import { errorDetail } from './log-format.mjs';
 
 const NO_USAGE = Object.freeze({
   input: 0, output: 0, cacheRead: 0, cacheWrite: 0, reasoning: 0, sawUsage: false, model: '', rawResponse: '', toolCalls: 0, cacheReported: false,
 });
+
+/**
+ * The most bytes a provider's API takes in one request, where we know it. The
+ * agent's body is forwarded as it is, so only a few bytes of framing are left over.
+ */
+const REQUEST_BYTE_LIMITS = { 'github-copilot': COPILOT_MAX_REQUEST_BYTES };
+const REQUEST_SIZE_MARGIN = 16 * 1024;
 
 /** 'chat' | 'responses' | null (a path this tap does not measure). */
 export function openAIWireOf(url) {
@@ -159,9 +169,37 @@ export async function handleOpenAIPassthrough(req, res, {
     });
   };
 
-  const { upstream, lastErr } = await forwardWithRetry(upstreamUrl(upstreamBase, req.url), {
-    method: 'POST', headers: fwdHeaders, body,
+  // An agent that keeps reading screenshots back passes the provider's size limit
+  // after a dozen or so, and every turn after fails: drop the oldest images first.
+  let sentBody = body;
+  let sentJson = reqJson;
+  const resend = (json) => {
+    sentJson = json;
+    sentBody = withUsageRequested(wire, JSON.stringify(json), json);
+    for (const k of Object.keys(fwdHeaders)) if (k.toLowerCase() === 'content-encoding') delete fwdHeaders[k];
+  };
+  const limit = REQUEST_BYTE_LIMITS[provider];
+  if (limit && wire === 'chat' && reqJson) {
+    const fit = fitImagesToSize(reqJson, limit - REQUEST_SIZE_MARGIN);
+    if (fit.omitted) {
+      logErr(`openai ${wire} to ${provider}: request over ${limit} bytes — dropped ${fit.omitted} earlier image(s), now ${fit.bytes} bytes`);
+      resend(fit.body);
+    }
+  }
+  const forward = () => forwardWithRetry(upstreamUrl(upstreamBase, req.url), {
+    method: 'POST', headers: fwdHeaders, body: sentBody,
   }, { fetch, attempts, backoffMs, logErr, label: `openai ${wire}` });
+
+  let { upstream, lastErr } = await forward();
+  if (upstream?.status === 413 && wire === 'chat' && sentJson) {
+    const all = fitImagesToSize(sentJson, 0);
+    if (all.omitted) {
+      logErr(`openai ${wire} to ${provider}: request too large (413) — retrying once without ${all.omitted} earlier image(s)`);
+      await upstream.body?.cancel().catch(() => {});
+      resend(all.body);
+      ({ upstream, lastErr } = await forward());
+    }
+  }
   if (!upstream) {
     logErr(`openai ${wire} forward failed after ${attempts} attempts (non-fatal): ${errorDetail(lastErr)}`);
     recordUnserved('cloud_unreachable');
