@@ -30,9 +30,13 @@ const scopeOf = (url) => {
  *   accounts is the host's saved "which accounts count" selection (coding: the
  *   proxy's cost settings; glass: ~/.glass/cost.json). Without it nothing is
  *   excluded and the selection is read-only.
+ *   summarize, when given, computes /api/token-usage/summary off this thread:
+ *   (opts) → Promise<JSON text> (usage-summary-runner.mjs). Without it the
+ *   summary is computed inline, as before — a host whose event loop serves
+ *   nothing time-critical can leave it out.
  * @returns {(req, res) => boolean} serves a read and returns true, or returns false
  */
-export function createUsageApi({ tokenDb, measurement, accounts }) {
+export function createUsageApi({ tokenDb, measurement, accounts, summarize }) {
   const savedExcluded = () => {
     try { return (accounts?.excluded() ?? []).map(accountOf).filter(Boolean); } catch { return []; }
   };
@@ -92,7 +96,15 @@ export function createUsageApi({ tokenDb, measurement, accounts }) {
         // cells=1 adds the priceable bucket × process × provider × model table
         // the dashboard's €/$ view needs; off by default (see SummaryCell).
         const cells = url.searchParams.get('cells') === '1';
-        json(res, 200, getSummary(handle, { hours, bucketMinutes, scope: scopeOf(url), cells, exclude: excludeOf(url) }));
+        const opts = { hours, bucketMinutes, scope: scopeOf(url), cells, exclude: excludeOf(url) };
+        if (summarize) {
+          summarize(opts).then(
+            (body) => json(res, 200, body),
+            (err) => { if (!res.headersSent) json(res, 500, { error: err.message }); },
+          );
+          return true;
+        }
+        json(res, 200, getSummary(handle, opts));
       } catch (err) {
         json(res, 500, { error: err.message });
       }

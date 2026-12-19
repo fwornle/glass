@@ -3,15 +3,15 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "99525c2bdd1dbd90e852bc806810448240b6c26c",
+      "sha": "75b7dde3f01206d0cbce9c991cfd9cd63ae754cd",
       "dirty": false
     },
     "proxy": {
-      "sha": "f80816446d82073a05cc88ed38c5362ea87cacdb",
+      "sha": "e44b0e8eabd8b56c252c8c725b35f8e6d63f87ce",
       "dirty": false
     }
   },
-  "manifest": "e5c9a53ffe9159b37d250ea930702476fd9d832dbb1746fc03169e657569dca1",
+  "manifest": "bc4bc4c82c7ad2ca1b3941b658084a0850ae4700665cf0c1cfc1057f8d2a667b",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "8d2f61e1de79f0548bbbd23bb4f550e184d6ab4798fa7f452e77f947b48afae9",
@@ -159,7 +159,7 @@
     "lib/glass/combined.mjs": "77069ce8443ef7d22ac00cb1b91f3f40f0b249df84fa49786154871a3df89d0e",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "619769cb325858c1e16fefe1f07c85f5ecc884ea2e67cac9feff8a58a7358c96",
+    "lib/glass/daemon.mjs": "91516b7f5e16ee3e238df7d86335058fd9b349095569796e54740f9a758e825d",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "4f94b34129d8a2eebecd6536301816e4aac32680e6cb16b9ce670e1dd9a9ab74",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -177,6 +177,7 @@
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
     "lib/glass/ui-api.mjs": "4ef749ee57904a6bdc1bbe62c96fa5101d2604b752f042d6b54fa2aa3d1b13b3",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
+    "lib/glass/usage-summary-worker.mjs": "ee0776aab979befa5a6dce43e137aafb09f96f30cb7fab611f375c57b143388e",
     "lib/glass/wiring.mjs": "9ac64ba4eeaa61fe81b2e93639327dc3973b3798fff7d9ad785fab1ef261e3ac",
     "lib/history/paths.cjs": "7bd86f1bdcf66b91fff2151eded041b011ed3e312df0285819641ebd7373bcbe",
     "lib/job-classes/measure.mjs": "5e1ea45c177af3514561464bc7416cb7ce8c78f9c6e0fb670975e61330bcc2bb",
@@ -220,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "52b473d24d3b98357d4a786df9529f09b50d781e7f7b0a0a165e37957ba45c3e",
+    "package.json": "c9356f60e786cec6700c954b48fcedce3f9c0f98e6dc2c7736343478af14c03b",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -248,7 +249,8 @@
     "proxy/proxy-bridge/turn-band.mjs": "6f7a6e301266b5f428ccbe8203b71e6304f504756d43248bb84420d7eaa6dbef",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
-    "proxy/proxy-bridge/usage-api.mjs": "62a73df7af8f02433e4cf4a3fa370ca557ad6bcb6253dd38b80b1b550b1e60f0",
+    "proxy/proxy-bridge/usage-api.mjs": "3dd843eeec484d95f98a50f8bc1610b2ee959f8d0f93af9ee5e7dd2796f1a5b4",
+    "proxy/proxy-bridge/usage-summary-runner.mjs": "e5b3eb01d77d1c1fac6553b0d7e2ae85172b71b35f08242994513f950ccf7858",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
     "tests/ab-leak.test.mjs": "2de6e9d071ae1ec2b10b6b2a668ae1e64d54595a784fed0d3479dbfa8b5f7e58",
@@ -272,30 +274,42 @@
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "ui/assets/CostTab-CKcPoo-q.js": "e87a0929ff87859e3b9ab29dae8bd43a367a2d52621c26eaa9e6c976dc2474d2",
-    "ui/assets/JobClassesTab-DSk_bo64.js": "a7d3fe50da4c09aeb8c7706821c785729503d5645e597628bd6816c8d9d661d0",
-    "ui/assets/TrialsTab-CrdgtZTW.js": "deadfa00b466dd80798d64a3a70ee311526a2f2e1ede8f5e191719eb63469383",
+    "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
+    "ui/assets/CostTab-C0KmIVNC.js": "0c5c65d42c6b4d9ed0e5e2a568d8303bf912668cdf248fb1466bef16110be61e",
+    "ui/assets/JobClassesTab-DC-aPWSZ.js": "e882904e4778035d1704b4cb54961c197520504c5f987de9809f6b3aa1d5df44",
+    "ui/assets/TrialsTab-F271X29N.js": "ff5b298f8f688b35a1891445b104f7314661fd17363f7f6ee37e508556f96e01",
+    "ui/assets/index-Bv3TEiM7.js": "278ba08198e84004c79643d8e667c0600a266ef44a206a7a6a4f1d0db574fa87",
     "ui/assets/index-Cog8o9wn.css": "761af0715b2d45addea3ecdaa6d89b3c1b8ff4445a67834bbd49b62c0bcbdc85",
-    "ui/assets/index-DKlaOXle.js": "b13940b2e3777a7d38a4422665c04eec6e94ecf8cdc4725b85baf011dbf1f1d8",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "9c8d8fa183f1f8d069e2070c8665c6844a6b0ab2a05a86f899ffa79dc85cddd8"
+    "ui/index.html": "618f2a57a01782f87f371d688236bb587538d290292557b5ddcfad7cb0386841"
   },
   "release": {
-    "version": "0.1.124",
+    "version": "0.1.125",
     "since": {
-      "version": "0.1.123",
-      "coding": "8a639277bd99078af60d42c19a1ddb1737bc329f",
-      "proxy": "7cabd3de0bc55b8afab086ed6e489677a0a6259e"
+      "version": "0.1.124",
+      "coding": "99525c2bdd1dbd90e852bc806810448240b6c26c",
+      "proxy": "f80816446d82073a05cc88ed38c5362ea87cacdb"
     },
-    "summary": "offload sizes prompts in target tokens and keeps image turns off text-only endpoints",
     "changes": [
       {
-        "title": "fix(offload): estimate prompts in target tokens; keep image turns off text-only targets",
-        "ref": "proxy#116"
+        "title": "perf(glass): the daemon computes the token-usage summary on a worker thread",
+        "ref": "coding@a75530579"
+      },
+      {
+        "title": "chore(glass): release 0.1.125",
+        "ref": "coding@c814be962"
+      },
+      {
+        "title": "test(glass): close the token DBs before deleting them (Windows EBUSY)",
+        "ref": "coding@3715ef261"
+      },
+      {
+        "title": "perf(usage): compute the token-usage summary on a worker thread",
+        "ref": "proxy#117"
       }
     ]
   }
