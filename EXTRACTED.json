@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "abb1d946fbb6cbb33582683c57cf9b82809bf6f9",
+      "sha": "75b7dde3f01206d0cbce9c991cfd9cd63ae754cd",
       "dirty": false
     },
     "proxy": {
@@ -274,7 +274,7 @@
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
-    "tests/usage-summary-worker.test.mjs": "09bf03381cd7c1982a1aff1b28e5ba5edc300f123f88a91fa7408d72aaea9039",
+    "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
     "ui/assets/CostTab-C0KmIVNC.js": "0c5c65d42c6b4d9ed0e5e2a568d8303bf912668cdf248fb1466bef16110be61e",
     "ui/assets/JobClassesTab-DC-aPWSZ.js": "e882904e4778035d1704b4cb54961c197520504c5f987de9809f6b3aa1d5df44",
     "ui/assets/TrialsTab-F271X29N.js": "ff5b298f8f688b35a1891445b104f7314661fd17363f7f6ee37e508556f96e01",
@@ -302,6 +302,10 @@
       {
         "title": "chore(glass): release 0.1.125",
         "ref": "coding@c814be962"
+      },
+      {
+        "title": "test(glass): close the token DBs before deleting them (Windows EBUSY)",
+        "ref": "coding@3715ef261"
       },
       {
         "title": "perf(usage): compute the token-usage summary on a worker thread",
