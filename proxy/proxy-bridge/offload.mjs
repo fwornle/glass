@@ -37,6 +37,7 @@ import { classifyFailure, normalizeFailureClass, serializeRoutingTrail } from '.
 import {
   createTurnBandMemory, nextSessionRecord, sessionTurn, sessionVerdict, toolsInCurrentTurn, turnBandKey,
 } from './turn-band.mjs';
+import { toolMeta } from './context-turns.mjs';
 
 export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 
@@ -181,6 +182,63 @@ export function estimateInputTokens(body) {
 /** How many images a request's messages carry (image_url / image / input_image parts). */
 export function countImages(body) {
   try { return measure(body?.messages ?? [], { chars: 0, images: 0 }).images; } catch { return 0; }
+}
+
+/** What an image from an earlier turn becomes on an offloaded call. */
+export const OMITTED_IMAGE_TEXT = '[image omitted: the model answering this turn reads text only]';
+
+/**
+ * Index of the message that starts the current turn: the last human message
+ * (a user message that is not a tool result). -1 when there is none.
+ */
+function currentTurnStart(messages) {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    if (messages[i]?.role === 'user' && !toolMeta(messages[i])) return i;
+  }
+  return -1;
+}
+
+function replaceImages(v, depth = 0) {
+  if (depth > 64 || v == null || typeof v !== 'object') return { v, n: 0 };
+  if (isImagePart(v)) return { v: { type: 'text', text: OMITTED_IMAGE_TEXT }, n: 1 };
+  let n = 0;
+  if (Array.isArray(v)) {
+    const out = v.map((x) => { const r = replaceImages(x, depth + 1); n += r.n; return r.v; });
+    return n ? { v: out, n } : { v, n: 0 };
+  }
+  const out = {};
+  for (const [k, x] of Object.entries(v)) { const r = replaceImages(x, depth + 1); n += r.n; out[k] = r.v; }
+  return n ? { v: out, n } : { v, n: 0 };
+}
+
+/**
+ * Split a request's images by turn and drop the old ones.
+ *
+ * An image in the CURRENT turn — the human message that started it, or a tool
+ * result inside its loop — is what the turn is about, so a text-only target
+ * cannot answer it. An image from an EARLIER turn has been answered already;
+ * keeping the whole session on the provider for it (an image stays in the
+ * history for good) cost every later turn its offload. Those are replaced by
+ * OMITTED_IMAGE_TEXT, so the model still sees that an image was there.
+ *
+ * Without a human message nothing marks a turn, and every image counts as current.
+ * Returns the body unchanged (same object) when there is nothing to drop.
+ */
+export function stripOldImages(body) {
+  const messages = Array.isArray(body?.messages) ? body.messages : [];
+  const start = currentTurnStart(messages);
+  let current = 0;
+  let omitted = 0;
+  const out = messages.map((m, i) => {
+    if (i >= start) {
+      current += measure(m, { chars: 0, images: 0 }).images;
+      return m;
+    }
+    const r = replaceImages(m);
+    omitted += r.n;
+    return r.v;
+  });
+  return { body: omitted ? { ...body, messages: out } : body, current, omitted };
 }
 
 /**
@@ -414,13 +472,18 @@ export function createOffloader({
     if (!cfg.bands.includes(band)) return finish(keep('band_not_offloaded', `band ${band} not offloaded`, decided));
     const model = cfg.target.models[band];
     if (!model) return finish(keep('no_model', `no ${cfg.target.name} model chosen for ${band}`, decided));
-    // The target is text-only (the cluster answers 400 "At most 0 image(s)"), so an image
-    // anywhere in the history keeps the call — and every later turn that still carries it.
-    const images = countImages(body);
-    if (images > 0) return finish(keep('has_images', `request carries ${images} image(s); ${cfg.target.name} takes text only`, decided));
-    const estTokens = estimateInputTokens(body);
+    // The target is text-only (the cluster answers 400 "At most 0 image(s)"). An image
+    // in the current turn keeps the call; images from earlier turns are left out of the
+    // offloaded request (stripOldImages), so one screenshot no longer pins the session.
+    const stripped = stripOldImages(body);
+    if (stripped.current > 0) {
+      return finish(keep('has_images', `this turn carries ${stripped.current} image(s); ${cfg.target.name} takes text only`, decided));
+    }
+    const imagesOmitted = stripped.omitted;
+    const estTokens = estimateInputTokens(stripped.body);
     const maxTokens = cfg.maxInputTokens[band];
     if (estTokens > maxTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${maxTokens} (${band})`, { ...decided, estTokens }));
+    decided.imagesOmitted = imagesOmitted;
     // Down: the class of the health probe's own failure (refused → network_error, …).
     if (down) {
       const why = health.state?.error || 'not reachable';
@@ -450,7 +513,9 @@ export function createOffloader({
     inFlight += 1;
     let reader = null;
     try {
-      const out = { ...body, model: decision.model };
+      // The decision checked the body without its earlier turns' images; send that body.
+      const sent = decision.imagesOmitted > 0 ? stripOldImages(body).body : body;
+      const out = { ...sent, model: decision.model };
       // A reasoning model (qwen3.8-27b) thinks by default, and on a short
       // foreground prompt the thinking IS the latency: measured on turing2
       // 2026-12-18, thinking off answers a short prompt in ~0.2 s. The band's
@@ -543,7 +608,8 @@ export function offloadRowFields({ agent, cfg, decision, outcome, fromProvider }
     return {
       provider: target,
       route_key: `fg-chat/${agent}`, route_band: decision.band, band_source: decision.bandSource,
-      offloaded_from: fromProvider, attempt_trail: serializeRoutingTrail({ target: 'local' }),
+      offloaded_from: fromProvider,
+      attempt_trail: serializeRoutingTrail({ target: 'local', imagesOmitted: decision.imagesOmitted || 0 }),
     };
   }
   const trail = decision.offload

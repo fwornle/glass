@@ -151,6 +151,7 @@ export function buildRoutingTrail({
   fallbackReason = '',
   skipCode = '',
   finalStatus = '',
+  imagesOmitted = 0,
 } = {}) {
   const trail = {};
 
@@ -177,6 +178,10 @@ export function buildRoutingTrail({
   if (skipped.length) trail.skipped = skipped;
 
   if (offloadSkipped) trail.offloadSkipped = String(offloadSkipped);
+
+  // Images from earlier turns the offloaded call went without (offload.mjs
+  // stripOldImages): the local model answered a history with notes in their place.
+  if (Number.isFinite(imagesOmitted) && imagesOmitted > 0) trail.imagesOmitted = Math.round(imagesOmitted);
 
   // What the prompt classifier did, or why it did nothing. Recorded for the same
   // reason offloadSkipped is: the non-event is the interesting half. "band was
