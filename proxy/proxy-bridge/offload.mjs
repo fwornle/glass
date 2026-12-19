@@ -574,7 +574,10 @@ export function createOffloader({
       return { served: true, isSse: true, ms: now() - t0 };
     } catch (err) {
       clearTimeout(timer);
-      try { reader?.cancel(); } catch { /* already closed */ }
+      // cancel() returns a promise; after an abort it rejects with the abort
+      // reason, and left unhandled that rejection exits the process (glass
+      // daemon crash 2026-12-19: "no answer within 20000 ms").
+      reader?.cancel().catch(() => { /* already closed or errored */ });
       counters.fellBack += 1;
       const msg = ctl.signal.aborted ? String(ctl.signal.reason?.message || 'timeout') : String(err?.message || err);
       // No status means the connection itself failed (refused, reset, DNS).
