@@ -58,6 +58,20 @@ const int = (v, lo, hi, dflt) => {
   return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : dflt;
 };
 
+/** A plain object (not null, not an array). */
+const isMap = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * A limit that may differ per band: a number (every band) or `{ small?, medium?,
+ * high?, default? }` → `{ small, medium, high }`, each bounded. A band left out
+ * takes `default`, else the scalar fallback. A large high-band prompt deserves a
+ * longer wait than a title, so the size and time budgets are set per band.
+ */
+export function perBandLimit(v, lo, hi, dflt) {
+  const base = isMap(v) ? int(v.default, lo, hi, dflt) : int(v, lo, hi, dflt);
+  return Object.fromEntries(BAND_ORDER.map((b) => [b, isMap(v) && v[b] != null ? int(v[b], lo, hi, base) : base]));
+}
+
 /** A row's provider id for the target: lower-case, safe in a token_usage column. */
 export function targetProviderId(name) {
   const id = String(name || '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
@@ -93,9 +107,10 @@ export function normalizeOffloadConfig(raw = {}) {
     },
     bands: Array.isArray(r.bands) ? bands : [...DEFAULT_OFFLOAD.bands],
     classifier: r.classifier === true,
-    maxInputTokens: int(r.maxInputTokens, 100, 200_000, DEFAULT_OFFLOAD.maxInputTokens),
+    // Per band: { small, medium, high }. An older file's single number applies to every band.
+    maxInputTokens: perBandLimit(r.maxInputTokens, 100, 200_000, DEFAULT_OFFLOAD.maxInputTokens),
     maxInFlight: int(r.maxInFlight, 1, 16, DEFAULT_OFFLOAD.maxInFlight),
-    timeoutMs: int(r.timeoutMs, 1000, 120_000, DEFAULT_OFFLOAD.timeoutMs),
+    timeoutMs: perBandLimit(r.timeoutMs, 1000, 120_000, DEFAULT_OFFLOAD.timeoutMs),
   };
 }
 
@@ -404,7 +419,8 @@ export function createOffloader({
     const images = countImages(body);
     if (images > 0) return finish(keep('has_images', `request carries ${images} image(s); ${cfg.target.name} takes text only`, decided));
     const estTokens = estimateInputTokens(body);
-    if (estTokens > cfg.maxInputTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${cfg.maxInputTokens}`, { ...decided, estTokens }));
+    const maxTokens = cfg.maxInputTokens[band];
+    if (estTokens > maxTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${maxTokens} (${band})`, { ...decided, estTokens }));
     // Down: the class of the health probe's own failure (refused → network_error, …).
     if (down) {
       const why = health.state?.error || 'not reachable';
@@ -428,7 +444,9 @@ export function createOffloader({
     const key = getKey();
     const t0 = now();
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(new Error(`no answer within ${cfg.timeoutMs} ms`)), cfg.timeoutMs);
+    // The band's budget; a decision without a band (none is made without one) takes the largest.
+    const budget = cfg.timeoutMs[decision.band] ?? Math.max(...Object.values(cfg.timeoutMs));
+    const timer = setTimeout(() => ctl.abort(new Error(`no answer within ${budget} ms`)), budget);
     inFlight += 1;
     let reader = null;
     try {
