@@ -117,6 +117,7 @@ export function classifyFailure(msg, ctx = {}) {
 export const SKIP_CODES = Object.freeze([
   'offload_off', 'agent_not_offloadable', 'agent_off', 'no_endpoint', 'wire_unsupported', 'request_unreadable',
   'session_promoted', 'turn_unknown', 'turn_kept', 'band_not_offloaded', 'no_model', 'has_images', 'too_large',
+  'too_slow',
 ]);
 
 /**
