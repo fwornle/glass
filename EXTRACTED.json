@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "ca16e32fac82702e44e67dd8ebd408248f4747e2",
+      "sha": "f2d742ab57f4a2b66c76adcb4c60468b238de33a",
       "dirty": false
     },
     "proxy": {
@@ -22,9 +22,9 @@
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
     "README.md": "f7c44ae2fdc67fd176ea5ba4a0977b589c4833bda860e04c807fab717930bc01",
+    "align-ui/assets/index-B9ev2t2L.js": "9253827dab645b9b3a9eb2ff5b167c910e3c209d80aa380506c1c43d65e5d173",
     "align-ui/assets/index-BpZbO3xH.css": "c42147d06906d3ec3a8c1cba8520cd326cd09fd018e49ca9bc05bb8c347e6e90",
-    "align-ui/assets/index-CR0sJ2p8.js": "267c6210b66ec02ea6a191d68aa16a3cde0c96d5b880a7828b4c6e4eb57c1273",
-    "align-ui/index.html": "7582f79dc23cde26d0d6ff6eb44ce112460ec0ffe1dfcf31ca2e666e568facde",
+    "align-ui/index.html": "b53de8ee349148d7ddfa082c3e7ee1b6f11ac36721eea5d6acf59d1e6eab4f6d",
     "bin/glass-exec": "1d2eadcf26ebf54fcc0f00635704c04acddc7223d34860f51a9f1069bcf1fd9c",
     "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
@@ -156,10 +156,10 @@
     "lib/glass/client.mjs": "36cb784d4b55cdff379cbffffb86b9a53e0d1a9706564abc8ee78f4b03a1a75c",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
-    "lib/glass/combined.mjs": "77069ce8443ef7d22ac00cb1b91f3f40f0b249df84fa49786154871a3df89d0e",
+    "lib/glass/combined.mjs": "93a44b481cb4a02a42822187091031a911fc2eaee78b9da82a6f30ce23f8c978",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "c0118d28920f03f806733b76fc0d9623fdf090783ee6d6f5a6345265ad62f090",
+    "lib/glass/daemon.mjs": "b281d2bd05a508f94bc1e8da581bf0b0ec86d9888dda6f97a4093d6ac5bf7195",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "e161653df8ecc85034e0ad9da9dc5655e781c8c7403499c43b92a785050002bc",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -177,7 +177,7 @@
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
     "lib/glass/ui-api.mjs": "4ef749ee57904a6bdc1bbe62c96fa5101d2604b752f042d6b54fa2aa3d1b13b3",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
-    "lib/glass/usage-summary-worker.mjs": "ee0776aab979befa5a6dce43e137aafb09f96f30cb7fab611f375c57b143388e",
+    "lib/glass/usage-summary-worker.mjs": "f1679aa7c771e97c2a11d47204ccb51eb2eb000e00658c6b6a770b0120ed0875",
     "lib/glass/wiring.mjs": "9ac64ba4eeaa61fe81b2e93639327dc3973b3798fff7d9ad785fab1ef261e3ac",
     "lib/history/paths.cjs": "7bd86f1bdcf66b91fff2151eded041b011ed3e312df0285819641ebd7373bcbe",
     "lib/job-classes/measure.mjs": "5e1ea45c177af3514561464bc7416cb7ce8c78f9c6e0fb670975e61330bcc2bb",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "2bc8a02d461ae82724620a3b32912e0b7fea0f9a7c7783486acb591861f16312",
+    "package.json": "03155008e758b7b3e7eafa77bf6979c79ecb868a79074b2b10fac88816ee7da9",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -261,7 +261,7 @@
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "4156bc1fb69fc5bb91b9f02902abcf1372e92c2487b5fce9412ca4119750b61b",
+    "tests/combined.test.mjs": "f28b06a0a895264de9429441406949876576c1db0fb9d42ee1a336d96b73a0db",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "98b62fab31193f039a13c61daa064af083bda919798aefbbfb869c9a3feb242b",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
@@ -290,17 +290,17 @@
     "ui/index.html": "4870035e4a6ea1f7c3c6078772e3e1c9126d5ca846abc68bc7a8f9e5f346e572"
   },
   "release": {
-    "version": "0.1.134",
+    "version": "0.1.135",
     "since": {
-      "version": "0.1.133",
-      "coding": "c1a36423a91b62324b79278abc28ef4cbf6ed098",
+      "version": "0.1.134",
+      "coding": "ca16e32fac82702e44e67dd8ebd408248f4747e2",
       "proxy": "2a10c9750cdb33c648fbcb2108c67ebc11087591"
     },
-    "summary": "the VPN probe answers by its deadline",
+    "summary": "the offload target is one account in Token Usage",
     "changes": [
       {
-        "title": "fix(network): the VPN probe's deadline keeps the event loop alive",
-        "ref": "fwornle/coding#116"
+        "title": "fix(glass): the offload target is one account in the usage views",
+        "ref": "fwornle/coding#118"
       }
     ]
   }
