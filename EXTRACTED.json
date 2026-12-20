@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "c1a36423a91b62324b79278abc28ef4cbf6ed098",
+      "sha": "ca16e32fac82702e44e67dd8ebd408248f4747e2",
       "dirty": false
     },
     "proxy": {
@@ -199,7 +199,7 @@
     "lib/measurement/context-turns-retention.mjs": "953f064ff4863fc53ceb11e5358fc52559975f6c1bd2f6f92c8128eb352a1289",
     "lib/measurement/foreground-sessions.mjs": "5634d98434111990ef473d88eed29b604e4ed178bea321875404d9586441c43c",
     "lib/network/location-hysteresis.mjs": "bc380bf8fc36c9a41a86db49d68bcbaecdf2a9351ee33295e66149c825337302",
-    "lib/network/location-probe.mjs": "17cf44f76157dd98b6dab036f42da43ca518839472e02a59c57fdd075e12bb2a",
+    "lib/network/location-probe.mjs": "f6b1ee8315f57fafce7f678e4fda762384e2e3b3296a4f2b0090d2abe37e9cee",
     "lib/network/network-change-watcher.mjs": "488253098da79af5c57e5124213985f0c3b39ee86f7ebfc2a72eaa6060f16d34",
     "lib/paths/data-home.cjs": "81bb1cdf3f8cdacdc03c4e924fa2da8e6c9fcf47a6a21371fe4ff2f88ad6688d",
     "lib/paths/index.mjs": "172b378b3e2dccc4760402c929a074791776ec0a151379c1291a416753866218",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "e3659264a863e0a324d183e3855a6b1f64c425b06e8e270f8b0c24de188d738a",
+    "package.json": "2bc8a02d461ae82724620a3b32912e0b7fea0f9a7c7783486acb591861f16312",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -290,21 +290,17 @@
     "ui/index.html": "4870035e4a6ea1f7c3c6078772e3e1c9126d5ca846abc68bc7a8f9e5f346e572"
   },
   "release": {
-    "version": "0.1.133",
+    "version": "0.1.134",
     "since": {
-      "version": "0.1.132",
-      "coding": "133e40102640b2317af1a3bb854dd7feee424988",
+      "version": "0.1.133",
+      "coding": "c1a36423a91b62324b79278abc28ef4cbf6ed098",
       "proxy": "2a10c9750cdb33c648fbcb2108c67ebc11087591"
     },
-    "summary": "steady offload fallback tests",
+    "summary": "the VPN probe answers by its deadline",
     "changes": [
       {
-        "title": "fix(glass): routing-telemetry's dead endpoint stays dead",
-        "ref": "fwornle/coding#113"
-      },
-      {
-        "title": "fix(network): the VPN probe settles at its deadline even if the CLI never exits",
-        "ref": "coding@c5fdad3f4"
+        "title": "fix(network): the VPN probe's deadline keeps the event loop alive",
+        "ref": "fwornle/coding#116"
       }
     ]
   }
