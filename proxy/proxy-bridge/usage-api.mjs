@@ -5,6 +5,7 @@
 // glass's daemon; neither routes nor forwards anything.
 
 import { getSummary, getRecent, getCost, getAccounts, accountOf } from '../dist/token-usage.js';
+import { decisionOf, summarizeDecisions, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
 
 const json = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -36,7 +37,7 @@ const scopeOf = (url) => {
  *   nothing time-critical can leave it out.
  * @returns {(req, res) => boolean} serves a read and returns true, or returns false
  */
-export function createUsageApi({ tokenDb, measurement, accounts, summarize }) {
+export function createUsageApi({ tokenDb, measurement, accounts, summarize, policy }) {
   const savedExcluded = () => {
     try { return (accounts?.excluded() ?? []).map(accountOf).filter(Boolean); } catch { return []; }
   };
@@ -123,6 +124,55 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize }) {
       return true;
     }
 
+    // Demotion decisions: one verdict + one reason per call (routing-decision.mjs),
+    // what both dashboards show for "was this demoted, and if not, why not?". The
+    // summary covers the whole window; `rows` are the newest `limit` that pass the
+    // filters. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport &limit=200
+    if (at(req, '/api/token-usage/decisions')) {
+      const handle = tokenDb();
+      if (!handle?.db) { dbMissing(res); return true; }
+      try {
+        const url = new URL(req.url, 'http://localhost');
+        const hours = Math.min(24 * 90, Math.max(1, parseInt(url.searchParams.get('hours') || '24', 10) || 24));
+        const limit = Math.min(1000, Math.max(1, parseInt(url.searchParams.get('limit') || '200', 10) || 200));
+        const agent = url.searchParams.get('agent') || '';
+        const verdict = url.searchParams.get('verdict') || '';
+        const kind = url.searchParams.get('kind') || 'all';
+        // Reason codes whose calls the row list leaves out (the summary keeps them):
+        // `except=transport` hides Claude Code turns, which can never be demoted.
+        const except = new Set((url.searchParams.get('except') || '').split(',').filter(Boolean));
+        const since = new Date(Date.now() - hours * 3600_000).toISOString();
+        const all = handle.db.prepare(`
+          SELECT id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
+                 offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms
+          FROM token_usage WHERE timestamp >= ? ORDER BY timestamp DESC
+        `).all(since).map((r) => ({ ...r, decision: decisionOf(r) }));
+        const groupOf = (r) => (r.decision.foreground ? (r.agent || String(r.route_key || '').split('/')[1] || 'unknown') : 'background');
+        const picked = all.filter((r) => (kind === 'fg' ? r.decision.foreground : kind === 'bg' ? !r.decision.foreground : true)
+          && (!agent || groupOf(r) === agent)
+          && (!verdict || r.decision.verdict === verdict)
+          && !except.has(r.decision.reason));
+        let pol = null;
+        try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }
+        json(res, 200, {
+          window: { hours, since },
+          policy: pol,
+          legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
+          summary: summarizeDecisions(all),
+          total: picked.length,
+          rows: picked.slice(0, limit).map((r) => ({
+            id: r.id, timestamp: r.timestamp, group: groupOf(r), process: r.process, routeKey: r.route_key,
+            band: r.route_band, bandSource: r.band_source, provider: r.provider, model: r.model,
+            inputTokens: r.input_tokens, outputTokens: r.output_tokens, cacheReadTokens: r.cache_read_tokens, latencyMs: r.latency_ms,
+            ...r.decision, trail: r.attempt_trail || '',
+          })),
+        });
+      } catch (err) {
+        json(res, 500, { error: err.message });
+      }
+      return true;
+    }
+
     if (req.url?.startsWith('/api/token-usage/recent')) {
       const handle = tokenDb();
       if (!handle) { dbMissing(res); return true; }
@@ -137,6 +187,13 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize }) {
         const processFilter = url.searchParams.get('process');
         const recent = getRecent(handle, { limit: processFilter ? Math.max(limit, 200) : limit, scope: scopeOf(url), exclude: excludeOf(url) });
         if (processFilter) recent.data = recent.data.filter((r) => r.process === processFilter).slice(0, limit);
+        // The demotion verdict on every row, so a call list can show it without
+        // reading the trail itself (routing-decision.mjs).
+        for (const r of recent.data) {
+          const d = decisionOf(r);
+          r.verdict = d.verdict;
+          r.verdict_reason = d.reasonText;
+        }
         json(res, 200, recent);
       } catch (err) {
         json(res, 500, { error: err.message });
