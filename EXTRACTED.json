@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "8372682f917f1f4088f6757f203cdd24c1ef24ef",
+      "sha": "163a3fa50e7e37e6550052d6bf869c036a900ace",
       "dirty": false
     },
     "proxy": {
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "1ea626515fd1ed5bd4d4bc177eadc1eb5da80840fe66e4f1184632d66fc1f29d",
+    "package.json": "308130d10af89b72619661f76a5862b4d120924f6830fc676f23f2bba73ab611",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -279,30 +279,34 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-DuZ-Z5LB.js": "165bedd3bd01e9e6efaab0fdefec0692bb8880ecc9a10982fe15d5f2053997b8",
-    "ui/assets/JobClassesTab-DebXcedh.js": "0e88965f99fa7f5a6c3a6fbb6ca1ce014107e0f401c1d259096e8a308985f82e",
-    "ui/assets/TrialsTab-DYXR6Nuw.js": "ce90fd0cb739a76682d70254bd48b984d95dc2e38f85970c9fb762bece2f34af",
-    "ui/assets/index-gvKwa2y_.css": "0b83a41fb720d9711f8f9cd89b722b6287ce3a24b8c7fed5df1a7ac0fd997bf8",
-    "ui/assets/index-mRQg7gP-.js": "cd340f16a68b4c7ae5977c84c8b926c6565e9ed0c2f18520af71974bed9bb517",
+    "ui/assets/CostTab-BBotUE49.js": "80b82be7e911773655651bdda922e00668c3480e9cc6c877045f02e6f3083a02",
+    "ui/assets/JobClassesTab-DT41sYa0.js": "5433d44fe81c66a1305d229066c087840132f0e14a26e0335af3e20fc0b71119",
+    "ui/assets/TrialsTab-DvRcAic-.js": "e1b65f26294fef10684556f085b8c6b5a843b43c1bf591d6b039c6d43eccc8a6",
+    "ui/assets/index-C-EEtoRS.js": "e352cddf9367186f36338eee586e6190d76af2d58dba50c6faee9c611f5998bc",
+    "ui/assets/index-HeD7dps6.css": "244fe8db7d03a947a17293a09e92cc8af516f55e820ed663916f316f7b50393e",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "acaed77883cdde854f1bdde20e6a5709129616f286b2c7fd26162357b2a31406"
+    "ui/index.html": "75891c9cc9470efc27d6220891f2460c8f57bad3e62d191d2ef987b81cef03c5"
   },
   "release": {
-    "version": "0.1.138",
+    "version": "0.1.139",
     "since": {
-      "version": "0.1.137",
-      "coding": "287d022a6f4a6a6eaf7b10c51559067220aafc17",
+      "version": "0.1.138",
+      "coding": "8372682f917f1f4088f6757f203cdd24c1ef24ef",
       "proxy": "cbc5ad85605cfb892efe06cddc18351326f91f2e"
     },
-    "summary": "Dated rows in the routing tables",
+    "summary": "the open routing row is marked; the 80% prefill limit is explained",
     "changes": [
       {
-        "title": "fix(dashboard): date rows from earlier days in the routing tables",
-        "ref": "coding@9e2a75a27"
+        "title": "fix(dashboard): mark the open routing row; explain the 80% prefill limit",
+        "ref": "coding@375df675b"
+      },
+      {
+        "title": "fix(glass): release notes count the dashboard files the UI bundles",
+        "ref": "fwornle/coding#126"
       }
     ]
   }
