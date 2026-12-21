@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "e58bba71773c5363b9f7a0f48a9c01072c38cde5",
+      "sha": "287d022a6f4a6a6eaf7b10c51559067220aafc17",
       "dirty": false
     },
     "proxy": {
@@ -159,7 +159,7 @@
     "lib/glass/combined.mjs": "93a44b481cb4a02a42822187091031a911fc2eaee78b9da82a6f30ce23f8c978",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "9e1a11deba4e7f246d14c7b231ef0ead0a0d4a86ab0620c9933e5fdc806c8209",
+    "lib/glass/daemon.mjs": "7710f89036d859874e45a75b7af1be8c611dd6bc35802f04d8f55cdf4eac1487",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "e161653df8ecc85034e0ad9da9dc5655e781c8c7403499c43b92a785050002bc",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "2eebaaca590c12dc6fc9837000d4a3dcba8f1d321b107e83a70406c69df9348f",
+    "package.json": "a3daa673884d8169e270e2c5c32846fd13db277f8832dc51e8996c4f3aebaafb",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -264,7 +264,7 @@
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
     "tests/combined.test.mjs": "f28b06a0a895264de9429441406949876576c1db0fb9d42ee1a336d96b73a0db",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
-    "tests/daemon.test.mjs": "98b62fab31193f039a13c61daa064af083bda919798aefbbfb869c9a3feb242b",
+    "tests/daemon.test.mjs": "cd7537e3c9da85a17ad8b0228eaa4d80d598cd86d78108f49dc77ae6e6740bfd",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
     "tests/install-check.mjs": "47a7027261e69fd4544b57d554650c617b55b8a25e7b147e414a0163faa99630",
     "tests/job-classes.test.mjs": "cd64fce50101549ee52b43353a3ebfe7101335ccdad19f44bfe6bd1bd07a348d",
@@ -279,41 +279,33 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-D16JaPDc.js": "bf057c4d88920ca148438baeafbd6b2f019c1dc6fcb9a687b3bde04d487e9413",
-    "ui/assets/JobClassesTab-k-OklWEC.js": "00ac62ddd1535d3482a6419d0b5f8b75c72f79dafc3b0d2d0d4cb6a69e104627",
-    "ui/assets/TrialsTab-Cf3mxn1w.js": "741514d3da18ba9b0a7209cf722964185a3033a4338d282f8bd3c71e9194c11f",
+    "ui/assets/CostTab-DQHRnIPV.js": "bbfe5543d6d30c498a2db36b2b7be9463c8a3d2e047f6293dc32d4570a62d786",
+    "ui/assets/JobClassesTab-Bi6kQ1TO.js": "ebc3e8204d9934d1649a84717acafd09711f1ea0d341ae8d9dc64fe953c53306",
+    "ui/assets/TrialsTab-D88Asd2b.js": "3e8a90408754320cbb042f06196d58d3bdf104b56ffd774785513db4eaa0746b",
+    "ui/assets/index-Dr76YXay.js": "e79f0354ef0e237decd4c5294b1d60d24e4e480b89782d62a8aca6eb72bff6d0",
     "ui/assets/index-gvKwa2y_.css": "0b83a41fb720d9711f8f9cd89b722b6287ce3a24b8c7fed5df1a7ac0fd997bf8",
-    "ui/assets/index-vGv-K3Ug.js": "6d08b1ea1c475e032df24b359f40086bd19aee9b70d2f765cc052000b972d18f",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "c4b7f943d5f5ef9ae71612d987ac6ddd3c8923a5749e1379f6a121a45f3f9d23"
+    "ui/index.html": "56738d513f85603c4779ca7f909cb173ddc2f9aafd58e34ef1cef87d033b6143"
   },
   "release": {
-    "version": "0.1.136",
+    "version": "0.1.137",
     "since": {
-      "version": "0.1.135",
-      "coding": "f2d742ab57f4a2b66c76adcb4c60468b238de33a",
-      "proxy": "2a10c9750cdb33c648fbcb2108c67ebc11087591"
+      "version": "0.1.136",
+      "coding": "e58bba71773c5363b9f7a0f48a9c01072c38cde5",
+      "proxy": "cbc5ad85605cfb892efe06cddc18351326f91f2e"
     },
     "changes": [
       {
-        "title": "fix(glass): running sessions start the daemon again when it stops",
-        "ref": "coding@2245d60d1"
+        "title": "feat(glass): the offload dialog shows coding's standard model, as coding's does",
+        "ref": "coding@c138736a0"
       },
       {
-        "title": "feat(routing): proxy-auto everywhere, a standard-model setting, one demotion view",
-        "ref": "coding@a27d66651"
-      },
-      {
-        "title": "chore(release): 8.8.0, glass 0.1.136",
-        "ref": "coding@2944c8afb"
-      },
-      {
-        "title": "feat(routing): standard model for proxy-auto turns, one demotion verdict per call",
-        "ref": "proxy#127"
+        "title": "chore(glass): release 0.1.137",
+        "ref": "coding@ba91ab0c0"
       }
     ]
   }
