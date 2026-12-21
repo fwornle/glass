@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "287d022a6f4a6a6eaf7b10c51559067220aafc17",
+      "sha": "8372682f917f1f4088f6757f203cdd24c1ef24ef",
       "dirty": false
     },
     "proxy": {
@@ -22,9 +22,9 @@
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
     "README.md": "f7c44ae2fdc67fd176ea5ba4a0977b589c4833bda860e04c807fab717930bc01",
-    "align-ui/assets/index-B9ev2t2L.js": "9253827dab645b9b3a9eb2ff5b167c910e3c209d80aa380506c1c43d65e5d173",
     "align-ui/assets/index-BpZbO3xH.css": "c42147d06906d3ec3a8c1cba8520cd326cd09fd018e49ca9bc05bb8c347e6e90",
-    "align-ui/index.html": "b53de8ee349148d7ddfa082c3e7ee1b6f11ac36721eea5d6acf59d1e6eab4f6d",
+    "align-ui/assets/index-C3NJVCOw.js": "8517c43c4f1fc21871707573671eee26824432a5bab4ad29f3a72fa3f8bb4d77",
+    "align-ui/index.html": "cacc21cf4f93661b65260ea0a1209c6cdcad44aa7c83ec219c62fe4c5ca69361",
     "bin/glass-exec": "1d2eadcf26ebf54fcc0f00635704c04acddc7223d34860f51a9f1069bcf1fd9c",
     "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "a3daa673884d8169e270e2c5c32846fd13db277f8832dc51e8996c4f3aebaafb",
+    "package.json": "1ea626515fd1ed5bd4d4bc177eadc1eb5da80840fe66e4f1184632d66fc1f29d",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -279,34 +279,26 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-DQHRnIPV.js": "bbfe5543d6d30c498a2db36b2b7be9463c8a3d2e047f6293dc32d4570a62d786",
-    "ui/assets/JobClassesTab-Bi6kQ1TO.js": "ebc3e8204d9934d1649a84717acafd09711f1ea0d341ae8d9dc64fe953c53306",
-    "ui/assets/TrialsTab-D88Asd2b.js": "3e8a90408754320cbb042f06196d58d3bdf104b56ffd774785513db4eaa0746b",
-    "ui/assets/index-Dr76YXay.js": "e79f0354ef0e237decd4c5294b1d60d24e4e480b89782d62a8aca6eb72bff6d0",
+    "ui/assets/CostTab-DuZ-Z5LB.js": "165bedd3bd01e9e6efaab0fdefec0692bb8880ecc9a10982fe15d5f2053997b8",
+    "ui/assets/JobClassesTab-DebXcedh.js": "0e88965f99fa7f5a6c3a6fbb6ca1ce014107e0f401c1d259096e8a308985f82e",
+    "ui/assets/TrialsTab-DYXR6Nuw.js": "ce90fd0cb739a76682d70254bd48b984d95dc2e38f85970c9fb762bece2f34af",
     "ui/assets/index-gvKwa2y_.css": "0b83a41fb720d9711f8f9cd89b722b6287ce3a24b8c7fed5df1a7ac0fd997bf8",
+    "ui/assets/index-mRQg7gP-.js": "cd340f16a68b4c7ae5977c84c8b926c6565e9ed0c2f18520af71974bed9bb517",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "56738d513f85603c4779ca7f909cb173ddc2f9aafd58e34ef1cef87d033b6143"
+    "ui/index.html": "acaed77883cdde854f1bdde20e6a5709129616f286b2c7fd26162357b2a31406"
   },
   "release": {
-    "version": "0.1.137",
+    "version": "0.1.138",
     "since": {
-      "version": "0.1.136",
-      "coding": "e58bba71773c5363b9f7a0f48a9c01072c38cde5",
+      "version": "0.1.137",
+      "coding": "287d022a6f4a6a6eaf7b10c51559067220aafc17",
       "proxy": "cbc5ad85605cfb892efe06cddc18351326f91f2e"
     },
-    "changes": [
-      {
-        "title": "feat(glass): the offload dialog shows coding's standard model, as coding's does",
-        "ref": "coding@c138736a0"
-      },
-      {
-        "title": "chore(glass): release 0.1.137",
-        "ref": "coding@ba91ab0c0"
-      }
-    ]
+    "summary": "Timeline link in the dashboard, dated rows in the routing tables",
+    "changes": []
   }
 }
