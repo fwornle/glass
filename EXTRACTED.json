@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "825a4bced537f067eaded25ffa2bb9e84d6d2f72",
+      "sha": "4c1c8fc47121312499dd79cda804ac2c5b3846b6",
       "dirty": false
     },
     "proxy": {
-      "sha": "cbc5ad85605cfb892efe06cddc18351326f91f2e",
+      "sha": "66f8c67e5f4915f263d63b4a2da51c9dafecc687",
       "dirty": false
     }
   },
@@ -38,7 +38,7 @@
     "docs/_tiers/getting-started.deep.md": "cc71a8256f4fa31d8053bb691bcf326a2887a2241dd7b0acd4d3792cbe832a6a",
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
-    "docs/_tiers/models.deep.md": "f030abb316f8963dedde4c6a367f38f1ffb4cbeaf27fcc89fafe6c28b963ce9f",
+    "docs/_tiers/models.deep.md": "2016d173f5e701a348543123b4ecdb7d8408abae270e56a599095de5fb00bf57",
     "docs/_tiers/offload.deep.md": "8fc80ebf9067bb3b997bd1e9ec246bd0356c039234967ce3fa976829392e8267",
     "docs/_tiers/privacy.deep.md": "194088a7f44713aeec9f496f54f013234a1361fac41e411f7a2c2cefb1f3e18d",
     "docs/_tiers/reference.deep.md": "57db3174f24ab50665b3c330d92a0ca37941468c55171f312453c427493858f3",
@@ -106,7 +106,7 @@
     "docs/index.md": "ad7afe63cf25578ecf684f8a5f4164165dfedc3fad3ccdb6bed00ff338c0afaa",
     "docs/job-classes-overview.md": "2ae32fb5f05580d5bdd765ed8db611e3048f5eb44d69581a0b3ba15b7e84cfd1",
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
-    "docs/models.md": "57020635af3c6a12392a716080d7f441248f49b94f0d3e5a6b1f31b33ff11701",
+    "docs/models.md": "46ddc2c1acb3174f2f5f7dc72e12bf85c5b8a1cb862aed090a010f2ce2ef2057",
     "docs/offload.md": "36609d6fed660f81c0561a713634ecb6de9a3739479de702581aeacb942d6efc",
     "docs/overview.md": "c7ff602e71f640c59ac4afdd29546e483f00d3947b2cb43c276b4a1ee77aae7f",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
@@ -175,7 +175,7 @@
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
     "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
-    "lib/glass/ui-api.mjs": "4ef749ee57904a6bdc1bbe62c96fa5101d2604b752f042d6b54fa2aa3d1b13b3",
+    "lib/glass/ui-api.mjs": "3679f6390f95236f00428820dbb6c6d6e6b21f38e82d382dc4f26b5639bca43e",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
     "lib/glass/usage-summary-worker.mjs": "f1679aa7c771e97c2a11d47204ccb51eb2eb000e00658c6b6a770b0120ed0875",
     "lib/glass/wiring.mjs": "9ac64ba4eeaa61fe81b2e93639327dc3973b3798fff7d9ad785fab1ef261e3ac",
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "e85ae874023f4bb77ae7afadcf61d3c65bfce69fed08098412e1215818ef48cd",
+    "package.json": "a6ffb97bea886aa700a45790769e1aef2d40c00121e8d5d7ce2654609503daed",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -262,7 +262,7 @@
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "f28b06a0a895264de9429441406949876576c1db0fb9d42ee1a336d96b73a0db",
+    "tests/combined.test.mjs": "2c6f07e8c2ab33fb1a1f09ec3e18979e9208efb214dae407bd8f8a334ad5d595",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "cd7537e3c9da85a17ad8b0228eaa4d80d598cd86d78108f49dc77ae6e6740bfd",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
@@ -279,30 +279,30 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-PXBuT2jk.js": "23342b116d7db4953a5b5325de0dda9fef27fff259ceb9e1376e5d8fd8f70645",
-    "ui/assets/JobClassesTab-CKm7wHWz.js": "f7c89549643d45f253a3a268404e3ca1c43943061be0bae6e430b0f04a3d6d9d",
-    "ui/assets/TrialsTab-ClKWez5q.js": "cb7d98316c9b9a110af7977b690c52de8ea0c16473f83664ea4b640f8602aa5f",
-    "ui/assets/index-Dynz1NJF.js": "fbc34b0d81044651ade24fbc8a31701588a34d1f403df1f4489f8f4a2f036c0e",
+    "ui/assets/CostTab-Cr4QDshG.js": "63c2d7142d1ab2195e95a4eaa6888d28a25f8c3481f6169bc84645dc285c1ab0",
+    "ui/assets/JobClassesTab-l_t804-2.js": "f68f01ded53649d7abbdd117cab00f543b14f12d881d5f27c784c1d9b924a8ca",
+    "ui/assets/TrialsTab-D5nmZWHT.js": "1edd5964176955ba451bcb9cab5dfee359ad61553ffddf03a62678fc457499a0",
+    "ui/assets/index-CmL7Af_Q.js": "377fbe6d748a492186307a5db46ee93eb8ba89c2b28421d803862973841c0b5b",
     "ui/assets/index-HeD7dps6.css": "244fe8db7d03a947a17293a09e92cc8af516f55e820ed663916f316f7b50393e",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "62392bdca91e540e9250f2e032217844823410f5e7af6244caee5b331f0a0d90"
+    "ui/index.html": "93a64e8346a36ac1b27126c80a2b699b0f4c9e407eaba73c1320967ee72da079"
   },
   "release": {
-    "version": "0.1.140",
+    "version": "0.1.141",
     "since": {
-      "version": "0.1.139",
-      "coding": "163a3fa50e7e37e6550052d6bf869c036a900ace",
+      "version": "0.1.140",
+      "coding": "825a4bced537f067eaded25ffa2bb9e84d6d2f72",
       "proxy": "cbc5ad85605cfb892efe06cddc18351326f91f2e"
     },
-    "summary": "the open routing row's time stays clear of its marker",
+    "summary": "calls nothing answered show as such in Models",
     "changes": [
       {
-        "title": "fix(dashboard): keep the open routing row's time clear of its marker bar",
-        "ref": "fwornle/coding#128"
+        "title": "fix(glass): calls nothing answered show as such, not as the last account tried",
+        "ref": "fwornle/coding#131"
       }
     ]
   }
