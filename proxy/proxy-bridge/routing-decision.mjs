@@ -1,0 +1,179 @@
+// proxy-bridge/routing-decision.mjs
+//
+// ONE verdict per call — "was it demoted, and if not, why not?" — read from a
+// token_usage row. Both dashboards (coding's and glass's) show this and nothing
+// else needs to parse `attempt_trail` for it: the trail stays the record, this is
+// the reading of it.
+//
+// Two producers write the trail and this reads both:
+//   • the proxy's semantic routing (server.mjs / routing-config.mjs): the reason a
+//     call stayed is the free sentence `offloadSkipped`; a demoted call carries
+//     `offloaded_from`; a fallback from the cluster leaves the cluster in
+//     `attempts` (failed) or `skipped` (kind runtime, not reachable).
+//   • glass's offload router (offload.mjs): `target` local|cloud|none, a policy
+//     `skipCode` (routing-trail SKIP_CODES) or a failure `fallbackReason`.
+//
+// PURE — no I/O. Unknown shapes fall to verdict 'standard' with reason 'other'
+// and the raw sentence, never to an exception: a dashboard that throws on one
+// odd row shows nothing at all.
+
+/** The verdicts, in the order a summary lists them. */
+export const VERDICTS = Object.freeze(['demoted', 'standard', 'picked', 'fallback', 'failed']);
+
+/** What each verdict means, for a legend. */
+export const VERDICT_TEXT = Object.freeze({
+  demoted: 'sent to the local cluster',
+  standard: 'answered by the standard model',
+  picked: 'model picked in the agent — never demoted',
+  fallback: 'meant for the cluster, which could not serve it',
+  failed: 'nothing answered',
+});
+
+/**
+ * Reason codes: one per call, why it was NOT demoted (or, for a fallback, why the
+ * cluster did not serve it). Each has a short label for a column and a filter.
+ */
+export const REASONS = Object.freeze({
+  picked: 'model picked in the agent',
+  images: 'has images (cluster is text-only)',
+  too_large: 'prompt too large for the cluster',
+  too_slow: 'prompt too slow to prefill in time',
+  busy: 'cluster busy',
+  band: 'band not demoted by the policy',
+  scope: 'cluster does not take this kind of work',
+  route_opt_out: 'route never demotes (offload: false)',
+  no_target: 'no cluster on this network',
+  offload_off: 'offload switched off',
+  agent_off: 'offload off for this agent',
+  turn: 'tool-loop call — follows its turn\u2019s first call',
+  unreachable: 'cluster not reachable',
+  cluster_error: 'cluster answered with an error',
+  pinned: 'a model pinned for measurement',
+  transport: 'Claude Code wire — cannot be demoted',
+  other: 'other',
+});
+
+const parseTrail = (raw) => {
+  if (!raw) return {};
+  if (typeof raw === 'object') return raw;
+  try { const t = JSON.parse(raw); return t && typeof t === 'object' ? t : {}; } catch { return {}; }
+};
+
+const LOCAL_PROVIDER = /^qwen-|^local$|^offload/;
+
+/** The reason code (and a detail) for a proxy `offloadSkipped` sentence. */
+export function reasonOfSentence(s) {
+  const t = String(s || '');
+  let m;
+  if (/^caller chose model "/.test(t)) return { code: 'picked', detail: (/"([^"]+)"/.exec(t) || [])[1] || '' };
+  if ((m = /request carries (\d+) image/.exec(t))) return { code: 'images', detail: `${m[1]} image(s)` };
+  if ((m = /prompts up to (\d+) tokens and this one is ~(\d+)/.exec(t))) return { code: 'too_large', detail: `~${m[2]} > ${m[1]} tokens` };
+  if ((m = /already has (\d+) call\(s\) in flight \(foreground limit (\d+)\)/.exec(t))) return { code: 'busy', detail: `${m[1]} in flight, limit ${m[2]}` };
+  if ((m = /^band "(\w+)" is not in offload_bands/.exec(t))) return { code: 'band', detail: `${m[1]} not in the policy` };
+  if ((m = /takes bands \[([^\]]*)\] and this is (\w+) work/.exec(t))) return { code: 'band', detail: `${m[2]} — cluster takes [${m[1]}]` };
+  if ((m = /serves (?:(\w+) work for )?scope \[([^\]]*)\] and this is (\w+) work/.exec(t))) return { code: 'scope', detail: `${m[3]} — ${m[1] ? `${m[1]} only for ` : ''}[${m[2]}]` };
+  if ((m = /^route (\S+) sets offload: false/.exec(t))) return { code: 'route_opt_out', detail: m[1] };
+  if ((m = /^no offload target for network=(\w+)/.exec(t))) return { code: 'no_target', detail: `network ${m[1]}` };
+  if (/replay arm|job class is proven|model profile/.test(t)) return { code: 'pinned', detail: (/"([^"]+)"/.exec(t) || [])[1] || '' };
+  if (/foreground transport/.test(t)) return { code: 'transport', detail: '' };
+  return { code: 'other', detail: t };
+}
+
+/** The reason code (and a detail) for one of glass's SKIP_CODES. */
+function reasonOfSkipCode(code) {
+  switch (code) {
+    case 'has_images': return { code: 'images', detail: '' };
+    case 'too_large': return { code: 'too_large', detail: '' };
+    case 'too_slow': return { code: 'too_slow', detail: '' };
+    case 'band_not_offloaded': case 'no_model': return { code: 'band', detail: '' };
+    case 'turn_kept': case 'turn_unknown': case 'session_promoted': return { code: 'turn', detail: code.replace('_', ' ') };
+    case 'offload_off': case 'no_endpoint': return { code: 'offload_off', detail: code === 'no_endpoint' ? 'no endpoint' : '' };
+    case 'agent_off': case 'agent_not_offloadable': return { code: 'agent_off', detail: '' };
+    default: return { code: 'other', detail: code };
+  }
+}
+
+/** The reason for a fallback from the cluster, from the failure class or the attempts. */
+function reasonOfFailure(trail) {
+  const f = trail.fallbackReason || (trail.attempts || []).find((a) => LOCAL_PROVIDER.test(a.provider || ''))?.error || '';
+  if (f === 'overloaded') return { code: 'busy', detail: '' };
+  if (f === 'network_error' || f === 'provider_unavailable' || f === 'timeout') return { code: 'unreachable', detail: f.replace('_', ' ') };
+  if ((trail.skipped || []).some((s) => s.kind === 'runtime' && LOCAL_PROVIDER.test(s.provider || ''))) return { code: 'unreachable', detail: 'not reachable' };
+  return { code: 'cluster_error', detail: f || '' };
+}
+
+/**
+ * The decision for one token_usage row.
+ * @param {{provider?: string, model?: string, route_key?: string, route_band?: string, band_source?: string,
+ *   offloaded_from?: string, attempt_trail?: string|object, agent?: string, process?: string}} row
+ * @returns {{verdict: string, reason: string, reasonText: string, detail: string, requested: 'auto'|'picked'|'',
+ *   foreground: boolean}}
+ */
+export function decisionOf(row = {}) {
+  const trail = parseTrail(row.attempt_trail);
+  const provider = String(row.provider || '');
+  const from = String(row.offloaded_from || '');
+  const routeKey = String(row.route_key || '');
+  const foreground = routeKey.startsWith('fg-') || String(row.process || '').startsWith('token-adapter-');
+  const out = (verdict, r, requested = '') => ({
+    verdict,
+    reason: verdict === 'demoted' || !r ? '' : r.code,
+    reasonText: verdict === 'demoted' || !r ? '' : `${REASONS[r.code] || r.code}${r.detail ? ` — ${r.detail}` : ''}`,
+    detail: r?.detail || '',
+    requested,
+    foreground,
+  });
+
+  const skipped = trail.offloadSkipped || '';
+  const picked = /^caller chose model "/.test(skipped) || /^caller chose model "/.test(String(trail.classifier || ''));
+  // Only the proxy's routes know what the agent asked for (proxy-auto or a pick).
+  // A call glass intercepted (process token-adapter-*, also stamped fg-chat/<agent>)
+  // carries the agent's own model id either way, so it says nothing.
+  const intercepted = /^token-adapter-/.test(String(row.process || ''));
+  const requested = picked ? 'picked' : routeKey.startsWith('fg-chat/') && !intercepted ? 'auto' : '';
+
+  if (trail.finalStatus) return out('failed', reasonOfFailure(trail), requested);
+  if (picked) return out('picked', reasonOfSentence(skipped || trail.classifier), 'picked');
+
+  // Served locally: demoted (proxy) or offloaded (glass).
+  if (trail.target === 'local' || (from && LOCAL_PROVIDER.test(provider))) return out('demoted', null, requested);
+  // Meant for the cluster, served by the provider it came from.
+  if (from && provider === from) return out('fallback', reasonOfFailure(trail), requested);
+  if (trail.fallbackReason) return out('fallback', reasonOfFailure(trail), requested);
+
+  // Claude Code arrives on the Anthropic wire (fg-chat/claude, glass's claude
+  // adapter): nothing local speaks it, so it is never a candidate.
+  if (routeKey === 'fg-chat/claude' || row.agent === 'claude' || /^token-adapter-claude/.test(String(row.process || ''))) {
+    return out('standard', { code: 'transport', detail: '' }, '');
+  }
+  if (trail.skipCode) return out('standard', reasonOfSkipCode(trail.skipCode), requested);
+  if (skipped) return out('standard', reasonOfSentence(skipped), requested);
+  return out('standard', null, requested);
+}
+
+/**
+ * Per-agent (or per-process for background) totals of `rows`, each with its
+ * verdict counts and the reasons that kept calls off the cluster, largest first.
+ * @param {Array<object>} rows token_usage rows
+ */
+export function summarizeDecisions(rows = []) {
+  const groups = new Map();
+  for (const row of rows) {
+    const d = row.decision || decisionOf(row);
+    const key = d.foreground ? (row.agent || String(row.route_key || '').split('/')[1] || 'unknown') : 'background';
+    let g = groups.get(key);
+    if (!g) {
+      g = { key, foreground: d.foreground, calls: 0, verdicts: Object.fromEntries(VERDICTS.map((v) => [v, 0])), reasons: {} };
+      groups.set(key, g);
+    }
+    g.calls += 1;
+    g.verdicts[d.verdict] = (g.verdicts[d.verdict] || 0) + 1;
+    if (d.reason && d.verdict !== 'demoted') g.reasons[d.reason] = (g.reasons[d.reason] || 0) + 1;
+  }
+  return [...groups.values()]
+    .map((g) => ({
+      ...g,
+      topReasons: Object.entries(g.reasons).sort((a, b) => b[1] - a[1]).map(([code, n]) => ({ code, text: REASONS[code] || code, n })),
+    }))
+    .sort((a, b) => (b.foreground - a.foreground) || (b.calls - a.calls));
+}

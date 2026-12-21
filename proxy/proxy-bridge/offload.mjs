@@ -53,6 +53,9 @@ export const DEFAULT_OFFLOAD = Object.freeze({
   maxInputTokens: 3000,
   maxInFlight: 1,
   timeoutMs: 8000,
+  // The standard model: what answers a `proxy-auto` turn the offload does not
+  // demote. '' = the routing file's proxy_auto.standard_model (or the band table).
+  standardModel: '',
 });
 
 const int = (v, lo, hi, dflt) => {
@@ -113,6 +116,7 @@ export function normalizeOffloadConfig(raw = {}) {
     maxInputTokens: perBandLimit(r.maxInputTokens, 100, 200_000, DEFAULT_OFFLOAD.maxInputTokens),
     maxInFlight: int(r.maxInFlight, 1, 16, DEFAULT_OFFLOAD.maxInFlight),
     timeoutMs: perBandLimit(r.timeoutMs, 1000, 120_000, DEFAULT_OFFLOAD.timeoutMs),
+    standardModel: String(r.standardModel || '').trim().slice(0, 200),
   };
 }
 

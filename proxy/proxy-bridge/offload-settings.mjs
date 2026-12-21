@@ -204,6 +204,28 @@ export function seedFromRouting(config, providerId) {
   });
 }
 
+/**
+ * The standard model as the settings dialog shows it: the one in force, the
+ * routing file's default, this machine's override, and the ids it may be set to
+ * (the catalogue of the provider the proxy-auto routes name).
+ */
+export function standardModelView(cfg, override = '') {
+  const layers = cfg?.layers || {};
+  const fileDefault = layers.machine?.proxy_auto?.standard_model || layers.team?.proxy_auto?.standard_model || '';
+  const routes = Object.entries(cfg?.routes || {}).filter(([k, r]) => r.honorModelChoice && k.startsWith('fg-'));
+  const providerId = routes[0]?.[1]?.provider || '';
+  const p = cfg?.providers?.[providerId];
+  const choices = p ? (p.availableModels?.length ? [...p.availableModels] : [...new Set(Object.values(p.models || {}))]) : [];
+  return {
+    model: cfg?.proxyAuto?.standardModel || '',
+    fileDefault: String(fileDefault || ''),
+    override: String(override || ''),
+    provider: providerId,
+    agents: routes.map(([k]) => k.split('/')[1]).filter(Boolean),
+    choices,
+  };
+}
+
 // ── HTTP ─────────────────────────────────────────────────────────────────────
 
 export const OFFLOAD_SETTINGS_PATH = '/api/llm/offload';
@@ -263,6 +285,7 @@ export async function handleOffloadSettingsApi(req, res, deps) {
         applied: Boolean(cfg?.sharedOffload?.applied),
         error: cfg?.sharedOffload?.error || null,
       },
+      standard: standardModelView(cfg, config.standardModel),
     };
   };
 
@@ -294,6 +317,15 @@ export async function handleOffloadSettingsApi(req, res, deps) {
 
   try {
     if (route === known[0]) {
+      if (typeof body.standardModel === 'string' && body.standardModel.trim()) {
+        let cfgNow = null;
+        try { cfgNow = deps.config(); } catch { /* checked against nothing: the load reports it */ }
+        const { choices } = standardModelView(cfgNow);
+        if (choices.length && !choices.includes(body.standardModel.trim())) {
+          send(res, 400, { error: `standard model "${body.standardModel.trim()}" is not one of ${choices.join(', ')}`, type: 'BAD_REQUEST' });
+          return true;
+        }
+      }
       const before = store.exists() ? store.getConfig() : seedFromRouting(deps.config(), deps.provider);
       const next = store.replace(mergeOffloadPatch(before, body));
       deps.onConfigWritten?.();
