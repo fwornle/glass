@@ -298,7 +298,12 @@
       "coding": "287d022a6f4a6a6eaf7b10c51559067220aafc17",
       "proxy": "cbc5ad85605cfb892efe06cddc18351326f91f2e"
     },
-    "summary": "Timeline link in the dashboard, dated rows in the routing tables",
-    "changes": []
+    "summary": "Dated rows in the routing tables",
+    "changes": [
+      {
+        "title": "fix(dashboard): date rows from earlier days in the routing tables",
+        "ref": "coding@9e2a75a27"
+      }
+    ]
   }
 }
