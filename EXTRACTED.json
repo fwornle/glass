@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "116a9241cf4f7c3b566834083ea7807e676d8a05",
+      "sha": "83ad27639b3afbdcd9d97712cc0c5d6312a1f082",
       "dirty": false
     },
     "proxy": {
-      "sha": "a4f5cf52cfc406a1093f7fa7831161d00b5c9549",
+      "sha": "25234d7446ec257bb6fac46f16cbcb1df0c9f496",
       "dirty": false
     }
   },
@@ -22,9 +22,9 @@
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
     "README.md": "f7c44ae2fdc67fd176ea5ba4a0977b589c4833bda860e04c807fab717930bc01",
-    "align-ui/assets/index-BgrTMM9v.js": "9e3cb90f70a8d5f10a54735ccd4939e7717f37db138a62b594a8782d13332a26",
+    "align-ui/assets/index-6SNlg1WR.js": "af64af9b1e5785c2b5f65af84f3be8bca7ffbeb3e37998c384ce2e1b32bfd5c2",
     "align-ui/assets/index-CwIe-GRp.css": "98dbc419b1b182d18e12d3b8d37c41d0a2c7654759f95441c373cb561ae53c3c",
-    "align-ui/index.html": "fb57c6909bc268fcb46223e49d0a8b72ddc02e8cb217ced706ffb5f163560727",
+    "align-ui/index.html": "e0021a7ebe8924d896513198de452b543ead48e1ae7433ac68be90437fa61017",
     "bin/glass-exec": "1d2eadcf26ebf54fcc0f00635704c04acddc7223d34860f51a9f1069bcf1fd9c",
     "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "2d08c4220586db523d1cfa554ef23a6a1336775b4d7c1a5b5defc9137d892c47",
+    "package.json": "3d36a5e86a1384fd5dbe61360ef680647598fb02c305ccfe8418c0cceb77f892",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -282,50 +282,34 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-Dj0ItMGO.js": "5530fe5cb02652926e99311174c67dc2c07f4f94446aaca27fbeff975122d79b",
-    "ui/assets/JobClassesTab-DPmULgQU.js": "08c73590e835e53fd4e0eb999f94f0fc3f2020cdc2e934c6e38bb00e5b5a003c",
-    "ui/assets/TrialsTab-B_0NZ7Oj.js": "1bf12f863b5325ccb18c063696ed5edde7c3d0eddac9271bdb3b38f9d9408510",
-    "ui/assets/index-Bvro3DQA.js": "08d23c0bd5bd516198dc07fe9e56d3b89730f9995b17a032b5415ccc80166076",
-    "ui/assets/index-DVqwKxuL.css": "d2e2e16de7d3452aea4052c3aa1d758be36c792750a98a960726f530f1d04045",
+    "ui/assets/CostTab-DJ-LW9bQ.js": "34450ef93b364e3a7bc28b100dcd73dbe05fc47a0df5a90db78177a2c55bbd02",
+    "ui/assets/JobClassesTab-DgJhogAe.js": "300bca27670d2b2ff5bdafcb64d7b64795d0dc2b0cc071c104382ac4a1b4ea1a",
+    "ui/assets/TrialsTab-DGDvdhhb.js": "a57bf588b03777532091ced94cb5edba12f4b7ddb08bba432746929dd876b72c",
+    "ui/assets/index-BxGo8cBE.css": "34a24c8a04cfd2d5684010b98b7adbf2456e3c52ca168ecb82b065f90b1b7ecd",
+    "ui/assets/index-D-8tTt87.js": "fd49994d9ceebbe5bcfad88b6ef481933696bc5728bbb53cb49805a5dc8f3407",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "a5d24085ef920d8a3afffc23bd7f3c6719ba45b969fb5812b0e96c283bdc621f"
+    "ui/index.html": "2cb86c66f9c1ddeb2c41971d2d02db69de0bd8e27575b5ff74c36f62562973d4"
   },
   "release": {
-    "version": "0.1.149",
+    "version": "0.1.150",
     "since": {
-      "version": "0.1.148",
-      "coding": "0076fabb94d21663c0fb5a1357d230fbc5db665a",
-      "proxy": "606279ac517bcabffdfcd0fa8333d19bccd07cd9"
+      "version": "0.1.149",
+      "coding": "116a9241cf4f7c3b566834083ea7807e676d8a05",
+      "proxy": "a4f5cf52cfc406a1093f7fa7831161d00b5c9549"
     },
-    "summary": "one account per offload endpoint; image turns go to the endpoint's image model",
+    "summary": "sessions shown together never share a tint",
     "changes": [
       {
-        "title": "fix(glass): the offload target is one account in the usage views again (#146)",
-        "ref": "coding@7927f368e"
+        "title": "feat(viewer): read the relation vocabulary",
+        "ref": "coding@4752060f0"
       },
       {
-        "title": "feat(viewer): Summary is the project map; key insights fold into their Project",
-        "ref": "coding@94e2a4930"
-      },
-      {
-        "title": "feat(offload): image model settings next to the band models (#147)",
-        "ref": "coding@66ca2a4a3"
-      },
-      {
-        "title": "fix(offload): judge a turn's prefill against what the target already caches",
-        "ref": "proxy#136"
-      },
-      {
-        "title": "decisions: ?session= filter (label or raw task id)",
-        "ref": "proxy#137"
-      },
-      {
-        "title": "feat(offload): image turns go to the endpoint's vision model",
-        "ref": "proxy#138"
+        "title": "fix(dashboard): sessions shown together never share a tint (#150)",
+        "ref": "coding@8bbeb8e97"
       }
     ]
   }
