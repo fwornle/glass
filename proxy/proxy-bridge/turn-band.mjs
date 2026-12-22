@@ -98,13 +98,38 @@ export function toolsInCurrentTurn(messages) {
     for (let i = lastHuman + 1; i < msgs.length; i += 1) {
       if (toolMeta(msgs[i])) return true;
     }
-    for (let i = lastHuman - 1; i >= 0; i -= 1) {
-      if (msgs[i]?.role === 'system') continue;
-      return Boolean(toolMeta(msgs[i]));
-    }
-    return false;
+    return followsTool(msgs, lastHuman);
   } catch {
     return false;
+  }
+}
+
+/** Is the message before msgs[i] (system messages skipped) a tool message? */
+function followsTool(msgs, i) {
+  for (let j = i - 1; j >= 0; j -= 1) {
+    if (msgs[j]?.role === 'system') continue;
+    return Boolean(toolMeta(msgs[j]));
+  }
+  return false;
+}
+
+/**
+ * Human messages that arrived inside a tool loop: each comes straight after a
+ * tool message, so toolsInCurrentTurn() keeps it in the loop it interrupted.
+ * turnBandKey() takes them off the turn index, so they do not open a new turn.
+ * @param {Array} messages
+ * @returns {number}
+ */
+function loopInterjections(messages) {
+  try {
+    const msgs = Array.isArray(messages) ? messages : [];
+    let n = 0;
+    for (let i = 0; i < msgs.length; i += 1) {
+      if (msgs[i]?.role === 'user' && !toolMeta(msgs[i]) && followsTool(msgs, i)) n += 1;
+    }
+    return n;
+  } catch {
+    return 0;
   }
 }
 
@@ -113,7 +138,8 @@ export function toolsInCurrentTurn(messages) {
  *
  * turn-identity.mjs already derives both from the request alone and holds the
  * turn index still across every step of a loop, which is exactly the grouping
- * needed here. '' when the request carries nothing to key on — and an empty
+ * needed here, except that it counts a human message typed into a loop as a
+ * new turn. The key does not (loopInterjections). '' when the request carries nothing to key on — and an empty
  * key is never stored or found.
  *
  * Foreground only, like turnIdentity itself: a background job has no turn.
@@ -123,7 +149,11 @@ export function toolsInCurrentTurn(messages) {
  * @returns {string}
  */
 export function turnBandKey(messages, agent = '') {
-  const { conversation_key: key, turn_index: turn } = turnIdentity(messages, agent);
+  const { conversation_key: key, turn_index: index } = turnIdentity(messages, agent);
+  // A human message inside a loop stays in that loop (toolsInCurrentTurn), so it
+  // must not move the key either: the loop's later calls would look up a turn
+  // whose first call was never seen, and stay on the provider as turn_unknown.
+  const turn = index - loopInterjections(messages);
   return key && turn > 0 ? `${key}:${turn}` : '';
 }
 
