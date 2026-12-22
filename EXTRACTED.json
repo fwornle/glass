@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "6917978fb5b8431837d375d86f9f2ccbdc611952",
+      "sha": "0927d11991680866851134a5fe9878246a55ecdc",
       "dirty": false
     },
     "proxy": {
-      "sha": "0624878a84197eaab2320191db8fa6cbdd514f21",
+      "sha": "0d3fe67be399d338f6ce7194eedc2f5f16dde2b8",
       "dirty": false
     }
   },
@@ -153,13 +153,14 @@
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
     "lib/glass/ab.mjs": "357949ba323ee9e1717f90cc54e745093ccf324b66c1f017018a144f5dfd5b86",
     "lib/glass/cli.mjs": "bdb0091e0f0817b8ed1b70bb606b5b2d779df3cad6c9769c632eb3d7c2bb1815",
-    "lib/glass/client.mjs": "fd35af314753d3ef8b5228ff42d41e449d8c0e0af76f26168ac1523eadc886fb",
+    "lib/glass/client.mjs": "92dc284b7554fc5ae43b1ee57c269d5b0c644cc4080d8b6c29ba6e5e5bb7a4f1",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
     "lib/glass/combined.mjs": "93a44b481cb4a02a42822187091031a911fc2eaee78b9da82a6f30ce23f8c978",
+    "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "7710f89036d859874e45a75b7af1be8c611dd6bc35802f04d8f55cdf4eac1487",
+    "lib/glass/daemon.mjs": "c175273fa25dd4424305cb4ae39557a82905cc2a36ad8cf7d97d3e9cc7d34cea",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "e161653df8ecc85034e0ad9da9dc5655e781c8c7403499c43b92a785050002bc",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -173,7 +174,7 @@
     "lib/glass/routing.mjs": "ae2d9edd016ea733ad73a5353b6a6671f6dfe86d43dbc1b25c943f0ff5a163e0",
     "lib/glass/skills.mjs": "64f3f03d55406d4f2bf20c25fb07defbfda4643f302955739da32bc0132c0720",
     "lib/glass/spawn.mjs": "b2e693517272ea9281face311935d2c03683b9288a17860eab7cceda483016f5",
-    "lib/glass/statusline.mjs": "a85efae721526382996cf4b3faf86d1ef6de0e749283c2c3e8a4aff839b56909",
+    "lib/glass/statusline.mjs": "98d7d4c93e6600e84226c354fea6e263b79e1acd0ec9450477107d2a45ba128d",
     "lib/glass/tmux.mjs": "dc90f70af915f2828206a720399fd0b734b930b9e355949ef0f59f7f7935d0c1",
     "lib/glass/ui-api.mjs": "3679f6390f95236f00428820dbb6c6d6e6b21f38e82d382dc4f26b5639bca43e",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
@@ -221,7 +222,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "c838d8907306d7689c1e71981771bfc9b93c46561a83b26b5f557d516aa965a3",
+    "package.json": "ec808dfa4ea4752b62faefc6e94a23562b611c2bac41fcb08396ffb7b970a104",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -263,8 +264,9 @@
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
     "tests/combined.test.mjs": "2c6f07e8c2ab33fb1a1f09ec3e18979e9208efb214dae407bd8f8a334ad5d595",
+    "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
-    "tests/daemon.test.mjs": "cd7537e3c9da85a17ad8b0228eaa4d80d598cd86d78108f49dc77ae6e6740bfd",
+    "tests/daemon.test.mjs": "ba7964518acd8beee0b441f5dcadb7b654bde9451d256a9dedd1f901bf113e30",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
     "tests/install-check.mjs": "47a7027261e69fd4544b57d554650c617b55b8a25e7b147e414a0163faa99630",
     "tests/job-classes.test.mjs": "cd64fce50101549ee52b43353a3ebfe7101335ccdad19f44bfe6bd1bd07a348d",
@@ -292,21 +294,21 @@
     "ui/index.html": "7600babf87b2755f9c42651b8517c776dbee7d0ea2bae30ccae24d7e21b9876c"
   },
   "release": {
-    "version": "0.1.142",
+    "version": "0.1.143",
     "since": {
-      "version": "0.1.141",
-      "coding": "4c1c8fc47121312499dd79cda804ac2c5b3846b6",
-      "proxy": "66f8c67e5f4915f263d63b4a2da51c9dafecc687"
+      "version": "0.1.142",
+      "coding": "6917978fb5b8431837d375d86f9f2ccbdc611952",
+      "proxy": "0624878a84197eaab2320191db8fa6cbdd514f21"
     },
-    "summary": "routing rows always dated, with a divider for each day",
+    "summary": "glass update reports the daemon that came up",
     "changes": [
       {
-        "title": "feat(dashboard): date every routing row and mark where each day starts",
-        "ref": "fwornle/coding#134"
+        "title": "fix(glass): glass update no longer reports a daemon that came up as \"did not start\"",
+        "ref": "fwornle/coding#136"
       },
       {
-        "title": "fix(offload): too_slow names the 80% prefill limit it applies",
-        "ref": "proxy#128"
+        "title": "fix(glass): the status line reads only what a session's context log gained",
+        "ref": "fwornle/coding#138"
       }
     ]
   }
