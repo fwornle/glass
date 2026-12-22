@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "0076fabb94d21663c0fb5a1357d230fbc5db665a",
+      "sha": "116a9241cf4f7c3b566834083ea7807e676d8a05",
       "dirty": false
     },
     "proxy": {
-      "sha": "606279ac517bcabffdfcd0fa8333d19bccd07cd9",
+      "sha": "a4f5cf52cfc406a1093f7fa7831161d00b5c9549",
       "dirty": false
     }
   },
@@ -22,9 +22,9 @@
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
     "README.md": "f7c44ae2fdc67fd176ea5ba4a0977b589c4833bda860e04c807fab717930bc01",
-    "align-ui/assets/index-BpZbO3xH.css": "c42147d06906d3ec3a8c1cba8520cd326cd09fd018e49ca9bc05bb8c347e6e90",
-    "align-ui/assets/index-C3NJVCOw.js": "8517c43c4f1fc21871707573671eee26824432a5bab4ad29f3a72fa3f8bb4d77",
-    "align-ui/index.html": "cacc21cf4f93661b65260ea0a1209c6cdcad44aa7c83ec219c62fe4c5ca69361",
+    "align-ui/assets/index-BgrTMM9v.js": "9e3cb90f70a8d5f10a54735ccd4939e7717f37db138a62b594a8782d13332a26",
+    "align-ui/assets/index-CwIe-GRp.css": "98dbc419b1b182d18e12d3b8d37c41d0a2c7654759f95441c373cb561ae53c3c",
+    "align-ui/index.html": "fb57c6909bc268fcb46223e49d0a8b72ddc02e8cb217ced706ffb5f163560727",
     "bin/glass-exec": "1d2eadcf26ebf54fcc0f00635704c04acddc7223d34860f51a9f1069bcf1fd9c",
     "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
@@ -39,7 +39,7 @@
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
     "docs/_tiers/models.deep.md": "2016d173f5e701a348543123b4ecdb7d8408abae270e56a599095de5fb00bf57",
-    "docs/_tiers/offload.deep.md": "c5491a4ad7df8d6659e223814cda3e4bb5091da48e2819650bf171cbf9cf7f0d",
+    "docs/_tiers/offload.deep.md": "9b864b456735abe7b8471f409e0e5b1ff9dcb9ca0e62d36d10c78252d63fbed8",
     "docs/_tiers/privacy.deep.md": "194088a7f44713aeec9f496f54f013234a1361fac41e411f7a2c2cefb1f3e18d",
     "docs/_tiers/reference.deep.md": "57db3174f24ab50665b3c330d92a0ca37941468c55171f312453c427493858f3",
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
@@ -107,7 +107,7 @@
     "docs/job-classes-overview.md": "2ae32fb5f05580d5bdd765ed8db611e3048f5eb44d69581a0b3ba15b7e84cfd1",
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
     "docs/models.md": "46ddc2c1acb3174f2f5f7dc72e12bf85c5b8a1cb862aed090a010f2ce2ef2057",
-    "docs/offload.md": "36609d6fed660f81c0561a713634ecb6de9a3739479de702581aeacb942d6efc",
+    "docs/offload.md": "930e656cb2a9826fd43442b63941a77fee2ae16ac83e8cb4c2390c96282de8e9",
     "docs/overview.md": "c7ff602e71f640c59ac4afdd29546e483f00d3947b2cb43c276b4a1ee77aae7f",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
     "docs/puml/_standard-style.puml": "c0d793f8dbcbf305650674089ee9df0e3298e136ea29d10bab588cdddbba5c8f",
@@ -160,7 +160,7 @@
     "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "b954e93d1e9b9bcbfe1acfc0bbf43bb3e296c5ea16f485ff86960090b75fb231",
+    "lib/glass/daemon.mjs": "f54f60a6dee8e926a9f14daa31840e8e151cdb0076f40633e9573d455ff777b8",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "e161653df8ecc85034e0ad9da9dc5655e781c8c7403499c43b92a785050002bc",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "cdd3a5896ff361a9d1087ecbdcb1b6921b1281b0b69866e4d2478414b537d3d4",
+    "package.json": "2d08c4220586db523d1cfa554ef23a6a1336775b4d7c1a5b5defc9137d892c47",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -242,14 +242,14 @@
     "proxy/proxy-bridge/model-canonical.mjs": "cecffe2ae82b8faca557fecd4fc41378ac48450a220d48cad9b00e5b7deafa58",
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
-    "proxy/proxy-bridge/offload-settings.mjs": "95c142ff646086433be51d9777104969d6c05197403a7b84be8d38062f64b87e",
-    "proxy/proxy-bridge/offload.mjs": "4845bee3c37ff7b231edb30b68df22d8c49fb78e992773ac64a2ebea722188cf",
+    "proxy/proxy-bridge/offload-settings.mjs": "d412b1a5588452f9438acf4140eeee08ff0ee8af063039c0f2e4a0eb41cb4809",
+    "proxy/proxy-bridge/offload.mjs": "cb30d03ef210601833839751e39a10837f5ee1790c9ff8d09ec142784803a5b9",
     "proxy/proxy-bridge/openai-passthrough.mjs": "3f7e4cb38198d5f2f85588b9e9c37f08b062e469a8eaec5be9c8c871197e11fe",
-    "proxy/proxy-bridge/prefill-estimate.mjs": "4c802a6c9c44314656ed178b98e423eab0df6e2c3cccbb763b9215265a3ca278",
+    "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
-    "proxy/proxy-bridge/routing-decision.mjs": "f66cf4bc3645d19f290122788bad841de552307cadb189dda028c78a46bb61c3",
-    "proxy/proxy-bridge/routing-trail.mjs": "e4e47630fa3ec2e799f1504a11bad7f7ec0951708668fe2dc4063d7f44abd6b6",
+    "proxy/proxy-bridge/routing-decision.mjs": "34a61b8ab925d9f8903829880e51910d073bc948e8405c2a79c38511a162849a",
+    "proxy/proxy-bridge/routing-trail.mjs": "be565832054a9b5546a0065adc25395117de1d04d4b3ae0d07c914c3bd8c7572",
     "proxy/proxy-bridge/shim-tools.mjs": "28ca685e132e4d4f0accab4ec8c1ee8568d426975fffca75c2b19268475c4b9b",
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
@@ -267,7 +267,7 @@
     "tests/combined.test.mjs": "2c6f07e8c2ab33fb1a1f09ec3e18979e9208efb214dae407bd8f8a334ad5d595",
     "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
-    "tests/daemon.test.mjs": "3190a383d6daefbbef477c12d570c56f79472d0613678b6b29d8cb2c3df07ecf",
+    "tests/daemon.test.mjs": "34b8734451e440554b9cdd6762f7ec32dd4da2a0078173090f15a1dbcffc4a21",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
     "tests/install-check.mjs": "47a7027261e69fd4544b57d554650c617b55b8a25e7b147e414a0163faa99630",
     "tests/job-classes.test.mjs": "cd64fce50101549ee52b43353a3ebfe7101335ccdad19f44bfe6bd1bd07a348d",
@@ -282,45 +282,50 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-CpaneioR.js": "5f481181afb776a977fda62ebf0ddfb92591c2cb98a23b7e2d9d9ffc3e69aaa6",
-    "ui/assets/JobClassesTab-BqVV4IBp.js": "4d7a0883db570539293fa32314c476e4290f630032aa92ee3b89a7c6f1365e37",
-    "ui/assets/TrialsTab-Dct3vgh1.js": "ffa83c15ec11351ecdec90b8f275b42c7461a45c8d9c6a22c72ec87800e55b01",
-    "ui/assets/index-BvP_vJQ9.css": "18c63626fdbdb5547b9c6427d755e81816b72de12194ad38792ff435cfbea39b",
-    "ui/assets/index-CYb8hcFG.js": "b0824e7a4fd27c1025cc2eb051f9f1c30a366c3c499d05cefd778608ed0b8802",
+    "ui/assets/CostTab-Dj0ItMGO.js": "5530fe5cb02652926e99311174c67dc2c07f4f94446aaca27fbeff975122d79b",
+    "ui/assets/JobClassesTab-DPmULgQU.js": "08c73590e835e53fd4e0eb999f94f0fc3f2020cdc2e934c6e38bb00e5b5a003c",
+    "ui/assets/TrialsTab-B_0NZ7Oj.js": "1bf12f863b5325ccb18c063696ed5edde7c3d0eddac9271bdb3b38f9d9408510",
+    "ui/assets/index-Bvro3DQA.js": "08d23c0bd5bd516198dc07fe9e56d3b89730f9995b17a032b5415ccc80166076",
+    "ui/assets/index-DVqwKxuL.css": "d2e2e16de7d3452aea4052c3aa1d758be36c792750a98a960726f530f1d04045",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
-    "ui/assets/vendor-charts-CvbmppvY.js": "74592d46306491a44b9e738c907ce59240a6bc1b6019f470d91e25a5c7802c16",
-    "ui/assets/vendor-icons-B7Z4AH97.js": "590423c6f720eec09fe8eeff12a0d0c970dd05a764b8d30f967b82db07bb8e9e",
-    "ui/assets/vendor-react-DG_iOrgs.js": "3d4de18cf20d3eb93c88a6beac9453ef81a20bb0086e9f2d75f2c996361d0ba6",
-    "ui/assets/vendor-redux-Bq1G9ioE.js": "abc50e2e30a068b39fa971d7701f777534a155292d8ec42aa04c8e997345db7d",
-    "ui/index.html": "222b9832c5ec42d2f466146951f2eed2fb1a1b4b74615bf578778559515a1148"
+    "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
+    "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
+    "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
+    "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
+    "ui/index.html": "a5d24085ef920d8a3afffc23bd7f3c6719ba45b969fb5812b0e96c283bdc621f"
   },
   "release": {
-    "version": "0.1.148",
+    "version": "0.1.149",
     "since": {
-      "version": "0.1.147",
-      "coding": "c973ed44684aa4a10109f8b32131e07e3a3c9797",
-      "proxy": "4426fcf24e146f46ee78236a97c6f47bad94103e"
+      "version": "0.1.148",
+      "coding": "0076fabb94d21663c0fb5a1357d230fbc5db665a",
+      "proxy": "606279ac517bcabffdfcd0fa8333d19bccd07cd9"
     },
+    "summary": "one account per offload endpoint; image turns go to the endpoint's image model",
     "changes": [
       {
-        "title": "docs(glass): document the release-bump PR procedure",
-        "ref": "fwornle/coding#142"
+        "title": "fix(glass): the offload target is one account in the usage views again (#146)",
+        "ref": "coding@7927f368e"
       },
       {
-        "title": "feat(dashboard): per-session tints, session filter, named compaction divider (#144)",
-        "ref": "coding@d372a21d6"
+        "title": "feat(viewer): Summary is the project map; key insights fold into their Project",
+        "ref": "coding@94e2a4930"
       },
       {
-        "title": "feat(glass): 0.1.148 (#145)",
-        "ref": "coding@11f6bf297"
+        "title": "feat(offload): image model settings next to the band models (#147)",
+        "ref": "coding@66ca2a4a3"
       },
       {
-        "title": "docs(glass): release docs avoid the internal target name",
-        "ref": "coding@0076fabb9"
+        "title": "fix(offload): judge a turn's prefill against what the target already caches",
+        "ref": "proxy#136"
       },
       {
-        "title": "feat(usage-api): decisions filter by session (?session=label|task id)",
-        "ref": "proxy@606279a"
+        "title": "decisions: ?session= filter (label or raw task id)",
+        "ref": "proxy#137"
+      },
+      {
+        "title": "feat(offload): image turns go to the endpoint's vision model",
+        "ref": "proxy#138"
       }
     ]
   }

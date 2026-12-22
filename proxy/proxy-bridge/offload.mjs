@@ -43,6 +43,12 @@ import { toolMeta } from './context-turns.mjs';
 /** Share of a band's answer budget a turn's cold prefill may use; the rest is
  *  left for the answer's first tokens and the network. */
 export const PREFILL_SHARE = 0.8;
+/**
+ * How long after the target last served a session its prompt counts as cached
+ * there (vLLM prefix caching). Past this, eviction under other users' load is
+ * likely enough that the next first call is judged cold again.
+ */
+export const WARM_TTL_MS = 15 * 60_000;
 
 export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 
@@ -51,7 +57,13 @@ export const DEFAULT_OFFLOAD = Object.freeze({
   agents: Object.freeze({ opencode: false, pi: false, copilot: false }),
   // thinking: per band, true/false sets chat_template_kwargs.enable_thinking on
   // the offloaded call; a band left out keeps the model's own default.
-  target: Object.freeze({ name: 'local', url: '', models: Object.freeze({ small: '', medium: '', high: '' }), thinking: Object.freeze({}) }),
+  // vision: the endpoint's model that also reads images (the same weights with a
+  // vision encoder, as a rule on a smaller context). A turn carrying images goes
+  // to it; '' = the endpoint is text-only and such a turn stays on its provider.
+  target: Object.freeze({
+    name: 'local', url: '', models: Object.freeze({ small: '', medium: '', high: '' }), thinking: Object.freeze({}),
+    vision: Object.freeze({ model: '', maxInputTokens: 48_000, maxImages: 8 }),
+  }),
   bands: Object.freeze(['small']),
   classifier: false,
   maxInputTokens: 3000,
@@ -96,6 +108,8 @@ export function normalizeOffloadConfig(raw = {}) {
   const t = r.target && typeof r.target === 'object' ? r.target : {};
   const m = t.models && typeof t.models === 'object' ? t.models : {};
   const th = t.thinking && typeof t.thinking === 'object' && !Array.isArray(t.thinking) ? t.thinking : {};
+  const v = isMap(t.vision) ? t.vision : {};
+  const dv = DEFAULT_OFFLOAD.target.vision;
   // A bare http://host:port is the server's root, not its OpenAI API: the
   // compatible servers answer under /v1, and a gateway may forward anything else
   // to a backend — /models on the cluster gateway does, and fails with the
@@ -113,6 +127,13 @@ export function normalizeOffloadConfig(raw = {}) {
       models: Object.fromEntries(BAND_ORDER.map((b) => [b, String(m[b] || '').trim().slice(0, 200)])),
       // Only a real boolean counts: "false" or 0 from a hand edit is not a choice.
       thinking: Object.fromEntries(BAND_ORDER.filter((b) => typeof th[b] === 'boolean').map((b) => [b, th[b]])),
+      vision: {
+        model: String(v.model || '').trim().slice(0, 200),
+        // The vision model's own input ceiling: a turn over it stays on its provider
+        // even when the band's limit (maxInputTokens) would take it.
+        maxInputTokens: int(v.maxInputTokens, 1000, 200_000, dv.maxInputTokens),
+        maxImages: int(v.maxImages, 1, 64, dv.maxImages),
+      },
     },
     bands: Array.isArray(r.bands) ? bands : [...DEFAULT_OFFLOAD.bands],
     classifier: r.classifier === true,
@@ -195,6 +216,8 @@ export function countImages(body) {
 
 /** What an image from an earlier turn becomes on an offloaded call. */
 export const OMITTED_IMAGE_TEXT = '[image omitted: the model answering this turn reads text only]';
+/** What an earlier turn's image becomes when the vision model's image limit is reached. */
+export const OVER_LIMIT_IMAGE_TEXT = '[image omitted: an earlier image, left out to stay within the model\'s image limit]';
 
 /**
  * Index of the message that starts the current turn: the last human message
@@ -233,7 +256,7 @@ function replaceImages(v, text = OMITTED_IMAGE_TEXT, depth = 0) {
  * Without a human message nothing marks a turn, and every image counts as current.
  * Returns the body unchanged (same object) when there is nothing to drop.
  */
-export function stripOldImages(body) {
+export function stripOldImages(body, text = OMITTED_IMAGE_TEXT) {
   const messages = Array.isArray(body?.messages) ? body.messages : [];
   const start = currentTurnStart(messages);
   let current = 0;
@@ -243,7 +266,7 @@ export function stripOldImages(body) {
       current += measure(m, { chars: 0, images: 0 }).images;
       return m;
     }
-    const r = replaceImages(m);
+    const r = replaceImages(m, text);
     omitted += r.n;
     return r.v;
   });
@@ -295,6 +318,16 @@ export function fitImagesToSize(body, maxBytes) {
 }
 
 /**
+ * The models a gateway's /v1/models listing marks `loaded: false`: listed, but the
+ * backend behind them is not serving (a request to one waits out its whole budget).
+ * A listing without the flag — a plain vLLM or llama.cpp server — marks none.
+ */
+export function unloadedModelIds(listing) {
+  const data = Array.isArray(listing?.data) ? listing.data : [];
+  return data.filter((d) => d && d.loaded === false && d.id).map((d) => String(d.id));
+}
+
+/**
  * Reachability of the target, probed in the background so a dead endpoint
  * costs no call a timeout. Unreachable = out of every decision.
  */
@@ -313,13 +346,13 @@ export function healthUrlOf(url) {
  * its listing alone.
  */
 export function createTargetHealth({ fetch, getConfig, getKey = () => '', intervalMs = 60_000, now = Date.now, setTimer = setInterval, clearTimer = clearInterval }) {
-  const state = { url: '', reachable: false, checkedAt: 0, latencyMs: 0, models: [], error: 'not checked yet' };
+  const state = { url: '', reachable: false, checkedAt: 0, latencyMs: 0, models: [], unloaded: [], error: 'not checked yet' };
   let timer = null;
   async function probe() {
     const cfg = getConfig();
     const url = cfg.target.url;
     if (!url) {
-      Object.assign(state, { url: '', reachable: false, checkedAt: now(), latencyMs: 0, models: [], error: 'no endpoint configured' });
+      Object.assign(state, { url: '', reachable: false, checkedAt: now(), latencyMs: 0, models: [], unloaded: [], error: 'no endpoint configured' });
       return state;
     }
     const t0 = now();
@@ -348,9 +381,9 @@ export function createTargetHealth({ fetch, getConfig, getKey = () => '', interv
         const said = body?.error?.message || body?.error || body?.message || body?.status;
         throw new Error(`lists models, but /health answers HTTP ${h.status}${typeof said === 'string' && said ? ` — ${said}` : ''}`);
       }
-      Object.assign(state, { url, reachable: true, checkedAt: now(), latencyMs: now() - t0, models, error: '' });
+      Object.assign(state, { url, reachable: true, checkedAt: now(), latencyMs: now() - t0, models, unloaded: unloadedModelIds(j), error: '' });
     } catch (err) {
-      Object.assign(state, { url, reachable: false, checkedAt: now(), latencyMs: now() - t0, models: [], error: String(err?.message || err).slice(0, 200) });
+      Object.assign(state, { url, reachable: false, checkedAt: now(), latencyMs: now() - t0, models: [], unloaded: [], error: String(err?.message || err).slice(0, 200) });
     }
     return state;
   }
@@ -361,6 +394,8 @@ export function createTargetHealth({ fetch, getConfig, getKey = () => '', interv
     stop() { if (timer) clearTimer(timer); timer = null; },
     /** Reachable for THIS config's endpoint (a just-edited URL is unknown until probed). */
     usable(cfg) { return state.reachable && state.url === cfg.target.url; },
+    /** The endpoint lists `model` as not loaded (unloadedModelIds): a call to it would hang. */
+    unloaded(cfg, model) { return state.url === cfg.target.url && (state.unloaded || []).includes(model); },
   };
 }
 
@@ -431,6 +466,7 @@ export function createOffloader({
   turnBands = createTurnBandMemory({ now }),
   sessionBands = createTurnBandMemory({ now, ttlMs: 2 * 60 * 60_000 }),
   lastTurns = createTurnBandMemory({ now }),
+  warmPrompts = createTurnBandMemory({ now, ttlMs: WARM_TTL_MS }),
   prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
@@ -462,6 +498,9 @@ export function createOffloader({
     // never seen under its key: after the agent compacts its context mid-loop, the
     // conversation (and so the turn key) is new, but the loop and the session are not.
     const lastKey = taskId ? `${agent}:${taskId}` : '';
+    // The conversation, without the turn: a compaction starts a new one, and its
+    // prompt shares no prefix with what the target cached before.
+    const convKey = turnKey ? turnKey.slice(0, turnKey.lastIndexOf(':')) : '';
     const finish = (result) => {
       if (!inLoop) {
         const record = {
@@ -471,7 +510,7 @@ export function createOffloader({
         turnBands.remember(turnKey, record);
         lastTurns.remember(lastKey, record);
       }
-      return { ...result, turnKey };
+      return { ...result, turnKey, sessionKey: lastKey, convKey };
     };
 
     // A down endpoint keeps every call on the provider, but only a call that would have gone local is a fallback.
@@ -531,38 +570,71 @@ export function createOffloader({
       }
     }
     if (!cfg.bands.includes(band)) return finish(keep('band_not_offloaded', `band ${band} not offloaded`, decided));
-    const model = cfg.target.models[band];
-    if (!model) return finish(keep('no_model', `no ${cfg.target.name} model chosen for ${band}`, decided));
-    // The target is text-only (the cluster answers 400 "At most 0 image(s)"). An image
-    // in the current turn keeps the call; images from earlier turns are left out of the
-    // offloaded request (stripOldImages), so one screenshot no longer pins the session.
+    // Images. A text model answers 400 "At most 0 image(s)", so a turn whose CURRENT
+    // part carries images goes to the endpoint's vision model, or stays on its
+    // provider when there is none. Images from earlier turns have been answered: a
+    // text model gets them as a line of text (stripOldImages), so one screenshot
+    // does not pin the session; the vision model keeps them while the image limit
+    // allows, and past it drops them, never the current turn's.
     const stripped = stripOldImages(body);
+    const vision = cfg.target.vision;
+    let model = cfg.target.models[band];
+    let maxTokens = cfg.maxInputTokens[band];
+    let sentBody = stripped.body;
+    let imagesOmitted = stripped.omitted;
     if (stripped.current > 0) {
-      return finish(keep('has_images', `this turn carries ${stripped.current} image(s); ${cfg.target.name} takes text only`, decided));
+      if (!vision.model) {
+        return finish(keep('has_images', `this turn carries ${stripped.current} image(s); ${cfg.target.name} has no image model and takes text only`, decided));
+      }
+      if (stripped.current > vision.maxImages) {
+        return finish(keep('too_many_images', `this turn carries ${stripped.current} images; ${vision.model} takes up to ${vision.maxImages}`, decided));
+      }
+      model = vision.model;
+      maxTokens = Math.min(maxTokens, vision.maxInputTokens);
+      decided.vision = true;
+      if (stripped.current + stripped.omitted <= vision.maxImages) {
+        sentBody = body;
+        imagesOmitted = 0;
+      } else {
+        sentBody = stripOldImages(body, OVER_LIMIT_IMAGE_TEXT).body;
+      }
     }
-    const imagesOmitted = stripped.omitted;
-    const estTokens = estimateInputTokens(stripped.body);
-    const maxTokens = cfg.maxInputTokens[band];
-    if (estTokens > maxTokens) return finish(keep('too_large', `~${estTokens} input tokens > ${maxTokens} (${band})`, { ...decided, estTokens }));
+    if (!model) return finish(keep('no_model', `no ${cfg.target.name} model chosen for ${band}`, decided));
+    const estTokens = estimateInputTokens(sentBody);
+    if (estTokens > maxTokens) {
+      return finish(keep('too_large', `~${estTokens} input tokens > ${maxTokens} (${decided.vision ? `${model}, images` : band})`, { ...decided, estTokens }));
+    }
     decided.imagesOmitted = imagesOmitted;
     // A turn's first call is a cold prefill on the target (a loop call reuses the
     // turn's KV cache). One that cannot reach its first byte within the band's
     // budget would only wait the budget out and be forwarded anyway: keep it now.
     // A margin of a fifth leaves the answer's first tokens and the network room:
     // prefill must fit PREFILL_SHARE of the budget, and the sentence says so.
+    // The part of the prompt the target already holds: the last prompt it served for
+    // this session, when this one extends it (same conversation, not shorter).
+    const warm = warmPrompts.recall(lastKey);
+    // Per model: the vision model's cache holds nothing of what the text model served.
+    const cachedTokens = warm && convKey && warm.conv === convKey && (warm.model ?? model) === model
+      && now() - warm.servedAt <= WARM_TTL_MS && estTokens >= warm.tokens ? warm.tokens : 0;
+    decided.cachedTokens = cachedTokens;
     if (!inLoop && !down) {
       const budget = cfg.timeoutMs[band];
-      const prefillMs = prefill.estimateMs(estTokens);
+      const prefillMs = prefill.estimateMs(estTokens, cachedTokens);
       const limitMs = budget * PREFILL_SHARE;
       if (prefillMs > limitMs) {
         counters.tooSlow += 1;
-        return finish(keep('too_slow', `~${estTokens} input tokens need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; limit ${(limitMs / 1000).toFixed(0)} s (${Math.round(PREFILL_SHARE * 100)}% of the ${(budget / 1000).toFixed(0)} s ${band} budget)`, { ...decided, estTokens, prefillMs: Math.round(prefillMs), prefillLimitMs: Math.round(limitMs) }));
+        return finish(keep('too_slow', `~${estTokens} input tokens${cachedTokens ? ` (~${cachedTokens} cached on ${cfg.target.name})` : ''} need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; limit ${(limitMs / 1000).toFixed(0)} s (${Math.round(PREFILL_SHARE * 100)}% of the ${(budget / 1000).toFixed(0)} s ${band} budget)`, { ...decided, estTokens, prefillMs: Math.round(prefillMs), prefillLimitMs: Math.round(limitMs) }));
       }
     }
     // Down: the class of the health probe's own failure (refused → network_error, …).
     if (down) {
       const why = health.state?.error || 'not reachable';
       return finish(fallback(classifyLocalFailure({ message: why }), `${cfg.target.name} not reachable`, { ...decided, estTokens }));
+    }
+    // The gateway lists the model but says its backend is not serving: a call would
+    // wait out the whole budget, then go to the provider anyway.
+    if (health.unloaded?.(cfg, model)) {
+      return finish(fallback('provider_unavailable', `${model} is not loaded on ${cfg.target.name}`, { ...decided, estTokens }));
     }
     if (inFlight >= cfg.maxInFlight) return finish(fallback('overloaded', `${cfg.target.name} busy (${inFlight} in flight)`, { ...decided, estTokens }));
     return finish({ offload: true, code: '', fallbackReason: '', reason: '', ...decided, model, estTokens });
@@ -573,7 +645,14 @@ export function createOffloader({
    * call hit the cache; a non-streamed answer's time includes the whole decode).
    */
   function learnServed(decision, ms) {
-    if (decision.bandSource !== 'turn') prefill.observe(decision.estTokens, ms);
+    if (decision.bandSource !== 'turn') prefill.observe(decision.estTokens, ms, decision.cachedTokens || 0);
+  }
+
+  /** The target now holds this prompt: the session's next first call extends it. */
+  function rememberWarm(decision) {
+    if (decision.sessionKey && decision.convKey && decision.estTokens > 0) {
+      warmPrompts.remember(decision.sessionKey, { conv: decision.convKey, tokens: decision.estTokens, model: decision.model, servedAt: now() });
+    }
   }
 
   /**
@@ -596,8 +675,11 @@ export function createOffloader({
     inFlight += 1;
     let reader = null;
     try {
-      // The decision checked the body without its earlier turns' images; send that body.
-      const sent = decision.imagesOmitted > 0 ? stripOldImages(body).body : body;
+      // The body the decision checked: without its earlier turns' images for a text
+      // model, with them up to the image limit for the vision model.
+      const sent = decision.imagesOmitted > 0
+        ? stripOldImages(body, decision.vision ? OVER_LIMIT_IMAGE_TEXT : OMITTED_IMAGE_TEXT).body
+        : body;
       const out = { ...sent, model: decision.model };
       // A reasoning model (qwen3.8-27b) thinks by default, and on a short
       // foreground prompt the thinking IS the latency: measured on turing2
@@ -635,12 +717,14 @@ export function createOffloader({
         res.end(buf);
         onBody(buf);
         counters.offloaded += 1;
+        rememberWarm(decision);
         return { served: true, isSse: false, ms: now() - t0 };
       }
       reader = r.body.getReader();
       const first = await reader.read();
       clearTimeout(timer);
       learnServed(decision, now() - t0);
+      rememberWarm(decision);
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
       counters.offloaded += 1;
       // From here on the agent has bytes: an error is the agent's to see, never a retry.
@@ -666,7 +750,10 @@ export function createOffloader({
       const msg = ctl.signal.aborted ? String(ctl.signal.reason?.message || 'timeout') : String(err?.message || err);
       // No status means the connection itself failed (refused, reset, DNS).
       const fallbackReason = err?.failureClass || classifyLocalFailure({ timedOut: ctl.signal.aborted, message: msg });
-      if (ctl.signal.aborted && decision.bandSource !== 'turn') prefill.observeTimeout(decision.estTokens, budget);
+      // A call judged warm that timed out says the cache was gone, not that the target
+      // is slow: forget the session's cached prompt and learn nothing about speed.
+      if (decision.cachedTokens > 0) warmPrompts.remember(decision.sessionKey, { conv: '', tokens: 0, servedAt: 0 });
+      else if (ctl.signal.aborted && decision.bandSource !== 'turn') prefill.observeTimeout(decision.estTokens, budget);
       // The call is going to the provider after all, so the rest of the turn
       // follows it there rather than retrying a target that just failed and
       // splitting the loop across two caches.
