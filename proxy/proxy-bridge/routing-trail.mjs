@@ -116,8 +116,8 @@ export function classifyFailure(msg, ctx = {}) {
 /** Why a call stayed on the provider without local being a candidate (not a fallback). */
 export const SKIP_CODES = Object.freeze([
   'offload_off', 'agent_not_offloadable', 'agent_off', 'no_endpoint', 'wire_unsupported', 'request_unreadable',
-  'session_promoted', 'turn_unknown', 'turn_kept', 'band_not_offloaded', 'no_model', 'has_images', 'too_large',
-  'too_slow',
+  'session_promoted', 'turn_unknown', 'turn_kept', 'band_not_offloaded', 'no_model', 'has_images', 'too_many_images',
+  'too_large', 'too_slow',
 ]);
 
 /**

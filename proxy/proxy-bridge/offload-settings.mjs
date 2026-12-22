@@ -77,7 +77,7 @@ function mergeLimit(cur, edit) {
 
 /**
  * `cur` with a partial change applied — a UI sends only what it edits.
- * agents, target.models, target.thinking and the per-band limits merge per key;
+ * agents, target.models, target.thinking, target.vision and the per-band limits merge per key;
  * a band's thinking set to null goes back to the model's default (the
  * normaliser keeps only booleans).
  */
@@ -93,6 +93,7 @@ export function mergeOffloadPatch(cur, patch) {
       ...(isMap(p.target) ? p.target : {}),
       models: { ...c.target.models, ...(isMap(p.target?.models) ? p.target.models : {}) },
       thinking: { ...c.target.thinking, ...(isMap(p.target?.thinking) ? p.target.thinking : {}) },
+      vision: { ...c.target.vision, ...(isMap(p.target?.vision) ? p.target.vision : {}) },
     },
     maxInputTokens: mergeLimit(c.maxInputTokens, p.maxInputTokens),
     timeoutMs: mergeLimit(c.timeoutMs, p.timeoutMs),
@@ -196,6 +197,7 @@ export function seedFromRouting(config, providerId) {
       url: p.baseUrl || '',
       models: p.models || {},
       thinking: p.thinkingByBand || {},
+      ...(p.vision ? { vision: { model: p.vision.model, maxInputTokens: p.vision.maxInputTokens ?? undefined, maxImages: p.vision.maxImages } } : {}),
     },
     bands: t.offloadBands || sr.offloadBands || [],
     maxInputTokens: limit(fg.maxInputTokens),
@@ -250,7 +252,7 @@ function send(res, status, body) {
  *   provider           the target the file applies to (SHARED_OFFLOAD_PROVIDER)
  *   keyName            the variable its key is in (CLUSTER_OPS_KEY)
  *   key()              { key, problem } as the proxy reads it
- *   health()           { url, reachable, checkedAt, latencyMs, models, error }
+ *   health()           { url, reachable, checkedAt, latencyMs, models, unloaded, error }
  *   reprobe()          probe the endpoint now (awaited)
  *   checkLocal(req)    { ok, reason } — writes are local-only
  *   onConfigWritten()  drop routing caches after a write
@@ -274,7 +276,8 @@ export async function handleOffloadSettingsApi(req, res, deps) {
       keyProblem: key ? '' : (problem || ''),
       health: {
         url: h.url || '', reachable: h.reachable === true, checkedAt: h.checkedAt || 0, latencyMs: h.latencyMs || 0,
-        models: Array.isArray(h.models) ? h.models : [], error: h.error || '', current: (h.url || '') === config.target.url,
+        models: Array.isArray(h.models) ? h.models : [], unloaded: Array.isArray(h.unloaded) ? h.unloaded : [],
+        error: h.error || '', current: (h.url || '') === config.target.url,
       },
       // Where the settings live and what coding made of them.
       settings: {

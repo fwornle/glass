@@ -35,7 +35,8 @@ export const VERDICT_TEXT = Object.freeze({
  */
 export const REASONS = Object.freeze({
   picked: 'model picked in the agent',
-  images: 'has images (cluster is text-only)',
+  images: 'has images (no image model on the cluster)',
+  too_many_images: 'more images than the cluster\u2019s image model takes',
   too_large: 'prompt too large for the cluster',
   too_slow: 'prompt too slow to prefill in time',
   busy: 'cluster busy',
@@ -66,6 +67,7 @@ export function reasonOfSentence(s) {
   const t = String(s || '');
   let m;
   if (/^caller chose model "/.test(t)) return { code: 'picked', detail: (/"([^"]+)"/.exec(t) || [])[1] || '' };
+  if ((m = /request carries (\d+) images?; .* takes up to (\d+)/.exec(t))) return { code: 'too_many_images', detail: `${m[1]} > ${m[2]} images` };
   if ((m = /request carries (\d+) image/.exec(t))) return { code: 'images', detail: `${m[1]} image(s)` };
   if ((m = /prompts up to (\d+) tokens and this one is ~(\d+)/.exec(t))) return { code: 'too_large', detail: `~${m[2]} > ${m[1]} tokens` };
   if ((m = /need ~(\d+) s of prefill on \S+; limit (\d+) s \((\d+)% of the (\d+) s (\w+) budget\)/.exec(t))) return { code: 'too_slow', detail: `~${m[1]} s > ${m[2]} s limit (${m[3]}% of ${m[4]} s ${m[5]})` };
@@ -85,6 +87,7 @@ export function reasonOfSentence(s) {
 function reasonOfSkipCode(code) {
   switch (code) {
     case 'has_images': return { code: 'images', detail: '' };
+    case 'too_many_images': return { code: 'too_many_images', detail: '' };
     case 'too_large': return { code: 'too_large', detail: '' };
     case 'too_slow': return { code: 'too_slow', detail: '' };
     case 'band_not_offloaded': case 'no_model': return { code: 'band', detail: '' };
