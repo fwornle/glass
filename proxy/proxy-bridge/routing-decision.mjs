@@ -68,6 +68,8 @@ export function reasonOfSentence(s) {
   if (/^caller chose model "/.test(t)) return { code: 'picked', detail: (/"([^"]+)"/.exec(t) || [])[1] || '' };
   if ((m = /request carries (\d+) image/.exec(t))) return { code: 'images', detail: `${m[1]} image(s)` };
   if ((m = /prompts up to (\d+) tokens and this one is ~(\d+)/.exec(t))) return { code: 'too_large', detail: `~${m[2]} > ${m[1]} tokens` };
+  if ((m = /need ~(\d+) s of prefill on \S+; limit (\d+) s \((\d+)% of the (\d+) s (\w+) budget\)/.exec(t))) return { code: 'too_slow', detail: `~${m[1]} s > ${m[2]} s limit (${m[3]}% of ${m[4]} s ${m[5]})` };
+  if ((m = /need ~(\d+) s of prefill on \S+; answer within (\d+) s \((\w+)\)/.exec(t))) return { code: 'too_slow', detail: `~${m[1]} s > ${Math.round(m[2] * 0.8)} s limit (80% of ${m[2]} s ${m[3]})` };
   if ((m = /already has (\d+) call\(s\) in flight \(foreground limit (\d+)\)/.exec(t))) return { code: 'busy', detail: `${m[1]} in flight, limit ${m[2]}` };
   if ((m = /^band "(\w+)" is not in offload_bands/.exec(t))) return { code: 'band', detail: `${m[1]} not in the policy` };
   if ((m = /takes bands \[([^\]]*)\] and this is (\w+) work/.exec(t))) return { code: 'band', detail: `${m[2]} — cluster takes [${m[1]}]` };
@@ -146,7 +148,12 @@ export function decisionOf(row = {}) {
   if (routeKey === 'fg-chat/claude' || row.agent === 'claude' || /^token-adapter-claude/.test(String(row.process || ''))) {
     return out('standard', { code: 'transport', detail: '' }, '');
   }
-  if (trail.skipCode) return out('standard', reasonOfSkipCode(trail.skipCode), requested);
+  if (trail.skipCode) {
+    // The sentence carries the numbers (too_slow: estimate vs limit); the code alone does not.
+    const fromSentence = skipped ? reasonOfSentence(skipped) : null;
+    const r = fromSentence && fromSentence.code === 'too_slow' ? fromSentence : reasonOfSkipCode(trail.skipCode);
+    return out('standard', r, requested);
+  }
   if (skipped) return out('standard', reasonOfSentence(skipped), requested);
   return out('standard', null, requested);
 }
