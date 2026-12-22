@@ -430,6 +430,7 @@ export function createOffloader({
   fetch, getConfig, getKey = () => '', health, now = Date.now,
   turnBands = createTurnBandMemory({ now }),
   sessionBands = createTurnBandMemory({ now, ttlMs: 2 * 60 * 60_000 }),
+  lastTurns = createTurnBandMemory({ now }),
   prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
@@ -440,7 +441,7 @@ export function createOffloader({
    *   `code` names the policy gate that kept the call (routing-trail SKIP_CODES); when local was
    *   the intended target and cannot serve, `code` is '' and `fallbackReason` is a failure class.
    */
-  async function decide({ agent, wire, body }) {
+  async function decide({ agent, wire, body, taskId = '' }) {
     const cfg = normalizeOffloadConfig(getConfig());
     // `code` is a skip code (routing-trail SKIP_CODES: kept by policy, not a failure);
     // a call local was meant to serve and cannot is kept with a failure class instead.
@@ -457,12 +458,18 @@ export function createOffloader({
     // calls can follow it. A loop call records nothing: it did not decide.
     const turnKey = turnBandKey(body.messages, agent);
     const inLoop = toolsInCurrentTurn(body.messages);
+    // The agent session's latest first call, for a loop whose own first call was
+    // never seen under its key: after the agent compacts its context mid-loop, the
+    // conversation (and so the turn key) is new, but the loop and the session are not.
+    const lastKey = taskId ? `${agent}:${taskId}` : '';
     const finish = (result) => {
       if (!inLoop) {
-        turnBands.remember(turnKey, {
+        const record = {
           offloaded: result.offload, band: result.band, bandSource: result.bandSource, reason: result.reason,
           fallbackReason: result.fallbackReason,
-        });
+        };
+        turnBands.remember(turnKey, record);
+        lastTurns.remember(lastKey, record);
       }
       return { ...result, turnKey };
     };
@@ -482,7 +489,7 @@ export function createOffloader({
 
     let turn = null;
     if (inLoop) {
-      turn = turnBands.recall(turnKey);
+      turn = turnBands.recall(turnKey) || lastTurns.recall(lastKey);
       if (!turn) return finish(keep('turn_unknown', 'turn carries tool results — its first call was not seen'));
       // A loop call follows its turn's first call, so it inherits that call's fallback reason.
       if (!turn.offloaded) {

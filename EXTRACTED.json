@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "ef46907b723faf2afc8d9a88dd9db8a341b5e820",
+      "sha": "97e3eee8248c72501f83335bbcda039a321ddffc",
       "dirty": false
     },
     "proxy": {
-      "sha": "1ad195b38669735fc4a55092e405eb2af12bf65b",
+      "sha": "b4bbfc923fa7607c2f19fa1e462d01b6f0c8fbf0",
       "dirty": false
     }
   },
@@ -222,7 +222,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "432b6fa61d9d020da68dc8b355515ed9de3012c092e0f5591bfa8c7c288fabf5",
+    "package.json": "2833f1f422584e45e65873a4f84f2794caa2c65251f4a5c15ecd33e4042599f2",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -242,8 +242,8 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "95c142ff646086433be51d9777104969d6c05197403a7b84be8d38062f64b87e",
-    "proxy/proxy-bridge/offload.mjs": "9be04e0fe00349cae23dbf0827fb147ca0c1aac7eb124b8260b7fa1b9dab6918",
-    "proxy/proxy-bridge/openai-passthrough.mjs": "d9a768e21a9f3fc3f32b5f7da2fb440b7b4311b74635b121100802d5ec76fb54",
+    "proxy/proxy-bridge/offload.mjs": "4845bee3c37ff7b231edb30b68df22d8c49fb78e992773ac64a2ebea722188cf",
+    "proxy/proxy-bridge/openai-passthrough.mjs": "3f7e4cb38198d5f2f85588b9e9c37f08b062e469a8eaec5be9c8c871197e11fe",
     "proxy/proxy-bridge/prefill-estimate.mjs": "4c802a6c9c44314656ed178b98e423eab0df6e2c3cccbb763b9215265a3ca278",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
@@ -294,25 +294,17 @@
     "ui/index.html": "4ad3e3eaf29b0ad2c6bb5b3e84655a287bd9fdaa2f99a59822023fe14a3a55f8"
   },
   "release": {
-    "version": "0.1.144",
+    "version": "0.1.145",
     "since": {
-      "version": "0.1.143",
-      "coding": "0927d11991680866851134a5fe9878246a55ecdc",
-      "proxy": "0d3fe67be399d338f6ce7194eedc2f5f16dde2b8"
+      "version": "0.1.144",
+      "coding": "ef46907b723faf2afc8d9a88dd9db8a341b5e820",
+      "proxy": "1ad195b38669735fc4a55092e405eb2af12bf65b"
     },
-    "summary": "the Routing view names each call's session; a prompt typed into a tool loop keeps its turn's decision",
+    "summary": "a tool loop that goes on after the agent compacts keeps its turn's decision",
     "changes": [
       {
-        "title": "feat(glass): show the session each routing decision came from",
-        "ref": "fwornle/coding#139"
-      },
-      {
-        "title": "feat(decisions): name the session each routing decision came from",
-        "ref": "proxy#132"
-      },
-      {
-        "title": "fix(offload): a prompt typed into a tool loop keeps its turn's decision",
-        "ref": "proxy#133"
+        "title": "fix(offload): a loop that goes on after a compaction keeps its session's decision",
+        "ref": "proxy#134"
       }
     ]
   }

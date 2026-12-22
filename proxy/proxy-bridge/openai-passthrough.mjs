@@ -136,7 +136,7 @@ export async function handleOpenAIPassthrough(req, res, {
   let routing = null;
   const cfg = offload ? normalizeOffloadConfig(offload.getConfig()) : null;
   if (cfg && cfg.enabled && cfg.agents[agent]) {
-    const decision = await offload.offloader.decide({ agent, wire, body: reqJson });
+    const decision = await offload.offloader.decide({ agent, wire, body: reqJson, taskId });
     let outcome = null;
     if (decision.offload) {
       const tap = createOpenAIUsageTap({ wire, captureRaw });
