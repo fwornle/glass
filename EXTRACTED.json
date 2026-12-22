@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "4c1c8fc47121312499dd79cda804ac2c5b3846b6",
+      "sha": "6917978fb5b8431837d375d86f9f2ccbdc611952",
       "dirty": false
     },
     "proxy": {
-      "sha": "66f8c67e5f4915f263d63b4a2da51c9dafecc687",
+      "sha": "0624878a84197eaab2320191db8fa6cbdd514f21",
       "dirty": false
     }
   },
@@ -221,7 +221,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "a6ffb97bea886aa700a45790769e1aef2d40c00121e8d5d7ce2654609503daed",
+    "package.json": "c838d8907306d7689c1e71981771bfc9b93c46561a83b26b5f557d516aa965a3",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -241,12 +241,12 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "95c142ff646086433be51d9777104969d6c05197403a7b84be8d38062f64b87e",
-    "proxy/proxy-bridge/offload.mjs": "97803d5714dc1ab81959b5fddc3fef45dfd0e76d40c299cb2ad87bd5c80fab1b",
+    "proxy/proxy-bridge/offload.mjs": "9be04e0fe00349cae23dbf0827fb147ca0c1aac7eb124b8260b7fa1b9dab6918",
     "proxy/proxy-bridge/openai-passthrough.mjs": "d9a768e21a9f3fc3f32b5f7da2fb440b7b4311b74635b121100802d5ec76fb54",
     "proxy/proxy-bridge/prefill-estimate.mjs": "4c802a6c9c44314656ed178b98e423eab0df6e2c3cccbb763b9215265a3ca278",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
-    "proxy/proxy-bridge/routing-decision.mjs": "5e8937fd7d2eadedd287b0a8b801d7739f7d9bd5dd01c26945336fab2d4e483c",
+    "proxy/proxy-bridge/routing-decision.mjs": "9fc32eb8c58101b6222f0bd5c220756997f3b9a33426fe91ef90ceb956821266",
     "proxy/proxy-bridge/routing-trail.mjs": "e4e47630fa3ec2e799f1504a11bad7f7ec0951708668fe2dc4063d7f44abd6b6",
     "proxy/proxy-bridge/shim-tools.mjs": "28ca685e132e4d4f0accab4ec8c1ee8568d426975fffca75c2b19268475c4b9b",
     "proxy/proxy-bridge/turn-band.mjs": "6f7a6e301266b5f428ccbe8203b71e6304f504756d43248bb84420d7eaa6dbef",
@@ -279,30 +279,34 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-Cr4QDshG.js": "63c2d7142d1ab2195e95a4eaa6888d28a25f8c3481f6169bc84645dc285c1ab0",
-    "ui/assets/JobClassesTab-l_t804-2.js": "f68f01ded53649d7abbdd117cab00f543b14f12d881d5f27c784c1d9b924a8ca",
-    "ui/assets/TrialsTab-D5nmZWHT.js": "1edd5964176955ba451bcb9cab5dfee359ad61553ffddf03a62678fc457499a0",
-    "ui/assets/index-CmL7Af_Q.js": "377fbe6d748a492186307a5db46ee93eb8ba89c2b28421d803862973841c0b5b",
-    "ui/assets/index-HeD7dps6.css": "244fe8db7d03a947a17293a09e92cc8af516f55e820ed663916f316f7b50393e",
+    "ui/assets/CostTab-BjasWfHk.js": "15b63301101a2654167766cf824d160da320f700843abbd428c88c6983ff2b2c",
+    "ui/assets/JobClassesTab-ClH1DpME.js": "bc0a3a62d655081d7aaa393bc9c1a3dd58fba1cab653d0567fe324fce84fd642",
+    "ui/assets/TrialsTab-CS6R6sFe.js": "cc56f92e228027061fa71189972d5542a0f5271f82348072b35f08d241921718",
+    "ui/assets/index-Bm9DJCW1.css": "f8c05e70ec87a9d35ebef1410694d8030762e8046f539a3840156931b83ac7a9",
+    "ui/assets/index-aHaqAF5a.js": "203f2cd5bfaece2843f629a5c048c55b5aea69d01481d9ee93c51157984a680d",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "93a64e8346a36ac1b27126c80a2b699b0f4c9e407eaba73c1320967ee72da079"
+    "ui/index.html": "7600babf87b2755f9c42651b8517c776dbee7d0ea2bae30ccae24d7e21b9876c"
   },
   "release": {
-    "version": "0.1.141",
+    "version": "0.1.142",
     "since": {
-      "version": "0.1.140",
-      "coding": "825a4bced537f067eaded25ffa2bb9e84d6d2f72",
-      "proxy": "cbc5ad85605cfb892efe06cddc18351326f91f2e"
+      "version": "0.1.141",
+      "coding": "4c1c8fc47121312499dd79cda804ac2c5b3846b6",
+      "proxy": "66f8c67e5f4915f263d63b4a2da51c9dafecc687"
     },
-    "summary": "calls nothing answered show as such in Models",
+    "summary": "routing rows always dated, with a divider for each day",
     "changes": [
       {
-        "title": "fix(glass): calls nothing answered show as such, not as the last account tried",
-        "ref": "fwornle/coding#131"
+        "title": "feat(dashboard): date every routing row and mark where each day starts",
+        "ref": "fwornle/coding#134"
+      },
+      {
+        "title": "fix(offload): too_slow names the 80% prefill limit it applies",
+        "ref": "proxy#128"
       }
     ]
   }

@@ -40,6 +40,10 @@ import {
 } from './turn-band.mjs';
 import { toolMeta } from './context-turns.mjs';
 
+/** Share of a band's answer budget a turn's cold prefill may use; the rest is
+ *  left for the answer's first tokens and the network. */
+export const PREFILL_SHARE = 0.8;
+
 export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 
 export const DEFAULT_OFFLOAD = Object.freeze({
@@ -537,13 +541,15 @@ export function createOffloader({
     // A turn's first call is a cold prefill on the target (a loop call reuses the
     // turn's KV cache). One that cannot reach its first byte within the band's
     // budget would only wait the budget out and be forwarded anyway: keep it now.
-    // A margin of a fifth leaves the answer's first tokens and the network room.
+    // A margin of a fifth leaves the answer's first tokens and the network room:
+    // prefill must fit PREFILL_SHARE of the budget, and the sentence says so.
     if (!inLoop && !down) {
       const budget = cfg.timeoutMs[band];
       const prefillMs = prefill.estimateMs(estTokens);
-      if (prefillMs > budget * 0.8) {
+      const limitMs = budget * PREFILL_SHARE;
+      if (prefillMs > limitMs) {
         counters.tooSlow += 1;
-        return finish(keep('too_slow', `~${estTokens} input tokens need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; answer within ${(budget / 1000).toFixed(0)} s (${band})`, { ...decided, estTokens, prefillMs: Math.round(prefillMs) }));
+        return finish(keep('too_slow', `~${estTokens} input tokens need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; limit ${(limitMs / 1000).toFixed(0)} s (${Math.round(PREFILL_SHARE * 100)}% of the ${(budget / 1000).toFixed(0)} s ${band} budget)`, { ...decided, estTokens, prefillMs: Math.round(prefillMs), prefillLimitMs: Math.round(limitMs) }));
       }
     }
     // Down: the class of the health probe's own failure (refused → network_error, …).
