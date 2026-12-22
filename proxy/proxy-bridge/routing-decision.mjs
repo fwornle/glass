@@ -105,6 +105,18 @@ function reasonOfFailure(trail) {
 }
 
 /**
+ * The session a call came from, as the user sees it: glass's tmux session name
+ * (glass-claude-0688), which glass puts at the start of the task id
+ * (glass-claude-0688-20261222-110738-df861b). '' for any other task id.
+ * @param {string} taskId
+ * @returns {string}
+ */
+export function sessionLabelOf(taskId) {
+  const m = /^(glass-[a-z0-9]+-[0-9a-f]{4})-\d{8}-\d{6}-[0-9a-f]{6}$/.exec(String(taskId || ''));
+  return m ? m[1] : '';
+}
+
+/**
  * The decision for one token_usage row.
  * @param {{provider?: string, model?: string, route_key?: string, route_band?: string, band_source?: string,
  *   offloaded_from?: string, attempt_trail?: string|object, agent?: string, process?: string}} row

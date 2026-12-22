@@ -5,7 +5,7 @@
 // glass's daemon; neither routes nor forwards anything.
 
 import { getSummary, getRecent, getCost, getAccounts, accountOf } from '../dist/token-usage.js';
-import { decisionOf, summarizeDecisions, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
+import { decisionOf, sessionLabelOf, summarizeDecisions, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
 
 const json = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -142,9 +142,12 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         // `except=transport` hides Claude Code turns, which can never be demoted.
         const except = new Set((url.searchParams.get('except') || '').split(',').filter(Boolean));
         const since = new Date(Date.now() - hours * 3600_000).toISOString();
+        // task_id names the session (sessionLabelOf); an older table may not have it.
+        const hasTask = handle.db.prepare(`SELECT 1 FROM pragma_table_info('token_usage') WHERE name = 'task_id'`).get();
         const all = handle.db.prepare(`
           SELECT id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
-                 offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms
+                 offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms,
+                 ${hasTask ? 'task_id' : "'' AS task_id"}
           FROM token_usage WHERE timestamp >= ? ORDER BY timestamp DESC
         `).all(since).map((r) => ({ ...r, decision: decisionOf(r) }));
         const groupOf = (r) => (r.decision.foreground ? (r.agent || String(r.route_key || '').split('/')[1] || 'unknown') : 'background');
@@ -161,7 +164,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
           summary: summarizeDecisions(all),
           total: picked.length,
           rows: picked.slice(0, limit).map((r) => ({
-            id: r.id, timestamp: r.timestamp, group: groupOf(r), process: r.process, routeKey: r.route_key,
+            id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
+            process: r.process, routeKey: r.route_key,
             band: r.route_band, bandSource: r.band_source, provider: r.provider, model: r.model,
             inputTokens: r.input_tokens, outputTokens: r.output_tokens, cacheReadTokens: r.cache_read_tokens, latencyMs: r.latency_ms,
             ...r.decision, trail: r.attempt_trail || '',
