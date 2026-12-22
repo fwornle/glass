@@ -301,6 +301,7 @@
       "coding": "0076fabb94d21663c0fb5a1357d230fbc5db665a",
       "proxy": "606279ac517bcabffdfcd0fa8333d19bccd07cd9"
     },
+    "summary": "one account per offload endpoint; image turns go to the endpoint's image model",
     "changes": [
       {
         "title": "fix(glass): the offload target is one account in the usage views again (#146)",
@@ -313,10 +314,6 @@
       {
         "title": "feat(offload): image model settings next to the band models (#147)",
         "ref": "coding@66ca2a4a3"
-      },
-      {
-        "title": "chore(glass): version 0.1.149 (#149)",
-        "ref": "coding@116a9241c"
       },
       {
         "title": "fix(offload): judge a turn's prefill against what the target already caches",
