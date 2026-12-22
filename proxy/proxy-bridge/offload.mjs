@@ -43,6 +43,12 @@ import { toolMeta } from './context-turns.mjs';
 /** Share of a band's answer budget a turn's cold prefill may use; the rest is
  *  left for the answer's first tokens and the network. */
 export const PREFILL_SHARE = 0.8;
+/**
+ * How long after the target last served a session its prompt counts as cached
+ * there (vLLM prefix caching). Past this, eviction under other users' load is
+ * likely enough that the next first call is judged cold again.
+ */
+export const WARM_TTL_MS = 15 * 60_000;
 
 export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 
@@ -431,6 +437,7 @@ export function createOffloader({
   turnBands = createTurnBandMemory({ now }),
   sessionBands = createTurnBandMemory({ now, ttlMs: 2 * 60 * 60_000 }),
   lastTurns = createTurnBandMemory({ now }),
+  warmPrompts = createTurnBandMemory({ now, ttlMs: WARM_TTL_MS }),
   prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
@@ -462,6 +469,9 @@ export function createOffloader({
     // never seen under its key: after the agent compacts its context mid-loop, the
     // conversation (and so the turn key) is new, but the loop and the session are not.
     const lastKey = taskId ? `${agent}:${taskId}` : '';
+    // The conversation, without the turn: a compaction starts a new one, and its
+    // prompt shares no prefix with what the target cached before.
+    const convKey = turnKey ? turnKey.slice(0, turnKey.lastIndexOf(':')) : '';
     const finish = (result) => {
       if (!inLoop) {
         const record = {
@@ -471,7 +481,7 @@ export function createOffloader({
         turnBands.remember(turnKey, record);
         lastTurns.remember(lastKey, record);
       }
-      return { ...result, turnKey };
+      return { ...result, turnKey, sessionKey: lastKey, convKey };
     };
 
     // A down endpoint keeps every call on the provider, but only a call that would have gone local is a fallback.
@@ -550,13 +560,19 @@ export function createOffloader({
     // budget would only wait the budget out and be forwarded anyway: keep it now.
     // A margin of a fifth leaves the answer's first tokens and the network room:
     // prefill must fit PREFILL_SHARE of the budget, and the sentence says so.
+    // The part of the prompt the target already holds: the last prompt it served for
+    // this session, when this one extends it (same conversation, not shorter).
+    const warm = warmPrompts.recall(lastKey);
+    const cachedTokens = warm && convKey && warm.conv === convKey && now() - warm.servedAt <= WARM_TTL_MS
+      && estTokens >= warm.tokens ? warm.tokens : 0;
+    decided.cachedTokens = cachedTokens;
     if (!inLoop && !down) {
       const budget = cfg.timeoutMs[band];
-      const prefillMs = prefill.estimateMs(estTokens);
+      const prefillMs = prefill.estimateMs(estTokens, cachedTokens);
       const limitMs = budget * PREFILL_SHARE;
       if (prefillMs > limitMs) {
         counters.tooSlow += 1;
-        return finish(keep('too_slow', `~${estTokens} input tokens need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; limit ${(limitMs / 1000).toFixed(0)} s (${Math.round(PREFILL_SHARE * 100)}% of the ${(budget / 1000).toFixed(0)} s ${band} budget)`, { ...decided, estTokens, prefillMs: Math.round(prefillMs), prefillLimitMs: Math.round(limitMs) }));
+        return finish(keep('too_slow', `~${estTokens} input tokens${cachedTokens ? ` (~${cachedTokens} cached on ${cfg.target.name})` : ''} need ~${(prefillMs / 1000).toFixed(0)} s of prefill on ${cfg.target.name}; limit ${(limitMs / 1000).toFixed(0)} s (${Math.round(PREFILL_SHARE * 100)}% of the ${(budget / 1000).toFixed(0)} s ${band} budget)`, { ...decided, estTokens, prefillMs: Math.round(prefillMs), prefillLimitMs: Math.round(limitMs) }));
       }
     }
     // Down: the class of the health probe's own failure (refused → network_error, …).
@@ -573,7 +589,14 @@ export function createOffloader({
    * call hit the cache; a non-streamed answer's time includes the whole decode).
    */
   function learnServed(decision, ms) {
-    if (decision.bandSource !== 'turn') prefill.observe(decision.estTokens, ms);
+    if (decision.bandSource !== 'turn') prefill.observe(decision.estTokens, ms, decision.cachedTokens || 0);
+  }
+
+  /** The target now holds this prompt: the session's next first call extends it. */
+  function rememberWarm(decision) {
+    if (decision.sessionKey && decision.convKey && decision.estTokens > 0) {
+      warmPrompts.remember(decision.sessionKey, { conv: decision.convKey, tokens: decision.estTokens, servedAt: now() });
+    }
   }
 
   /**
@@ -635,12 +658,14 @@ export function createOffloader({
         res.end(buf);
         onBody(buf);
         counters.offloaded += 1;
+        rememberWarm(decision);
         return { served: true, isSse: false, ms: now() - t0 };
       }
       reader = r.body.getReader();
       const first = await reader.read();
       clearTimeout(timer);
       learnServed(decision, now() - t0);
+      rememberWarm(decision);
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
       counters.offloaded += 1;
       // From here on the agent has bytes: an error is the agent's to see, never a retry.
@@ -666,7 +691,10 @@ export function createOffloader({
       const msg = ctl.signal.aborted ? String(ctl.signal.reason?.message || 'timeout') : String(err?.message || err);
       // No status means the connection itself failed (refused, reset, DNS).
       const fallbackReason = err?.failureClass || classifyLocalFailure({ timedOut: ctl.signal.aborted, message: msg });
-      if (ctl.signal.aborted && decision.bandSource !== 'turn') prefill.observeTimeout(decision.estTokens, budget);
+      // A call judged warm that timed out says the cache was gone, not that the target
+      // is slow: forget the session's cached prompt and learn nothing about speed.
+      if (decision.cachedTokens > 0) warmPrompts.remember(decision.sessionKey, { conv: '', tokens: 0, servedAt: 0 });
+      else if (ctl.signal.aborted && decision.bandSource !== 'turn') prefill.observeTimeout(decision.estTokens, budget);
       // The call is going to the provider after all, so the rest of the turn
       // follows it there rather than retrying a target that just failed and
       // splitting the loop across two caches.

@@ -19,6 +19,12 @@
  *    target is at least that slow, and the scale rises to it at once.
  * A timeout on a small prompt says the target was busy or unreachable, not slow
  * at prefill, and teaches nothing.
+ *
+ * ── A cached prefix ──────────────────────────────────────────────────────────
+ * vLLM keeps a prompt's KV blocks (prefix caching): a prompt that extends one the
+ * target already holds prefills only its new tokens, and those still attend to
+ * the whole context. Its cost is cold(total) − cold(cached): exact for the curve
+ * above (A·n + B·((p+n)² − p²)). `cached` is 0 for a prompt the target has not seen.
  */
 
 const A = 0.1696; // seconds per 1k tokens
@@ -38,6 +44,13 @@ export function coldPrefillMs(tokens) {
   return (A * k + B * k * k) * 1000;
 }
 
+/** The measured box's prefill for `tokens` input tokens of which the first `cached` are cached, in ms. */
+export function prefillMsOf(tokens, cached = 0) {
+  const t = Math.max(0, Number(tokens) || 0);
+  const c = Math.min(t, Math.max(0, Number(cached) || 0));
+  return coldPrefillMs(t) - coldPrefillMs(c);
+}
+
 const clamp = (s) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
 
 /**
@@ -47,14 +60,14 @@ const clamp = (s) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
 export function createPrefillModel({ scale = 1 } = {}) {
   let s = clamp(scale);
   return {
-    /** Predicted ms to the first byte for a cold prompt of `tokens`. */
-    estimateMs: (tokens) => s * coldPrefillMs(tokens),
-    /** The target sent its first byte `ms` after a prompt of `tokens` was sent. */
-    observe(tokens, ms) {
-      if (!(tokens >= MIN_LEARN_TOKENS) || !(ms > 0)) return;
-      s = clamp((1 - STEP) * s + STEP * (ms / coldPrefillMs(tokens)));
+    /** Predicted ms to the first byte for a prompt of `tokens`, the first `cached` of them cached. */
+    estimateMs: (tokens, cached = 0) => s * prefillMsOf(tokens, cached),
+    /** The target sent its first byte `ms` after a prompt of `tokens` (`cached` of them cached) was sent. */
+    observe(tokens, ms, cached = 0) {
+      if (!(tokens - cached >= MIN_LEARN_TOKENS) || !(ms > 0)) return;
+      s = clamp((1 - STEP) * s + STEP * (ms / prefillMsOf(tokens, cached)));
     },
-    /** No first byte within `budgetMs` for a prompt of `tokens`. */
+    /** No first byte within `budgetMs` for a cold prompt of `tokens`. */
     observeTimeout(tokens, budgetMs) {
       if (!(tokens >= MIN_LEARN_TOKENS) || !(budgetMs > 0)) return;
       if (s * coldPrefillMs(tokens) < budgetMs * TIMEOUT_LEARN_SHARE) return;

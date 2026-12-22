@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "1aa8032514e4926c12ab04326047160f2353ce3b",
+      "sha": "c973ed44684aa4a10109f8b32131e07e3a3c9797",
       "dirty": false
     },
     "proxy": {
-      "sha": "b57403d2e37e1c0331c5277ed969409a725339d9",
+      "sha": "4426fcf24e146f46ee78236a97c6f47bad94103e",
       "dirty": false
     }
   },
@@ -39,7 +39,7 @@
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
     "docs/_tiers/models.deep.md": "2016d173f5e701a348543123b4ecdb7d8408abae270e56a599095de5fb00bf57",
-    "docs/_tiers/offload.deep.md": "8fc80ebf9067bb3b997bd1e9ec246bd0356c039234967ce3fa976829392e8267",
+    "docs/_tiers/offload.deep.md": "c5491a4ad7df8d6659e223814cda3e4bb5091da48e2819650bf171cbf9cf7f0d",
     "docs/_tiers/privacy.deep.md": "194088a7f44713aeec9f496f54f013234a1361fac41e411f7a2c2cefb1f3e18d",
     "docs/_tiers/reference.deep.md": "57db3174f24ab50665b3c330d92a0ca37941468c55171f312453c427493858f3",
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "381d0d72554ead1f35eca055d0339a328bfbdf5fd40c67ea4f9be9c8a23ae9e7",
+    "package.json": "db17fcacd4b3e0d04781a55eabd10f34aa28b2027bcfdb26dc7936e4aae3f2b4",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,9 +243,9 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "95c142ff646086433be51d9777104969d6c05197403a7b84be8d38062f64b87e",
-    "proxy/proxy-bridge/offload.mjs": "4845bee3c37ff7b231edb30b68df22d8c49fb78e992773ac64a2ebea722188cf",
+    "proxy/proxy-bridge/offload.mjs": "509865f43a7502a13b58624179494915a29b8069350b4c72372ada3301bf181f",
     "proxy/proxy-bridge/openai-passthrough.mjs": "3f7e4cb38198d5f2f85588b9e9c37f08b062e469a8eaec5be9c8c871197e11fe",
-    "proxy/proxy-bridge/prefill-estimate.mjs": "4c802a6c9c44314656ed178b98e423eab0df6e2c3cccbb763b9215265a3ca278",
+    "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/routing-decision.mjs": "f66cf4bc3645d19f290122788bad841de552307cadb189dda028c78a46bb61c3",
@@ -295,28 +295,17 @@
     "ui/index.html": "d3a24f8932fc3793181e11e50956800f4c877910be462f96819c3e54a8253d04"
   },
   "release": {
-    "version": "0.1.146",
+    "version": "0.1.147",
     "since": {
-      "version": "0.1.145",
-      "coding": "97e3eee8248c72501f83335bbcda039a321ddffc",
-      "proxy": "b4bbfc923fa7607c2f19fa1e462d01b6f0c8fbf0"
+      "version": "0.1.146",
+      "coding": "1aa8032514e4926c12ab04326047160f2353ce3b",
+      "proxy": "b57403d2e37e1c0331c5277ed969409a725339d9"
     },
+    "summary": "the prefill check counts what the endpoint already caches",
     "changes": [
       {
-        "title": "write pi's proxy-auto compaction reserve from glass; divider groups by taskId",
-        "ref": "coding@f2b0e5a81"
-      },
-      {
-        "title": "fix(glass): uninstall takes out the pi compaction reserve glass wrote",
-        "ref": "coding@f477d226a"
-      },
-      {
-        "title": "glass: bump to 0.1.146 (ships the pi compaction reserve)",
-        "ref": "coding@1aa803251"
-      },
-      {
-        "title": "feat(usage-api): decisions rows carry raw session ids and call kind",
-        "ref": "proxy#135"
+        "title": "fix(offload): judge a turn's prefill against what the target already caches",
+        "ref": "proxy#136"
       }
     ]
   }
