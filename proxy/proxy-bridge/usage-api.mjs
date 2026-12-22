@@ -127,7 +127,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     // Demotion decisions: one verdict + one reason per call (routing-decision.mjs),
     // what both dashboards show for "was this demoted, and if not, why not?". The
     // summary covers the whole window; `rows` are the newest `limit` that pass the
-    // filters. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport &limit=200
+    // filters. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport
+    // &session=<label|raw task id> &limit=200
     if (at(req, '/api/token-usage/decisions')) {
       const handle = tokenDb();
       if (!handle?.db) { dbMissing(res); return true; }
@@ -138,6 +139,9 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         const agent = url.searchParams.get('agent') || '';
         const verdict = url.searchParams.get('verdict') || '';
         const kind = url.searchParams.get('kind') || 'all';
+        // One session only: the short label (sessionLabelOf) or the raw task id —
+        // rows started before the label existed carry the id, not a name.
+        const session = url.searchParams.get('session') || '';
         // Reason codes whose calls the row list leaves out (the summary keeps them):
         // `except=transport` hides Claude Code turns, which can never be demoted.
         const except = new Set((url.searchParams.get('except') || '').split(',').filter(Boolean));
@@ -157,6 +161,7 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         const picked = all.filter((r) => (kind === 'fg' ? r.decision.foreground : kind === 'bg' ? !r.decision.foreground : true)
           && (!agent || groupOf(r) === agent)
           && (!verdict || r.decision.verdict === verdict)
+          && (!session || sessionLabelOf(r.task_id) === session || (r.task_id || '') === session)
           && !except.has(r.decision.reason));
         let pol = null;
         try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }

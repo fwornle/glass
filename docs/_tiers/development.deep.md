@@ -34,6 +34,32 @@ the tree differs from it (`tests/provenance.test.mjs`), so hand edits cannot sli
 has no release yet, it packs the tarball, runs the install check on it and creates the
 GitHub release `v<version>` with the tarball attached.
 
+### Cutting a release
+
+The version bump goes through its own pull request in coding, so the shared coding
+checkout stays on `main`, untouched:
+
+```sh
+cd ~/Agentic/coding && git fetch origin
+git worktree add ../coding-wt-glass-<ver> origin/main
+cd ../coding-wt-glass-<ver>
+# bump "version" in glass/overlay/package.json to <ver>
+git switch -c glass-<ver> && git commit -am 'feat(glass): <ver>'
+git push -u origin glass-<ver>
+gh pr create --title 'glass <ver>: <summary>'   # the title becomes the release summary
+```
+
+Merge it once every check is green, then publish every target from that worktree —
+`--target` names a registered publish destination (run without a target to list them):
+
+```sh
+node scripts/glass/extract.mjs --target public --publish github.com/fwornle/glass
+# the corporate target takes the path of its glass checkout as --publish
+```
+
+Merging the two extract pull requests creates the `v<ver>` releases. Never commit the
+bump straight to coding `main`.
+
 ## Copilot rates and organisation settings
 
 **Code and data.** The code holds only public data: GitHub's per-model Copilot **rate

@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "c973ed44684aa4a10109f8b32131e07e3a3c9797",
+      "sha": "0076fabb94d21663c0fb5a1357d230fbc5db665a",
       "dirty": false
     },
     "proxy": {
-      "sha": "4426fcf24e146f46ee78236a97c6f47bad94103e",
+      "sha": "606279ac517bcabffdfcd0fa8333d19bccd07cd9",
       "dirty": false
     }
   },
@@ -33,7 +33,7 @@
     "docs/_tiers/cluster.deep.md": "ef00e0f84a949bf2baece01b23cc004120f3c46c7dc27984027d07c40ac0597f",
     "docs/_tiers/comparing-runs.deep.md": "6c2198b214b1e4bc04d95ad07de3cfe84392c7b1de8abc476b8928c4ab9fd921",
     "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
-    "docs/_tiers/development.deep.md": "ae1a48bf98dee066d1452891b9189d681ea6629679dbd735080e7ae3b684a4dc",
+    "docs/_tiers/development.deep.md": "455b18b5e2dd9650e34c9a73a1df109da2bd55d967b95c74a73361e1f870ff2d",
     "docs/_tiers/gas-city.deep.md": "1236a1d1b70e6e13bac9a6e93f879a8ede76f4f95bebca031da947f5339c1b06",
     "docs/_tiers/getting-started.deep.md": "cc71a8256f4fa31d8053bb691bcf326a2887a2241dd7b0acd4d3792cbe832a6a",
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "db17fcacd4b3e0d04781a55eabd10f34aa28b2027bcfdb26dc7936e4aae3f2b4",
+    "package.json": "cdd3a5896ff361a9d1087ecbdcb1b6921b1281b0b69866e4d2478414b537d3d4",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,9 +243,9 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "95c142ff646086433be51d9777104969d6c05197403a7b84be8d38062f64b87e",
-    "proxy/proxy-bridge/offload.mjs": "509865f43a7502a13b58624179494915a29b8069350b4c72372ada3301bf181f",
+    "proxy/proxy-bridge/offload.mjs": "4845bee3c37ff7b231edb30b68df22d8c49fb78e992773ac64a2ebea722188cf",
     "proxy/proxy-bridge/openai-passthrough.mjs": "3f7e4cb38198d5f2f85588b9e9c37f08b062e469a8eaec5be9c8c871197e11fe",
-    "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
+    "proxy/proxy-bridge/prefill-estimate.mjs": "4c802a6c9c44314656ed178b98e423eab0df6e2c3cccbb763b9215265a3ca278",
     "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/routing-decision.mjs": "f66cf4bc3645d19f290122788bad841de552307cadb189dda028c78a46bb61c3",
@@ -254,7 +254,7 @@
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
-    "proxy/proxy-bridge/usage-api.mjs": "c50e81849e0ee0a63769be95ac49f7217bf862a8cc65ee4914c30d6efed6f16e",
+    "proxy/proxy-bridge/usage-api.mjs": "b39786ef387e75e8599e262914204b1b8536bf01d4b8b54b6648f475f37546af",
     "proxy/proxy-bridge/usage-summary-runner.mjs": "e5b3eb01d77d1c1fac6553b0d7e2ae85172b71b35f08242994513f950ccf7858",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
@@ -282,30 +282,45 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-jcxAodlM.js": "683407f616f98ec83c099ab1ba8d6465cb26784998dfe220460f4d65daa67be0",
-    "ui/assets/JobClassesTab-BkDVD61O.js": "78ad0828994daab0882450f6b8c38cefacc9919ea30470ead1ece09864f6f661",
-    "ui/assets/TrialsTab-CXAQA2zo.js": "3347b78631d71551e2216f1224475527889258a359fc153cfce8c90236d12928",
-    "ui/assets/index-BVLNRgjR.css": "f8395e0d27437e28bf3b7cb8e7fbaf8cc682244ac508c1fc30640885d31768d6",
-    "ui/assets/index-jzx6bVSp.js": "5d093c9aea8505f99f1dcbec39c468ac3bb1abf53babe5f8cf71b5ab91358e74",
+    "ui/assets/CostTab-CpaneioR.js": "5f481181afb776a977fda62ebf0ddfb92591c2cb98a23b7e2d9d9ffc3e69aaa6",
+    "ui/assets/JobClassesTab-BqVV4IBp.js": "4d7a0883db570539293fa32314c476e4290f630032aa92ee3b89a7c6f1365e37",
+    "ui/assets/TrialsTab-Dct3vgh1.js": "ffa83c15ec11351ecdec90b8f275b42c7461a45c8d9c6a22c72ec87800e55b01",
+    "ui/assets/index-BvP_vJQ9.css": "18c63626fdbdb5547b9c6427d755e81816b72de12194ad38792ff435cfbea39b",
+    "ui/assets/index-CYb8hcFG.js": "b0824e7a4fd27c1025cc2eb051f9f1c30a366c3c499d05cefd778608ed0b8802",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
-    "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
-    "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
-    "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
-    "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "d3a24f8932fc3793181e11e50956800f4c877910be462f96819c3e54a8253d04"
+    "ui/assets/vendor-charts-CvbmppvY.js": "74592d46306491a44b9e738c907ce59240a6bc1b6019f470d91e25a5c7802c16",
+    "ui/assets/vendor-icons-B7Z4AH97.js": "590423c6f720eec09fe8eeff12a0d0c970dd05a764b8d30f967b82db07bb8e9e",
+    "ui/assets/vendor-react-DG_iOrgs.js": "3d4de18cf20d3eb93c88a6beac9453ef81a20bb0086e9f2d75f2c996361d0ba6",
+    "ui/assets/vendor-redux-Bq1G9ioE.js": "abc50e2e30a068b39fa971d7701f777534a155292d8ec42aa04c8e997345db7d",
+    "ui/index.html": "222b9832c5ec42d2f466146951f2eed2fb1a1b4b74615bf578778559515a1148"
   },
   "release": {
-    "version": "0.1.147",
+    "version": "0.1.148",
     "since": {
-      "version": "0.1.146",
-      "coding": "1aa8032514e4926c12ab04326047160f2353ce3b",
-      "proxy": "b57403d2e37e1c0331c5277ed969409a725339d9"
+      "version": "0.1.147",
+      "coding": "c973ed44684aa4a10109f8b32131e07e3a3c9797",
+      "proxy": "4426fcf24e146f46ee78236a97c6f47bad94103e"
     },
-    "summary": "the prefill check counts what the endpoint already caches",
     "changes": [
       {
-        "title": "fix(offload): judge a turn's prefill against what the target already caches",
-        "ref": "proxy#136"
+        "title": "docs(glass): document the release-bump PR procedure",
+        "ref": "fwornle/coding#142"
+      },
+      {
+        "title": "feat(dashboard): per-session tints, session filter, named compaction divider (#144)",
+        "ref": "coding@d372a21d6"
+      },
+      {
+        "title": "feat(glass): 0.1.148 (#145)",
+        "ref": "coding@11f6bf297"
+      },
+      {
+        "title": "docs(glass): release docs avoid the internal target name",
+        "ref": "coding@0076fabb9"
+      },
+      {
+        "title": "feat(usage-api): decisions filter by session (?session=label|task id)",
+        "ref": "proxy@606279a"
       }
     ]
   }
