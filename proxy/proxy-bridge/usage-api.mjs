@@ -142,12 +142,15 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         // `except=transport` hides Claude Code turns, which can never be demoted.
         const except = new Set((url.searchParams.get('except') || '').split(',').filter(Boolean));
         const since = new Date(Date.now() - hours * 3600_000).toISOString();
-        // task_id names the session (sessionLabelOf); an older table may not have it.
-        const hasTask = handle.db.prepare(`SELECT 1 FROM pragma_table_info('token_usage') WHERE name = 'task_id'`).get();
+        // task_id names the session (sessionLabelOf); conversation_key / call_kind
+        // are read alongside it. Older tables may not have these columns.
+        const cols = new Set(handle.db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
         const all = handle.db.prepare(`
           SELECT id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
                  offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms,
-                 ${hasTask ? 'task_id' : "'' AS task_id"}
+                 ${cols.has('task_id') ? 'task_id' : "'' AS task_id"},
+                 ${cols.has('conversation_key') ? 'conversation_key' : "'' AS conversation_key"},
+                 ${cols.has('call_kind') ? 'call_kind' : "'' AS call_kind"}
           FROM token_usage WHERE timestamp >= ? ORDER BY timestamp DESC
         `).all(since).map((r) => ({ ...r, decision: decisionOf(r) }));
         const groupOf = (r) => (r.decision.foreground ? (r.agent || String(r.route_key || '').split('/')[1] || 'unknown') : 'background');
@@ -168,6 +171,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
             process: r.process, routeKey: r.route_key,
             band: r.route_band, bandSource: r.band_source, provider: r.provider, model: r.model,
             inputTokens: r.input_tokens, outputTokens: r.output_tokens, cacheReadTokens: r.cache_read_tokens, latencyMs: r.latency_ms,
+            // the raw ids of the session the call belongs to — lets a view spot a context drop (compaction) within it
+            conversationKey: r.conversation_key || '', callKind: r.call_kind || '',
             ...r.decision, trail: r.attempt_trail || '',
           })),
         });
