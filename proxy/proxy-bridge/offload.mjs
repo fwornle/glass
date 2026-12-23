@@ -52,6 +52,29 @@ export const WARM_TTL_MS = 15 * 60_000;
 
 export const OFFLOAD_AGENTS = ['opencode', 'pi', 'copilot'];
 
+/**
+ * The header a passthrough puts on a call it judged and kept off the target when
+ * it forwards to another router on this machine (coding's proxy, pi's provider
+ * where both are installed). Both read the same shared offload settings, so the
+ * second router takes the first one's answer instead of asking the target again.
+ * Value: `<router>; <why>` — the skip code or failure class.
+ */
+export const OFFLOAD_DECIDED_HEADER = 'x-offload-decided';
+
+/** Skip codes that say nothing about the target: offload did not apply to this call at all. */
+const NOT_JUDGED = new Set(['offload_off', 'agent_not_offloadable', 'agent_off', 'no_endpoint', 'wire_unsupported', 'request_unreadable']);
+
+/**
+ * The OFFLOAD_DECIDED_HEADER value for a decision that kept the call, or '' when
+ * the decision did not judge the target (another router may still apply its own).
+ */
+export function offloadDecidedValue(decision, router = 'glass') {
+  if (!decision || decision.offload) return '';
+  const why = decision.fallbackReason || decision.code || '';
+  if (!why || NOT_JUDGED.has(decision.code)) return '';
+  return `${router}; ${why}`;
+}
+
 export const DEFAULT_OFFLOAD = Object.freeze({
   enabled: false,
   agents: Object.freeze({ opencode: false, pi: false, copilot: false }),
@@ -554,6 +577,7 @@ export function createOffloader({
         bandSource: 'caller',
         declaredBand: band,
         messages: body.messages,
+        inputTokens: estimateInputTokens(body),
         allowedBands: cfg.bands.length ? cfg.bands : ['small'],
         verdictFn: targetVerdictFn({ fetch, cfg, key: getKey() }),
       });
