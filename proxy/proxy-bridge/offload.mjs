@@ -39,6 +39,7 @@ import {
   createTurnBandMemory, nextSessionRecord, sessionTurn, sessionVerdict, toolsInCurrentTurn, turnBandKey,
 } from './turn-band.mjs';
 import { toolMeta } from './context-turns.mjs';
+import { chatAsResponse, createResponsesStream, responsesAsChat, responsesUnsupported } from './responses-chat.mjs';
 
 /** Share of a band's answer budget a turn's cold prefill may use; the rest is
  *  left for the answer's first tokens and the network. */
@@ -236,6 +237,13 @@ export function estimateInputTokens(body) {
 export function countImages(body) {
   try { return measure(body?.messages ?? [], { chars: 0, images: 0 }).images; } catch { return 0; }
 }
+
+/**
+ * The nearest reasoning effort to ask for when a model refuses the caller's. Models
+ * differ in the levels they take (Qwen 3.8: xhigh, medium and low, but not high),
+ * and one that does not know a level answers 400.
+ */
+const NEAREST_EFFORT = Object.freeze({ high: 'xhigh', xhigh: 'high', minimal: 'low', none: 'low' });
 
 /** What an image from an earlier turn becomes on an offloaded call. */
 export const OMITTED_IMAGE_TEXT = '[image omitted: the model answering this turn reads text only]';
@@ -493,6 +501,7 @@ export function createOffloader({
   prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
+  const refusedEfforts = new Set(); // `${url} ${model} ${effort}` the target answered 400 to
   const counters = { offloaded: 0, fellBack: 0, classified: 0, downgraded: 0, inherited: 0, promoted: 0, tooSlow: 0 };
 
   /**
@@ -510,7 +519,12 @@ export function createOffloader({
     if (!OFFLOAD_AGENTS.includes(agent)) return keep('agent_not_offloadable', `${agent || 'this agent'} is not offloadable`);
     if (!cfg.agents[agent]) return keep('agent_off', `offload off for ${agent}`);
     if (!cfg.target.url) return keep('no_endpoint', 'no endpoint configured');
-    if (wire !== 'chat') return keep('wire_unsupported', 'Responses API call — only chat/completions is offloaded');
+    if (wire === 'responses') {
+      const what = responsesUnsupported(body);
+      if (what) return keep('wire_unsupported', `Responses API call with ${what}, which chat/completions has no form for`);
+      body = body && responsesAsChat(body);
+      wire = 'chat';
+    }
     if (!body || !Array.isArray(body.messages)) return keep('request_unreadable', 'request not readable');
 
     // The turn's first call records what it got, offloaded or kept, so its loop
@@ -688,7 +702,12 @@ export function createOffloader({
    * headers at once and the answer only when it is complete, and "before the
    * first byte reaches the agent" is the last moment a fallback is invisible.
    */
-  async function serve({ res, body, decision, onChunk, onBody }) {
+  async function serve({ res, wire = 'chat', body: request, decision, onChunk, onBody }) {
+    // The target speaks chat/completions; a Responses call is translated both ways.
+    // onChunk / onBody get the target's own bytes.
+    const responses = wire === 'responses';
+    const body = responses ? responsesAsChat(request) : request;
+    const translate = responses ? createResponsesStream(request) : null;
     const cfg = normalizeOffloadConfig(getConfig());
     const key = getKey();
     const t0 = now();
@@ -717,7 +736,10 @@ export function createOffloader({
         out.chat_template_kwargs = { ...sent, enable_thinking: think };
       }
       if (out.stream === true) out.stream_options = { ...(out.stream_options || {}), include_usage: true };
-      const r = await fetch(`${cfg.target.url}/chat/completions`, {
+      const effort = out.reasoning_effort;
+      const effortKey = `${cfg.target.url} ${out.model} ${effort}`;
+      if (NEAREST_EFFORT[effort] && refusedEfforts.has(effortKey)) out.reasoning_effort = NEAREST_EFFORT[effort];
+      const ask = () => fetch(`${cfg.target.url}/chat/completions`, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
@@ -727,8 +749,15 @@ export function createOffloader({
         body: JSON.stringify(out),
         signal: ctl.signal,
       });
+      let r = await ask();
+      let detail = r.ok ? '' : await r.text().catch(() => '');
+      if (r.status === 400 && NEAREST_EFFORT[effort] && out.reasoning_effort === effort && /reasoning[ _]effort/i.test(detail)) {
+        refusedEfforts.add(effortKey);
+        out.reasoning_effort = NEAREST_EFFORT[effort];
+        r = await ask();
+        detail = r.ok ? '' : await r.text().catch(() => '');
+      }
       if (!r.ok) {
-        const detail = await r.text().catch(() => '');
         const failure = new Error(`HTTP ${r.status}${detail ? `: ${detail.slice(0, 120)}` : ''}`);
         failure.failureClass = classifyLocalFailure({ status: r.status, body: detail, retryAfter: r.headers.get('retry-after') || '', message: detail.slice(0, 200) });
         throw failure;
@@ -736,9 +765,10 @@ export function createOffloader({
       const isSse = (r.headers.get('content-type') || '').includes('text/event-stream');
       if (!isSse) {
         const buf = Buffer.from(await r.arrayBuffer());
+        const answer = responses ? JSON.stringify(chatAsResponse(JSON.parse(buf.toString('utf8')), request)) : buf;
         clearTimeout(timer);
         res.writeHead(200, { 'content-type': r.headers.get('content-type') || 'application/json' });
-        res.end(buf);
+        res.end(answer);
         onBody(buf);
         counters.offloaded += 1;
         rememberWarm(decision);
@@ -752,16 +782,20 @@ export function createOffloader({
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
       counters.offloaded += 1;
       // From here on the agent has bytes: an error is the agent's to see, never a retry.
-      if (!first.done) { res.write(Buffer.from(first.value)); onChunk(first.value); }
+      const pass = (value) => {
+        const sent = translate ? translate.push(value) : Buffer.from(value);
+        if (sent.length) res.write(sent);
+        onChunk(value);
+      };
+      if (!first.done) pass(first.value);
       try {
         for (let c = first; !c.done;) {
           c = await reader.read();
           if (c.done) break;
-          res.write(Buffer.from(c.value));
-          onChunk(c.value);
+          pass(c.value);
         }
       } finally {
-        res.end();
+        res.end(translate ? translate.end() : undefined);
       }
       return { served: true, isSse: true, ms: now() - t0 };
     } catch (err) {

@@ -51,6 +51,7 @@ export const REASONS = Object.freeze({
   cluster_error: 'cluster answered with an error',
   pinned: 'a model pinned for measurement',
   transport: 'Claude Code wire — cannot be demoted',
+  wire: 'uses an API feature the cluster does not have',
   other: 'other',
 });
 
@@ -61,6 +62,11 @@ const parseTrail = (raw) => {
 };
 
 const LOCAL_PROVIDER = /^qwen-|^local$|^offload/;
+
+/** The reason a failure class of the cluster stands for (routing-trail FAILURE_CLASSES). */
+const FAILURE_REASON = Object.freeze({
+  overloaded: 'busy', network_error: 'unreachable', provider_unavailable: 'unreachable', timeout: 'unreachable', error: 'cluster_error', gateway_5xx: 'cluster_error',
+});
 
 /** The reason code (and a detail) for a proxy `offloadSkipped` sentence. */
 export function reasonOfSentence(s) {
@@ -80,6 +86,12 @@ export function reasonOfSentence(s) {
   if ((m = /^no offload target for network=(\w+)/.exec(t))) return { code: 'no_target', detail: `network ${m[1]}` };
   if (/replay arm|job class is proven|model profile/.test(t)) return { code: 'pinned', detail: (/"([^"]+)"/.exec(t) || [])[1] || '' };
   if (/foreground transport/.test(t)) return { code: 'transport', detail: '' };
+  if ((m = /^Responses API call with (.+), which chat\/completions has no form for/.exec(t))) return { code: 'wire', detail: m[1] };
+  // Kept by the router in front (glass): its own skip code or failure class says why.
+  if ((m = /^the offload was decided before this proxy \((\w+); (\w+)\)/.exec(t))) {
+    const r = m[2] in FAILURE_REASON ? { code: FAILURE_REASON[m[2]], detail: '' } : reasonOfSkipCode(m[2]);
+    return { ...r, detail: [r.detail, `decided by ${m[1]}`].filter(Boolean).join(', ') };
+  }
   return { code: 'other', detail: t };
 }
 
@@ -92,6 +104,7 @@ function reasonOfSkipCode(code) {
     case 'too_slow': return { code: 'too_slow', detail: '' };
     case 'band_not_offloaded': case 'no_model': return { code: 'band', detail: '' };
     case 'turn_kept': case 'turn_unknown': case 'session_promoted': return { code: 'turn', detail: code.replace('_', ' ') };
+    case 'wire_unsupported': return { code: 'wire', detail: '' };
     case 'offload_off': case 'no_endpoint': return { code: 'offload_off', detail: code === 'no_endpoint' ? 'no endpoint' : '' };
     case 'agent_off': case 'agent_not_offloadable': return { code: 'agent_off', detail: '' };
     default: return { code: 'other', detail: code };
@@ -164,9 +177,9 @@ export function decisionOf(row = {}) {
     return out('standard', { code: 'transport', detail: '' }, '');
   }
   if (trail.skipCode) {
-    // The sentence carries the numbers (too_slow: estimate vs limit); the code alone does not.
+    // The sentence carries what the code alone does not (too_slow: estimate vs limit; wire: which feature).
     const fromSentence = skipped ? reasonOfSentence(skipped) : null;
-    const r = fromSentence && fromSentence.code === 'too_slow' ? fromSentence : reasonOfSkipCode(trail.skipCode);
+    const r = fromSentence && ['too_slow', 'wire'].includes(fromSentence.code) ? fromSentence : reasonOfSkipCode(trail.skipCode);
     return out('standard', r, requested);
   }
   if (skipped) return out('standard', reasonOfSentence(skipped), requested);
