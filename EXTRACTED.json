@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "36a337464420024df7c257b168ab3a8fd9f6c352",
+      "sha": "5725057e424da9dcae8c7d16a54f4c3a4bbcf4a2",
       "dirty": false
     },
     "proxy": {
-      "sha": "9365dbf3b1bf9835b9ff67ae7dece74e94622091",
+      "sha": "4fbf9b80e3520a4ab6fde0f9a1819788c0b98481",
       "dirty": false
     }
   },
@@ -39,7 +39,7 @@
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
     "docs/_tiers/models.deep.md": "2016d173f5e701a348543123b4ecdb7d8408abae270e56a599095de5fb00bf57",
-    "docs/_tiers/offload.deep.md": "e747a47cf33589ca1b27a2c6a221c96f45657a0d561b6913b2caa58b9e778cef",
+    "docs/_tiers/offload.deep.md": "9c1ee70b1b353ddfbb3a0ad01aac0e9ad0198a92466a9a1c86085c037e130264",
     "docs/_tiers/privacy.deep.md": "194088a7f44713aeec9f496f54f013234a1361fac41e411f7a2c2cefb1f3e18d",
     "docs/_tiers/reference.deep.md": "57db3174f24ab50665b3c330d92a0ca37941468c55171f312453c427493858f3",
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
@@ -160,7 +160,7 @@
     "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "f54f60a6dee8e926a9f14daa31840e8e151cdb0076f40633e9573d455ff777b8",
+    "lib/glass/daemon.mjs": "9e2092a09aec3ba7f0289674d902e889504e54ee9bc1a79671bf2e26e37482a8",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "e161653df8ecc85034e0ad9da9dc5655e781c8c7403499c43b92a785050002bc",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "9d764b7346fe3d96b7be63eba59b11ffe185bf72cca040bf5e33184b087166cb",
+    "package.json": "ce163f946279d176b8c4c0a2c050bd5afe0127a3b1f7073e2ddbe997565a53b7",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,20 +243,20 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "d412b1a5588452f9438acf4140eeee08ff0ee8af063039c0f2e4a0eb41cb4809",
-    "proxy/proxy-bridge/offload.mjs": "4cbc5d52271f525d075b9f7487da150b8ffb752d5b3e6d771b6e553d3712512f",
+    "proxy/proxy-bridge/offload.mjs": "d1a33dd100eed2a7bb5fc6ebf22cedf7f9dd34e2103dbd756bcae453d151a1e1",
     "proxy/proxy-bridge/openai-passthrough.mjs": "12707b873a4cb574e2e8edfb04cfb6b08dad4f69d04597720c79c4ff782653e2",
     "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
     "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/responses-chat.mjs": "a7337b1cc613a57d8e74362499dabf6c85ff9874f9a9df6a83013b8e101c0bad",
-    "proxy/proxy-bridge/routing-decision.mjs": "fb53c778e926412a7bcf1edf1c2d9b06f102fd0c8d976f83363c12e7b0485a3c",
+    "proxy/proxy-bridge/routing-decision.mjs": "ff94bb7dc08c28bd98d2aafc9b6c6bc9f38940c8961d2690c9b45f704d535b7e",
     "proxy/proxy-bridge/routing-trail.mjs": "be565832054a9b5546a0065adc25395117de1d04d4b3ae0d07c914c3bd8c7572",
     "proxy/proxy-bridge/shim-tools.mjs": "4fcf34743abfb7ec863b619042f437e60fae4c4e397811f75366402e8cd895fa",
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
-    "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
+    "proxy/proxy-bridge/turn-identity.mjs": "52182cab9cbbc0ca59d4f651e28e60519e68e04942965fc5869f3ed045a275c9",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
     "proxy/proxy-bridge/usage-api.mjs": "b39786ef387e75e8599e262914204b1b8536bf01d4b8b54b6648f475f37546af",
-    "proxy/proxy-bridge/usage-summary-runner.mjs": "e5b3eb01d77d1c1fac6553b0d7e2ae85172b71b35f08242994513f950ccf7858",
+    "proxy/proxy-bridge/usage-summary-runner.mjs": "7627bc1f33c0c89ffb1e1347da5353c6da323a1982a9b43e524bd014ef6d42d1",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
     "tests/ab-leak.test.mjs": "2de6e9d071ae1ec2b10b6b2a668ae1e64d54595a784fed0d3479dbfa8b5f7e58",
@@ -283,34 +283,46 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-Dr0Egf_M.js": "05aeef3e1fc8bd89e8e1e19ae9eb9e756086c8b6429a8ad761a6787233409d3c",
-    "ui/assets/JobClassesTab-2oB7Jqay.js": "ebac21742c08d4f848f4dfffa5cf77537d3fa8f1b14f9fa468cd7f367f037750",
-    "ui/assets/TrialsTab-D39uSJ_E.js": "50efcdebc899061cf0c5b74fb419af7a80e63c1b44042c44372d1a4e808824c7",
-    "ui/assets/index-CNz26cxf.css": "85258e8a398f2a0af15d81301fd02fdaae64d2abaa826b7b91090d740925b2b0",
-    "ui/assets/index-DaSMytOC.js": "0f6fe9211e8bda425aad371289b7a4897db6963c2590e52fb84b1e5a5f03ae26",
+    "ui/assets/CostTab-DxI6BMpR.js": "8b6b765f49a8747d53b9c40c45b92e05f04722f9472551a64d86b5a9d1bd06f9",
+    "ui/assets/JobClassesTab-CH2M_QgQ.js": "7406edb14be382916f250a68a26a0012f878ee69f48573191d19757d37730fcd",
+    "ui/assets/TrialsTab-DtTz-ynh.js": "7dd56a3abe05f4d8e48d2d39bb41233248d81f22139f1707f765595310fb5f47",
+    "ui/assets/index-Cr3Z6Mf8.css": "eefbb6ef7ff07cb031ec05fd52f16f76fdb19d1cbc7e87ffa5ab0cd64751d78f",
+    "ui/assets/index-D8YteS9j.js": "5bb8bdece6717c7afb4d9ba30b02642c823199b34862347df7bae9e901fc0ab2",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "4ae920a760f785f6528f6720eaf9b5fb484cb689af5ad99f9131ab247c75bdb2"
+    "ui/index.html": "0cf2d4e29c63ad6961ebe5417af7e85b20e940604244cf6a1b56f3ab8a02b5fb"
   },
   "release": {
-    "version": "0.1.153",
+    "version": "0.1.154",
     "since": {
-      "version": "0.1.152",
-      "coding": "fa8e11dd07adb19475a3fc66d5f932488a1c6530",
-      "proxy": "6778346cffcb74a837ed651b37814e67eb12ff4b"
+      "version": "0.1.153",
+      "coding": "36a337464420024df7c257b168ab3a8fd9f6c352",
+      "proxy": "9365dbf3b1bf9835b9ff67ae7dece74e94622091"
     },
-    "summary": "Copilot's Responses API calls can be offloaded",
+    "summary": "sessions in one menu; calls at once counted per server",
     "changes": [
       {
-        "title": "feat(glass): Copilot's Responses API calls can be offloaded",
-        "ref": "fwornle/coding#157"
+        "title": "fix(glass): the daemon's shutdown waits for the summary worker",
+        "ref": "fwornle/coding#159"
       },
       {
-        "title": "feat(offload): Responses API calls are offloaded too",
-        "ref": "proxy#142"
+        "title": "feat(dashboard): agent sessions in one menu on the Routing view",
+        "ref": "fwornle/coding#160"
+      },
+      {
+        "title": "fix(usage-summary): close() resolves once the worker has let go of the DB",
+        "ref": "proxy#143"
+      },
+      {
+        "title": "feat(offload): send x-session-id to the self-hosted target",
+        "ref": "proxy#144"
+      },
+      {
+        "title": "feat(offload): the limit on calls at once is per server, and a router's servers are counted",
+        "ref": "proxy#145"
       }
     ]
   }
