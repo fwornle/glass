@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "8de6186ac54567e96320ded3f069f3b8d59ef5ca",
+      "sha": "08d6d7d8142b3dc45770d3d34bf1de8b18e5c482",
       "dirty": false
     },
     "proxy": {
-      "sha": "4fbf9b80e3520a4ab6fde0f9a1819788c0b98481",
+      "sha": "747b3a630e7402e49621f2f4a82a65284846dbe5",
       "dirty": false
     }
   },
@@ -156,7 +156,7 @@
     "lib/glass/client.mjs": "92dc284b7554fc5ae43b1ee57c269d5b0c644cc4080d8b6c29ba6e5e5bb7a4f1",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
-    "lib/glass/combined.mjs": "5c434b31c38acc23146ce5bf96905b3985a63a3bf07302e72dc8643652b597f0",
+    "lib/glass/combined.mjs": "4b7f6e06bebfeba7be37e82189471887b89a842ba646b7665918ba7f37fcc930",
     "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "d6b9d3abebaeb1628da20b27dc348beb9e31dadbfa76466c3094c8fe3acdfe14",
+    "package.json": "04e8d8ae005db875f4ee3ed0e591d16ed530dcb5c97887673320ba441bb72916",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,9 +243,9 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "d412b1a5588452f9438acf4140eeee08ff0ee8af063039c0f2e4a0eb41cb4809",
-    "proxy/proxy-bridge/offload.mjs": "d1a33dd100eed2a7bb5fc6ebf22cedf7f9dd34e2103dbd756bcae453d151a1e1",
+    "proxy/proxy-bridge/offload.mjs": "dd3ff78525b2d254a9868b586c1f2b1ddadc1039e5dc560a382009b443c15d51",
     "proxy/proxy-bridge/openai-passthrough.mjs": "12707b873a4cb574e2e8edfb04cfb6b08dad4f69d04597720c79c4ff782653e2",
-    "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
+    "proxy/proxy-bridge/prefill-estimate.mjs": "f47c87b598646241e36438bf9b3301234e88d805c5b656b34a3d02eb963012ff",
     "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/responses-chat.mjs": "a7337b1cc613a57d8e74362499dabf6c85ff9874f9a9df6a83013b8e101c0bad",
@@ -265,7 +265,7 @@
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "be5ca1c9e79055da82a696ec3ef40cf32cf93a7f317f0c21ccbd10997ee0c3ec",
+    "tests/combined.test.mjs": "76a7292972f966ed1a0afbcb1f14e5b5009ae83e16945b3c6057d4f7157507a6",
     "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "34b8734451e440554b9cdd6762f7ec32dd4da2a0078173090f15a1dbcffc4a21",
@@ -296,17 +296,21 @@
     "ui/index.html": "0cf2d4e29c63ad6961ebe5417af7e85b20e940604244cf6a1b56f3ab8a02b5fb"
   },
   "release": {
-    "version": "0.1.157",
+    "version": "0.1.158",
     "since": {
-      "version": "0.1.156",
-      "coding": "68e4ca32a126e1392580f914f2805e3a546f347b",
+      "version": "0.1.157",
+      "coding": "8de6186ac54567e96320ded3f069f3b8d59ef5ca",
       "proxy": "4fbf9b80e3520a4ab6fde0f9a1819788c0b98481"
     },
-    "summary": "a Copilot session with a retried call is counted once",
+    "summary": "a Copilot session run partly outside glass is counted exactly",
     "changes": [
       {
-        "title": "fix(glass): count a Copilot session with a retried call once",
-        "ref": "fwornle/coding#167"
+        "title": "fix(glass): count a Copilot session run partly outside glass exactly",
+        "ref": "fwornle/coding#169"
+      },
+      {
+        "title": "fix(offload): a hidden cache hit does not teach the target's prefill speed",
+        "ref": "proxy#146"
       }
     ]
   }

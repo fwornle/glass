@@ -13,8 +13,13 @@
  * ── The scale ────────────────────────────────────────────────────────────────
  * Another server is faster or slower than that box, and a shared one is slower
  * when busy. The curve is multiplied by a scale learned from the target itself:
- *  - a first byte that arrived tells how fast it was (moved toward, not jumped to,
- *    since a prefix-cache hit answers in well under a second);
+ *  - a first byte that arrived tells how fast it was (moved toward, not jumped to);
+ *  - a first byte far earlier than predicted is a prefix-cache hit the caller could
+ *    not know of (a rewound session, a system prompt another session sent), not a
+ *    fast server, and is ignored. Of 49 first calls of 4k+ tokens recorded
+ *    2026-12-19..23, 46 took 0.97-1.3 x the curve and three cache hits 0.06-0.23 x;
+ *    learning from such hits sent a 92k-token prompt to a 60 s timeout. Only
+ *    FAST_RUN of them in a row, with no normal one between, mean a faster server;
  *  - a timeout on a prompt big enough for prefill to matter is a lower bound: the
  *    target is at least that slow, and the scale rises to it at once.
  * A timeout on a small prompt says the target was busy or unreachable, not slow
@@ -37,6 +42,10 @@ const MIN_LEARN_TOKENS = 4000;
 const TIMEOUT_LEARN_SHARE = 0.25;
 /** How far one observed first byte moves the scale. */
 const STEP = 0.3;
+/** A first byte earlier than this share of the prediction looks like a cache hit. */
+const CACHE_HIT_SHARE = 0.5;
+/** This many such first bytes in a row are the server's real speed after all. */
+const FAST_RUN = 5;
 
 /** The measured box's cold prefill for `tokens` input tokens, in ms. */
 export function coldPrefillMs(tokens) {
@@ -59,13 +68,17 @@ const clamp = (s) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
  */
 export function createPrefillModel({ scale = 1 } = {}) {
   let s = clamp(scale);
+  let fastRun = 0;
   return {
     /** Predicted ms to the first byte for a prompt of `tokens`, the first `cached` of them cached. */
     estimateMs: (tokens, cached = 0) => s * prefillMsOf(tokens, cached),
     /** The target sent its first byte `ms` after a prompt of `tokens` (`cached` of them cached) was sent. */
     observe(tokens, ms, cached = 0) {
       if (!(tokens - cached >= MIN_LEARN_TOKENS) || !(ms > 0)) return;
-      s = clamp((1 - STEP) * s + STEP * (ms / prefillMsOf(tokens, cached)));
+      const seen = ms / prefillMsOf(tokens, cached);
+      fastRun = seen < s * CACHE_HIT_SHARE ? fastRun + 1 : 0;
+      if (fastRun > 0 && fastRun < FAST_RUN) return;
+      s = clamp((1 - STEP) * s + STEP * seen);
     },
     /** No first byte within `budgetMs` for a cold prompt of `tokens`. */
     observeTimeout(tokens, budgetMs) {

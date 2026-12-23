@@ -529,6 +529,9 @@ export function createOffloader({
   prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
+  // Per conversation: an agent's side calls (a title, a summary) run in the same
+  // session and must not replace what the target holds of the main conversation.
+  const warmKey = (session, conv) => (session && conv ? `${session}|${conv}` : '');
   const inFlightOf = new Map(); // model → calls open on it
   const refusedEfforts = new Set(); // `${url} ${model} ${effort}` the target answered 400 to
   const counters = { offloaded: 0, fellBack: 0, classified: 0, downgraded: 0, inherited: 0, promoted: 0, tooSlow: 0 };
@@ -679,7 +682,7 @@ export function createOffloader({
     // prefill must fit PREFILL_SHARE of the budget, and the sentence says so.
     // The part of the prompt the target already holds: the last prompt it served for
     // this session, when this one extends it (same conversation, not shorter).
-    const warm = warmPrompts.recall(lastKey);
+    const warm = warmPrompts.recall(warmKey(lastKey, convKey));
     // Per model: the vision model's cache holds nothing of what the text model served.
     const cachedTokens = warm && convKey && warm.conv === convKey && (warm.model ?? model) === model
       && now() - warm.servedAt <= WARM_TTL_MS && estTokens >= warm.tokens ? warm.tokens : 0;
@@ -724,7 +727,7 @@ export function createOffloader({
   /** The target now holds this prompt: the session's next first call extends it. */
   function rememberWarm(decision) {
     if (decision.sessionKey && decision.convKey && decision.estTokens > 0) {
-      warmPrompts.remember(decision.sessionKey, { conv: decision.convKey, tokens: decision.estTokens, model: decision.model, servedAt: now() });
+      warmPrompts.remember(warmKey(decision.sessionKey, decision.convKey), { conv: decision.convKey, tokens: decision.estTokens, model: decision.model, servedAt: now() });
     }
   }
 
@@ -847,7 +850,7 @@ export function createOffloader({
       const fallbackReason = err?.failureClass || classifyLocalFailure({ timedOut: ctl.signal.aborted, message: msg });
       // A call judged warm that timed out says the cache was gone, not that the target
       // is slow: forget the session's cached prompt and learn nothing about speed.
-      if (decision.cachedTokens > 0) warmPrompts.remember(decision.sessionKey, { conv: '', tokens: 0, servedAt: 0 });
+      if (decision.cachedTokens > 0) warmPrompts.remember(warmKey(decision.sessionKey, decision.convKey), { conv: '', tokens: 0, servedAt: 0 });
       else if (ctl.signal.aborted && decision.bandSource !== 'turn') prefill.observeTimeout(decision.estTokens, budget);
       // The call is going to the provider after all, so the rest of the turn
       // follows it there rather than retrying a target that just failed and
