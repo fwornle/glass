@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "b01a6d89282b5c6a02dc3cb77d080156cfeed4a7",
+      "sha": "cc40bbb28a9fbf5e13dff085c1cf9c92787e89b5",
       "dirty": false
     },
     "proxy": {
@@ -152,15 +152,15 @@
     "lib/glass/ab-confine.mjs": "3020a611d15590dffc76d266343e051b7a7e899320ab128c48092302b75dd2c3",
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
     "lib/glass/ab.mjs": "357949ba323ee9e1717f90cc54e745093ccf324b66c1f017018a144f5dfd5b86",
-    "lib/glass/cli.mjs": "9c858f20427b1507d662029688a1ae798705a7a1301a8b971263983c5e0d7085",
-    "lib/glass/client.mjs": "92dc284b7554fc5ae43b1ee57c269d5b0c644cc4080d8b6c29ba6e5e5bb7a4f1",
+    "lib/glass/cli.mjs": "91ae945d23c7244d1f7882997097e7b2b0c33fe3fed155fbeeaf3dc1f034ae3c",
+    "lib/glass/client.mjs": "c1f8c7284b0be40709b3e441090a0eb3c526097d0e832f867df879a8856ca2c2",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
-    "lib/glass/combined.mjs": "1830eff94a8155cf75ef96f6d855471ea8affe4381edd97c36f3f97001577bbe",
+    "lib/glass/combined.mjs": "8750e512f6715143dafd50b92caf61e91230c71b984a44f836629c57d7cee0d7",
     "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
-    "lib/glass/daemon.mjs": "9e2092a09aec3ba7f0289674d902e889504e54ee9bc1a79671bf2e26e37482a8",
+    "lib/glass/daemon.mjs": "f808cc297396d51ef1353f7a7cc6f7bba1e566052578e0dd6008f13be179273f",
     "lib/glass/egress.mjs": "c7e54a074c71890429bce2898ba1a287bb13194dc489d3ac0bd4f6a56aa4f25f",
     "lib/glass/home.mjs": "e161653df8ecc85034e0ad9da9dc5655e781c8c7403499c43b92a785050002bc",
     "lib/glass/job-classes-cli.mjs": "4b0ca65c2220484178920ee72ecd981380012ecce69a7374a49f50c23c979ad0",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "706a2a4091fed6fe4b636a772443de9a3afc58849284333334c5a5343aaf3147",
+    "package.json": "f0bc804bb92d5e68d611838481c15077f78fbce029ae5acb7d64ab02de8504c1",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -265,7 +265,7 @@
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "0aad874ccfc28e316c3a165e27470324acd56276af619fa7ec80bdd16691bf91",
+    "tests/combined.test.mjs": "a0eb7e88654efeccf4e49dd28157813be23f94e83bbd1468289f3bd4da7be71c",
     "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "34b8734451e440554b9cdd6762f7ec32dd4da2a0078173090f15a1dbcffc4a21",
@@ -283,30 +283,30 @@
     "tests/statusline.test.mjs": "5d005a2868daa51a808439149368e7b80ae197dd8e85e4c201a16d38c5980e4a",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-DxI6BMpR.js": "8b6b765f49a8747d53b9c40c45b92e05f04722f9472551a64d86b5a9d1bd06f9",
-    "ui/assets/JobClassesTab-CH2M_QgQ.js": "7406edb14be382916f250a68a26a0012f878ee69f48573191d19757d37730fcd",
-    "ui/assets/TrialsTab-DtTz-ynh.js": "7dd56a3abe05f4d8e48d2d39bb41233248d81f22139f1707f765595310fb5f47",
+    "ui/assets/CostTab-DcWWLAlI.js": "c60f0c147bee1a9c5a2004a6b05feaa15bafbd8333d6fb075cb1aa4e381b0ca4",
+    "ui/assets/JobClassesTab-CwWmBABq.js": "b1ee73305b616fb54838f00a1e70f0294be7a552b8f1cf94e9d6ce78d6d29040",
+    "ui/assets/TrialsTab-DxEx3Uik.js": "10d8c98497c7e3ce6dabcacf57ad17ee6bac512e5f6f0c1047cfe7780604362e",
+    "ui/assets/index-B7KbESIM.js": "5002ebb3331dee34f39009caddaa6fb9e2d1b4370b5be276721714c2ea0cf433",
     "ui/assets/index-Cr3Z6Mf8.css": "eefbb6ef7ff07cb031ec05fd52f16f76fdb19d1cbc7e87ffa5ab0cd64751d78f",
-    "ui/assets/index-D8YteS9j.js": "5bb8bdece6717c7afb4d9ba30b02642c823199b34862347df7bae9e901fc0ab2",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "0cf2d4e29c63ad6961ebe5417af7e85b20e940604244cf6a1b56f3ab8a02b5fb"
+    "ui/index.html": "fc95da14394004abf6ead12e8ad81cdfa12a899d33b126418fee55e808a33c2f"
   },
   "release": {
-    "version": "0.1.160",
+    "version": "0.1.161",
     "since": {
-      "version": "0.1.159",
-      "coding": "f00df5e11e18895e51dc75428d248415986c2edc",
+      "version": "0.1.160",
+      "coding": "b01a6d89282b5c6a02dc3cb77d080156cfeed4a7",
       "proxy": "747b3a630e7402e49621f2f4a82a65284846dbe5"
     },
-    "summary": "a resumed --no-intercept Copilot session is counted once",
+    "summary": "a warning when Copilot's call log cannot be used",
     "changes": [
       {
-        "title": "fix(glass): count a resumed --no-intercept Copilot session once",
-        "ref": "fwornle/coding#173"
+        "title": "feat(glass): warn when Copilot's call log cannot be used",
+        "ref": "fwornle/coding#175"
       }
     ]
   }
