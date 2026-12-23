@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "68e4ca32a126e1392580f914f2805e3a546f347b",
+      "sha": "8de6186ac54567e96320ded3f069f3b8d59ef5ca",
       "dirty": false
     },
     "proxy": {
@@ -156,7 +156,7 @@
     "lib/glass/client.mjs": "92dc284b7554fc5ae43b1ee57c269d5b0c644cc4080d8b6c29ba6e5e5bb7a4f1",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
-    "lib/glass/combined.mjs": "c7e34598e34520872aa7af9e7dc4c517a9f9fc1a8fb2a833c5976f86536f11a4",
+    "lib/glass/combined.mjs": "5c434b31c38acc23146ce5bf96905b3985a63a3bf07302e72dc8643652b597f0",
     "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
@@ -179,7 +179,7 @@
     "lib/glass/tmux.mjs": "71030d205eb0219885709bdfa43d2e4fc15a5b153622f19d6ce90b82e59298c2",
     "lib/glass/ui-api.mjs": "3679f6390f95236f00428820dbb6c6d6e6b21f38e82d382dc4f26b5639bca43e",
     "lib/glass/update.mjs": "931293c6bf1f9997fb73dbefda11bc3a5b05ce1ca451018ac65fc067fa391f01",
-    "lib/glass/usage-summary-worker.mjs": "f1679aa7c771e97c2a11d47204ccb51eb2eb000e00658c6b6a770b0120ed0875",
+    "lib/glass/usage-summary-worker.mjs": "6eea6929ef19aa93109cd1f6005416acf08c1b30443c420d47de1ff778893ff5",
     "lib/glass/wiring.mjs": "bfff3dc1816b09a7caa4ccf3b64cb4fe41a8a3e5dd19e10d634dc13e792f0f92",
     "lib/history/paths.cjs": "7bd86f1bdcf66b91fff2151eded041b011ed3e312df0285819641ebd7373bcbe",
     "lib/job-classes/measure.mjs": "5e1ea45c177af3514561464bc7416cb7ce8c78f9c6e0fb670975e61330bcc2bb",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "bac6c0310ea1ec3746549e00b92e8c79f77d9c4960d456dbf8bc8becc05a6df5",
+    "package.json": "d6b9d3abebaeb1628da20b27dc348beb9e31dadbfa76466c3094c8fe3acdfe14",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -265,7 +265,7 @@
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "4992943101798bfdc293caf607bb37b59ecdfdd2a1723f0b7a97d7d475abe30d",
+    "tests/combined.test.mjs": "be5ca1c9e79055da82a696ec3ef40cf32cf93a7f317f0c21ccbd10997ee0c3ec",
     "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "34b8734451e440554b9cdd6762f7ec32dd4da2a0078173090f15a1dbcffc4a21",
@@ -296,17 +296,17 @@
     "ui/index.html": "0cf2d4e29c63ad6961ebe5417af7e85b20e940604244cf6a1b56f3ab8a02b5fb"
   },
   "release": {
-    "version": "0.1.156",
+    "version": "0.1.157",
     "since": {
-      "version": "0.1.155",
-      "coding": "f02116266faa5cd13ff5f6b0b5afa746c88d5eec",
+      "version": "0.1.156",
+      "coding": "68e4ca32a126e1392580f914f2805e3a546f347b",
       "proxy": "4fbf9b80e3520a4ab6fde0f9a1819788c0b98481"
     },
-    "summary": "each Copilot conversation started with /new is counted once",
+    "summary": "a Copilot session with a retried call is counted once",
     "changes": [
       {
-        "title": "fix(glass): count each Copilot conversation started with /new once",
-        "ref": "fwornle/coding#164"
+        "title": "fix(glass): count a Copilot session with a retried call once",
+        "ref": "fwornle/coding#167"
       }
     ]
   }
