@@ -38,6 +38,7 @@ import { classifyFailure, normalizeFailureClass, serializeRoutingTrail } from '.
 import {
   createTurnBandMemory, nextSessionRecord, sessionTurn, sessionVerdict, toolsInCurrentTurn, turnBandKey,
 } from './turn-band.mjs';
+import { sessionHeader } from './turn-identity.mjs';
 import { toolMeta } from './context-turns.mjs';
 import { chatAsResponse, createResponsesStream, responsesAsChat, responsesUnsupported } from './responses-chat.mjs';
 
@@ -371,19 +372,38 @@ export function healthUrlOf(url) {
 }
 
 /**
+ * How many servers behind a router serve each model, or null when the endpoint is
+ * a single server. vLLM's production-stack router lists its live servers at
+ * /engines, next to /v1, one entry per server (and per model a server has):
+ * `[{engine_id, serving_models: [...]}]`. A server that fails the router's health
+ * check is not in it. Anything else — 404, another shape — is no router.
+ */
+export async function serversPerModel({ fetch, url, headers = {}, timeoutMs = 5000 }) {
+  try {
+    const r = await fetch(`${String(url).replace(/\/+$/, '').replace(/\/v\d+$/, '')}/engines`, { headers, signal: AbortSignal.timeout(timeoutMs) });
+    if (!r.ok) { await r.body?.cancel(); return null; }
+    const engines = await r.json();
+    if (!Array.isArray(engines) || !engines.every((e) => Array.isArray(e?.serving_models))) return null;
+    const out = {};
+    for (const e of engines) for (const m of new Set(e.serving_models.map(String))) out[m] = (out[m] || 0) + 1;
+    return out;
+  } catch { return null; }
+}
+
+/**
  * Is the endpoint usable: it lists models AND its /health says it can serve. A listing
  * alone passes a gateway whose model server is down (it answers /v1/models from a fixed
  * list while every call returns 503). An endpoint without /health (404/405) is judged by
  * its listing alone.
  */
 export function createTargetHealth({ fetch, getConfig, getKey = () => '', intervalMs = 60_000, now = Date.now, setTimer = setInterval, clearTimer = clearInterval }) {
-  const state = { url: '', reachable: false, checkedAt: 0, latencyMs: 0, models: [], unloaded: [], error: 'not checked yet' };
+  const state = { url: '', reachable: false, checkedAt: 0, latencyMs: 0, models: [], unloaded: [], servers: null, error: 'not checked yet' };
   let timer = null;
   async function probe() {
     const cfg = getConfig();
     const url = cfg.target.url;
     if (!url) {
-      Object.assign(state, { url: '', reachable: false, checkedAt: now(), latencyMs: 0, models: [], unloaded: [], error: 'no endpoint configured' });
+      Object.assign(state, { url: '', reachable: false, checkedAt: now(), latencyMs: 0, models: [], unloaded: [], servers: null, error: 'no endpoint configured' });
       return state;
     }
     const t0 = now();
@@ -412,9 +432,13 @@ export function createTargetHealth({ fetch, getConfig, getKey = () => '', interv
         const said = body?.error?.message || body?.error || body?.message || body?.status;
         throw new Error(`lists models, but /health answers HTTP ${h.status}${typeof said === 'string' && said ? ` — ${said}` : ''}`);
       }
-      Object.assign(state, { url, reachable: true, checkedAt: now(), latencyMs: now() - t0, models, unloaded: unloadedModelIds(j), error: '' });
+      const latencyMs = now() - t0;
+      const servers = await serversPerModel({ fetch, url, headers: key ? { authorization: `Bearer ${key}` } : {} });
+      // The router's own /health is fine with nothing behind it.
+      if (servers && !Object.keys(servers).length) throw new Error('the router answers, but no model server behind it is up');
+      Object.assign(state, { url, reachable: true, checkedAt: now(), latencyMs, models, unloaded: unloadedModelIds(j), servers, error: '' });
     } catch (err) {
-      Object.assign(state, { url, reachable: false, checkedAt: now(), latencyMs: now() - t0, models: [], unloaded: [], error: String(err?.message || err).slice(0, 200) });
+      Object.assign(state, { url, reachable: false, checkedAt: now(), latencyMs: now() - t0, models: [], unloaded: [], servers: null, error: String(err?.message || err).slice(0, 200) });
     }
     return state;
   }
@@ -425,8 +449,12 @@ export function createTargetHealth({ fetch, getConfig, getKey = () => '', interv
     stop() { if (timer) clearTimer(timer); timer = null; },
     /** Reachable for THIS config's endpoint (a just-edited URL is unknown until probed). */
     usable(cfg) { return state.reachable && state.url === cfg.target.url; },
-    /** The endpoint lists `model` as not loaded (unloadedModelIds): a call to it would hang. */
-    unloaded(cfg, model) { return state.url === cfg.target.url && (state.unloaded || []).includes(model); },
+    /** The endpoint says `model` is not up: listed as not loaded (a call would hang), or on no server behind the router. */
+    unloaded(cfg, model) {
+      return state.url === cfg.target.url && ((state.unloaded || []).includes(model) || Boolean(state.servers && !state.servers[model]));
+    },
+    /** How many servers behind the endpoint's router serve `model`; null without a router. */
+    servers(cfg, model) { return state.url === cfg.target.url && state.servers ? state.servers[model] || 0 : null; },
   };
 }
 
@@ -501,6 +529,7 @@ export function createOffloader({
   prefill = createPrefillModel(),
 }) {
   let inFlight = 0;
+  const inFlightOf = new Map(); // model → calls open on it
   const refusedEfforts = new Set(); // `${url} ${model} ${effort}` the target answered 400 to
   const counters = { offloaded: 0, fellBack: 0, classified: 0, downgraded: 0, inherited: 0, promoted: 0, tooSlow: 0 };
 
@@ -674,7 +703,13 @@ export function createOffloader({
     if (health.unloaded?.(cfg, model)) {
       return finish(fallback('provider_unavailable', `${model} is not loaded on ${cfg.target.name}`, { ...decided, estTokens }));
     }
-    if (inFlight >= cfg.maxInFlight) return finish(fallback('overloaded', `${cfg.target.name} busy (${inFlight} in flight)`, { ...decided, estTokens }));
+    // maxInFlight is per server. Behind a router the calls of a model spread over the
+    // servers that have it; a single server takes the calls of all its models.
+    const servers = health.servers?.(cfg, model) ?? null;
+    const open = servers === null ? inFlight : inFlightOf.get(model) || 0;
+    if (open >= cfg.maxInFlight * Math.max(1, servers ?? 1)) {
+      return finish(fallback('overloaded', `${cfg.target.name} busy (${open} in flight${servers > 1 ? ` on ${servers} servers` : ''})`, { ...decided, estTokens }));
+    }
     return finish({ offload: true, code: '', fallbackReason: '', reason: '', ...decided, model, estTokens });
   }
 
@@ -716,6 +751,7 @@ export function createOffloader({
     const budget = cfg.timeoutMs[decision.band] ?? Math.max(...Object.values(cfg.timeoutMs));
     const timer = setTimeout(() => ctl.abort(new Error(`no answer within ${budget} ms`)), budget);
     inFlight += 1;
+    inFlightOf.set(decision.model, (inFlightOf.get(decision.model) || 0) + 1);
     let reader = null;
     try {
       // The body the decision checked: without its earlier turns' images for a text
@@ -745,6 +781,7 @@ export function createOffloader({
           'content-type': 'application/json',
           accept: out.stream === true ? 'text/event-stream' : 'application/json',
           ...(key ? { authorization: `Bearer ${key}` } : {}),
+          ...sessionHeader(decision.convKey),
         },
         body: JSON.stringify(out),
         signal: ctl.signal,
@@ -824,6 +861,7 @@ export function createOffloader({
       return { served: false, error: msg.slice(0, 200), ms: now() - t0, fallbackReason };
     } finally {
       inFlight -= 1;
+      inFlightOf.set(decision.model, inFlightOf.get(decision.model) - 1);
     }
   }
 

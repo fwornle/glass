@@ -25,11 +25,12 @@ export function createSummaryRunner({ dbPath, timeoutMs = 120_000, workerUrl = n
     }
   }
 
+  /** Stop `w`; the promise resolves once its thread, and with it its DB handle, is gone. */
   function retire(w, err) {
-    if (worker !== w) return;
+    if (worker !== w) return undefined;
     worker = null;
     failAll(err);
-    w.terminate().catch(() => {});
+    return w.terminate().catch(() => {});
   }
 
   function ensureWorker() {
@@ -63,9 +64,13 @@ export function createSummaryRunner({ dbPath, timeoutMs = 120_000, workerUrl = n
     });
   }
 
-  summarize.close = () => {
+  /**
+   * Stop the worker. Await it before deleting or replacing the DB files: until the
+   * thread has ended it holds them open, and Windows refuses to delete an open file.
+   */
+  summarize.close = async () => {
     const w = worker;
-    if (w) retire(w, new Error('summary runner closed'));
+    if (w) await retire(w, new Error('summary runner closed'));
   };
   return summarize;
 }

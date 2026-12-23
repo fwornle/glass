@@ -99,6 +99,22 @@ export function conversationKey(messages, agent = '') {
 }
 
 /**
+ * The header that keeps a conversation on one server when several serve the same
+ * model: a router in front of them hashes it to a server, whose prefix cache then
+ * holds the earlier turns. Without it a turn may land on another server and have
+ * its whole history read in again (~20 s for 52K tokens on an RTX PRO 4500).
+ *
+ * Sent to self-hosted targets only. The value is conversationKey's hash, so it
+ * carries no text. {} when there is nothing to key on: the router then balances.
+ *
+ * @param {string} key conversationKey()
+ * @returns {Record<string, string>}
+ */
+export function sessionHeader(key) {
+  return key ? { 'x-session-id': key } : {};
+}
+
+/**
  * Which turn of the conversation this call is part of. 1-based.
  *
  * Counts user messages that are NOT tool results — see the header for why the
