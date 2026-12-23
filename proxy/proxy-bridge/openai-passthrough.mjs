@@ -30,7 +30,7 @@ import {
   forwardWithRetry, upstreamUrl, copyResponseHeaders, pipeAndTap, answeringProvider, readRequestBody, parseRequestJson,
 } from './anthropic-forward.mjs';
 import { createOpenAIUsageTap, tapCapturesRawBodies, ttftOf } from './measurement.mjs';
-import { responsesToChatBody } from './shim-tools.mjs';
+import { responsesAsChat } from './responses-chat.mjs';
 import {
   normalizeOffloadConfig, offloadRowFields, fitImagesToSize, COPILOT_MAX_REQUEST_BYTES,
   OFFLOAD_DECIDED_HEADER, offloadDecidedValue,
@@ -124,11 +124,11 @@ export async function handleOpenAIPassthrough(req, res, {
   // A rewritten body is plain JSON, whatever encoding the original came in.
   if (body !== raw) for (const k of Object.keys(fwdHeaders)) if (k.toLowerCase() === 'content-encoding') delete fwdHeaders[k];
   // The context capture reads the chat shape; a Responses request is converted.
-  const chatBody = reqJson ? (wire === 'responses' ? responsesToChatBody(reqJson) : reqJson) : null;
+  const chatBody = reqJson ? (wire === 'responses' ? responsesAsChat(reqJson) : reqJson) : null;
   const captureRaw = tapCapturesRawBodies(taskId);
   const proc = `token-adapter-${agent}`;
-  // From the request as sent: a Responses request's non-function tools
-  // (web_search, …) are dropped by the chat conversion but still make it a loop call.
+  // From the request as sent: a Responses request's hosted tools (web_search, …)
+  // are dropped by the chat conversion but still make it a loop call.
   const callKind = reqJson ? (Array.isArray(reqJson.tools) && reqJson.tools.length ? 'main' : 'side') : '';
 
   if (chatBody && taskId) measurement.captureOpenAIBreakdown({ oaBody: chatBody, agent, taskId });
@@ -150,9 +150,10 @@ export async function handleOpenAIPassthrough(req, res, {
     const decision = await offload.offloader.decide({ agent, wire, body: reqJson, taskId });
     let outcome = null;
     if (decision.offload) {
-      const tap = createOpenAIUsageTap({ wire, captureRaw });
+      // The target answers in chat/completions whichever wire the agent speaks.
+      const tap = createOpenAIUsageTap({ wire: 'chat', captureRaw });
       outcome = await offload.offloader.serve({
-        res, body: reqJson, decision, onChunk: (v) => tap.sseChunk(v), onBody: (b) => tap.jsonBody(b),
+        res, wire, body: reqJson, decision, onChunk: (v) => tap.sseChunk(v), onBody: (b) => tap.jsonBody(b),
       });
       if (outcome.served) {
         if (chatBody) {

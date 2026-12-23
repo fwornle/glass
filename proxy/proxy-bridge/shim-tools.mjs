@@ -20,8 +20,10 @@ export function shimToolFields(oaBody) {
 
 /** Convert an OpenAI Responses request to the shared chat-completions envelope. */
 export function responsesToChatBody(body) {
-  const input = Array.isArray(body?.input) ? body.input : [];
+  const input = Array.isArray(body?.input) ? body.input
+    : typeof body?.input === 'string' ? [{ role: 'user', content: body.input }] : [];
   const messages = [];
+  if (typeof body?.instructions === 'string' && body.instructions) messages.push({ role: 'system', content: body.instructions });
   const contentToChat = (content) => {
     if (!Array.isArray(content)) return content ?? '';
     return content.map(part => {
@@ -29,7 +31,7 @@ export function responsesToChatBody(body) {
         return { type: 'text', text: part.text || '' };
       }
       if (part?.type === 'input_image') {
-        return { type: 'image_url', image_url: part.image_url || part.image || '' };
+        return { type: 'image_url', image_url: { url: part.image_url || part.image || '' } };
       }
       return part;
     });
@@ -40,16 +42,16 @@ export function responsesToChatBody(body) {
       const role = item.role === 'developer' ? 'system' : item.role;
       messages.push({ role, content: contentToChat(item.content) });
     } else if (item.type === 'function_call_output') {
-      messages.push({ role: 'tool', tool_call_id: item.call_id || '', content: item.output ?? '' });
+      messages.push({ role: 'tool', tool_call_id: item.call_id || '', content: contentToChat(item.output) });
     } else if (item.type === 'function_call') {
-      messages.push({
-        role: 'assistant',
-        content: '',
-        tool_calls: [{
-          id: item.call_id || item.id || '',
-          type: 'function',
-          function: { name: item.name || '', arguments: item.arguments || '{}' },
-        }],
+      // Responses lists a reply's text and each of its calls as items of their own;
+      // chat has them in one assistant message, and its tool results after it.
+      let reply = messages.at(-1);
+      if (reply?.role !== 'assistant') messages.push(reply = { role: 'assistant', content: '' });
+      (reply.tool_calls ||= []).push({
+        id: item.call_id || item.id || '',
+        type: 'function',
+        function: { name: item.name || '', arguments: item.arguments || '{}' },
       });
     }
   }

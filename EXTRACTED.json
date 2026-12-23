@@ -3,15 +3,15 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "fa8e11dd07adb19475a3fc66d5f932488a1c6530",
+      "sha": "36a337464420024df7c257b168ab3a8fd9f6c352",
       "dirty": false
     },
     "proxy": {
-      "sha": "6778346cffcb74a837ed651b37814e67eb12ff4b",
+      "sha": "9365dbf3b1bf9835b9ff67ae7dece74e94622091",
       "dirty": false
     }
   },
-  "manifest": "94ac8b03b41b9950b0bc222f11b8f0ecbef5a0961e885944994bbf1720627c65",
+  "manifest": "a5592281e9b5cab7d45f50ecba7cc49bd16ea291e0ceb7203039581a4c3fb763",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "8d2f61e1de79f0548bbbd23bb4f550e184d6ab4798fa7f452e77f947b48afae9",
@@ -39,7 +39,7 @@
     "docs/_tiers/index.deep.md": "9111460f55b5dda632e83387b958ef0e4175cb940547c7f492acceb12422927f",
     "docs/_tiers/job-classes.deep.md": "2fd9129a375fc468984b2c11a7341ca26db8e1530259efba10a0531892479722",
     "docs/_tiers/models.deep.md": "2016d173f5e701a348543123b4ecdb7d8408abae270e56a599095de5fb00bf57",
-    "docs/_tiers/offload.deep.md": "9b864b456735abe7b8471f409e0e5b1ff9dcb9ca0e62d36d10c78252d63fbed8",
+    "docs/_tiers/offload.deep.md": "e747a47cf33589ca1b27a2c6a221c96f45657a0d561b6913b2caa58b9e778cef",
     "docs/_tiers/privacy.deep.md": "194088a7f44713aeec9f496f54f013234a1361fac41e411f7a2c2cefb1f3e18d",
     "docs/_tiers/reference.deep.md": "57db3174f24ab50665b3c330d92a0ca37941468c55171f312453c427493858f3",
     "docs/_tiers/status-line.deep.md": "8357f57b7a83fc14cf54030d4b119f10ad2665e0c06a2cf37baf7aa2304bd694",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "bba60e03abd3e8170b8373849144a8d23feaa9e7f22116074a7a28de771465d4",
+    "package.json": "9d764b7346fe3d96b7be63eba59b11ffe185bf72cca040bf5e33184b087166cb",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,14 +243,15 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "d412b1a5588452f9438acf4140eeee08ff0ee8af063039c0f2e4a0eb41cb4809",
-    "proxy/proxy-bridge/offload.mjs": "6152a4273c963d6b7f361479bf2e439a9b66ee559a1e25ebcf0b1c9c39f6068d",
-    "proxy/proxy-bridge/openai-passthrough.mjs": "dfe5ea235f4ff3d032acbb960184a7e99103bd02090b0f172a1d8ae0f7fda265",
+    "proxy/proxy-bridge/offload.mjs": "4cbc5d52271f525d075b9f7487da150b8ffb752d5b3e6d771b6e553d3712512f",
+    "proxy/proxy-bridge/openai-passthrough.mjs": "12707b873a4cb574e2e8edfb04cfb6b08dad4f69d04597720c79c4ff782653e2",
     "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
     "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
-    "proxy/proxy-bridge/routing-decision.mjs": "34a61b8ab925d9f8903829880e51910d073bc948e8405c2a79c38511a162849a",
+    "proxy/proxy-bridge/responses-chat.mjs": "a7337b1cc613a57d8e74362499dabf6c85ff9874f9a9df6a83013b8e101c0bad",
+    "proxy/proxy-bridge/routing-decision.mjs": "fb53c778e926412a7bcf1edf1c2d9b06f102fd0c8d976f83363c12e7b0485a3c",
     "proxy/proxy-bridge/routing-trail.mjs": "be565832054a9b5546a0065adc25395117de1d04d4b3ae0d07c914c3bd8c7572",
-    "proxy/proxy-bridge/shim-tools.mjs": "28ca685e132e4d4f0accab4ec8c1ee8568d426975fffca75c2b19268475c4b9b",
+    "proxy/proxy-bridge/shim-tools.mjs": "4fcf34743abfb7ec863b619042f437e60fae4c4e397811f75366402e8cd895fa",
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "9cdc1ce419f4bfc995cbf21d55b6376d957b2ea507fd544356a5d536666ca1da",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
@@ -295,17 +296,21 @@
     "ui/index.html": "4ae920a760f785f6528f6720eaf9b5fb484cb689af5ad99f9131ab247c75bdb2"
   },
   "release": {
-    "version": "0.1.152",
+    "version": "0.1.153",
     "since": {
-      "version": "0.1.151",
-      "coding": "bc159621727eee2afc7cbd7816596c2a6521ed27",
+      "version": "0.1.152",
+      "coding": "fa8e11dd07adb19475a3fc66d5f932488a1c6530",
       "proxy": "6778346cffcb74a837ed651b37814e67eb12ff4b"
     },
-    "summary": "routing filters show agent sessions only, with readable names",
+    "summary": "Copilot's Responses API calls can be offloaded",
     "changes": [
       {
-        "title": "fix(dashboard): routing chips are agent sessions only, and rows no longer repeat",
-        "ref": "fwornle/coding#155"
+        "title": "feat(glass): Copilot's Responses API calls can be offloaded",
+        "ref": "fwornle/coding#157"
+      },
+      {
+        "title": "feat(offload): Responses API calls are offloaded too",
+        "ref": "proxy#142"
       }
     ]
   }
