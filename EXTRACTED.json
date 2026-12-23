@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "08d6d7d8142b3dc45770d3d34bf1de8b18e5c482",
+      "sha": "f00df5e11e18895e51dc75428d248415986c2edc",
       "dirty": false
     },
     "proxy": {
@@ -190,13 +190,13 @@
     "lib/lsl/adapters/index.mjs": "8940b095716640e667014326210b6dcae6789659da54179a4f3b715f16cc2978",
     "lib/lsl/opencode-dbs.cjs": "3ec5728dcb473a0317aec1402e86ba2402f26c8154a71dc35de6a2405f44a317",
     "lib/lsl/token/claude-token-rows.mjs": "8c3af7aa3ffa84edabe2e673d8f35c344361fd8129004a1d1e8a395b2c7ae477",
-    "lib/lsl/token/copilot-token-rows.mjs": "12b7bbdd076450119d76857b5dca59f10988a7085ff19ad7f3c9916280f3ba84",
+    "lib/lsl/token/copilot-token-rows.mjs": "2306bd24913f0e7901acc943d6a2270a3d9dbbcafd260a785da4f09466f9bb59",
     "lib/lsl/token/opencode-token-rows.mjs": "34dc7f54350c95bc9478646684cb68058e3d56ab162ca85028a3083baf935994",
     "lib/lsl/token/project-of.mjs": "0ff51fa9e962719ccf8a4638c53d650d8f24c37484a98319029744469901738b",
     "lib/lsl/token/reconcile.mjs": "7fb707a4d19a04ac8c89007658c6add0a18753dc63bc24a2e8816c169885f508",
     "lib/lsl/token/stop-adapter-registry.mjs": "c74e7d864b7a25aa73d3fa59bebc160cdec7d09bfa8787db3ba5f6a3b44aaf3f",
     "lib/lsl/token/task-id.mjs": "977782f67e45c0389d35d6bfa63ce305ae38e06c23c7f243202ab81dd40825d9",
-    "lib/lsl/token/token-db.mjs": "d974ba6e9931d15980dd4f433bff95496d648b1ba5fd16154f09e1198977d846",
+    "lib/lsl/token/token-db.mjs": "38f08e237cf170a85ecc41c7dfb85505b5ca95fad6f3fc96e1d5526f1a7047df",
     "lib/lsl/token/vscode-token-rows.mjs": "1f8f13ef33a6931f29526728a613e7dcb8b748ea4114837e51281e9f401aeea2",
     "lib/measurement/context-turns-retention.mjs": "953f064ff4863fc53ceb11e5358fc52559975f6c1bd2f6f92c8128eb352a1289",
     "lib/measurement/foreground-sessions.mjs": "5634d98434111990ef473d88eed29b604e4ed178bea321875404d9586441c43c",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "04e8d8ae005db875f4ee3ed0e591d16ed530dcb5c97887673320ba441bb72916",
+    "package.json": "122f74a3d8988a6a31e4a6d3336abe16aaff024350bc613391a05f263e9e8a92",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -296,21 +296,17 @@
     "ui/index.html": "0cf2d4e29c63ad6961ebe5417af7e85b20e940604244cf6a1b56f3ab8a02b5fb"
   },
   "release": {
-    "version": "0.1.158",
+    "version": "0.1.159",
     "since": {
-      "version": "0.1.157",
-      "coding": "8de6186ac54567e96320ded3f069f3b8d59ef5ca",
-      "proxy": "4fbf9b80e3520a4ab6fde0f9a1819788c0b98481"
+      "version": "0.1.158",
+      "coding": "08d6d7d8142b3dc45770d3d34bf1de8b18e5c482",
+      "proxy": "747b3a630e7402e49621f2f4a82a65284846dbe5"
     },
-    "summary": "a Copilot session run partly outside glass is counted exactly",
+    "summary": "a resumed Copilot session is counted in full with --no-intercept",
     "changes": [
       {
-        "title": "fix(glass): count a Copilot session run partly outside glass exactly",
-        "ref": "fwornle/coding#169"
-      },
-      {
-        "title": "fix(offload): a hidden cache hit does not teach the target's prefill speed",
-        "ref": "proxy#146"
+        "title": "fix(tokens): store every closing of a resumed Copilot session",
+        "ref": "fwornle/coding#171"
       }
     ]
   }
