@@ -31,7 +31,10 @@ import {
 } from './anthropic-forward.mjs';
 import { createOpenAIUsageTap, tapCapturesRawBodies, ttftOf } from './measurement.mjs';
 import { responsesToChatBody } from './shim-tools.mjs';
-import { normalizeOffloadConfig, offloadRowFields, fitImagesToSize, COPILOT_MAX_REQUEST_BYTES } from './offload.mjs';
+import {
+  normalizeOffloadConfig, offloadRowFields, fitImagesToSize, COPILOT_MAX_REQUEST_BYTES,
+  OFFLOAD_DECIDED_HEADER, offloadDecidedValue,
+} from './offload.mjs';
 import { stampTrail } from './routing-trail.mjs';
 import { errorDetail } from './log-format.mjs';
 
@@ -62,6 +65,14 @@ export function withUsageRequested(wire, rawBody, reqJson) {
   if (wire !== 'chat' || !reqJson || reqJson.stream !== true) return rawBody;
   if (reqJson.stream_options && reqJson.stream_options.include_usage === true) return rawBody;
   return JSON.stringify({ ...reqJson, stream_options: { ...(reqJson.stream_options || {}), include_usage: true } });
+}
+
+/** Whether `base` (scheme://host[:port]) is this machine: another router, not a provider. */
+export function isLoopbackBase(base) {
+  try {
+    const h = new URL(String(base)).hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    return h === 'localhost' || h === '::1' || /^127\./.test(h);
+  } catch { return false; }
 }
 
 /**
@@ -156,6 +167,13 @@ export async function handleOpenAIPassthrough(req, res, {
       logErr(`offload to ${cfg.target.name} failed after ${outcome.ms} ms, forwarding: ${outcome.error}`);
     }
     routing = offloadRowFields({ agent, cfg, decision, outcome, fromProvider: provider });
+    // Forwarding to another router on this machine (coding's proxy is pi's
+    // provider where both are installed): say the offload was decided, so it does
+    // not ask the same target again. Never on the wire to a provider.
+    const decided = isLoopbackBase(upstreamBase)
+      ? offloadDecidedValue(outcome && !outcome.served ? { ...decision, offload: false, fallbackReason: outcome.fallbackReason || decision.fallbackReason || 'error' } : decision)
+      : '';
+    if (decided) fwdHeaders[OFFLOAD_DECIDED_HEADER] = decided;
   }
 
   // A routed call that nothing answered still gets its row (zero tokens), so the routing

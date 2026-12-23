@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "83ad27639b3afbdcd9d97712cc0c5d6312a1f082",
+      "sha": "bc159621727eee2afc7cbd7816596c2a6521ed27",
       "dirty": false
     },
     "proxy": {
-      "sha": "25234d7446ec257bb6fac46f16cbcb1df0c9f496",
+      "sha": "6778346cffcb74a837ed651b37814e67eb12ff4b",
       "dirty": false
     }
   },
@@ -22,9 +22,9 @@
     "CLAUDE.md": "1e4970ef43a5f4aac4346db4620dbc7d3571eaf167dbdee5826472a4092dfe0f",
     "LICENSE": "a3f1da6c00419f6121a588d4926b402d63a8b8ad1117c42fdc65648cdbb7881f",
     "README.md": "f7c44ae2fdc67fd176ea5ba4a0977b589c4833bda860e04c807fab717930bc01",
-    "align-ui/assets/index-6SNlg1WR.js": "af64af9b1e5785c2b5f65af84f3be8bca7ffbeb3e37998c384ce2e1b32bfd5c2",
+    "align-ui/assets/index-BuIRY-Gb.js": "064aee97ce6046a201129109c9f50dbe3c106aa099575543084f021f9eee8a0f",
     "align-ui/assets/index-CwIe-GRp.css": "98dbc419b1b182d18e12d3b8d37c41d0a2c7654759f95441c373cb561ae53c3c",
-    "align-ui/index.html": "e0021a7ebe8924d896513198de452b543ead48e1ae7433ac68be90437fa61017",
+    "align-ui/index.html": "4405c12fd5134d00cccea3ffa1ea62637782f4a704a9b9d4c33cbfbef01a1c31",
     "bin/glass-exec": "1d2eadcf26ebf54fcc0f00635704c04acddc7223d34860f51a9f1069bcf1fd9c",
     "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
@@ -223,7 +223,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "3d36a5e86a1384fd5dbe61360ef680647598fb02c305ccfe8418c0cceb77f892",
+    "package.json": "24a524ffe220b02f4f2233e5d964b81906b5fb6dd5b0804871e971d07fd08fb0",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -243,10 +243,10 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "d412b1a5588452f9438acf4140eeee08ff0ee8af063039c0f2e4a0eb41cb4809",
-    "proxy/proxy-bridge/offload.mjs": "cb30d03ef210601833839751e39a10837f5ee1790c9ff8d09ec142784803a5b9",
-    "proxy/proxy-bridge/openai-passthrough.mjs": "3f7e4cb38198d5f2f85588b9e9c37f08b062e469a8eaec5be9c8c871197e11fe",
+    "proxy/proxy-bridge/offload.mjs": "6152a4273c963d6b7f361479bf2e439a9b66ee559a1e25ebcf0b1c9c39f6068d",
+    "proxy/proxy-bridge/openai-passthrough.mjs": "dfe5ea235f4ff3d032acbb960184a7e99103bd02090b0f172a1d8ae0f7fda265",
     "proxy/proxy-bridge/prefill-estimate.mjs": "91d67c401b2a1beb085359a811c9a93cfc08a5ace1cb92eacb61faf6d9e1b0c2",
-    "proxy/proxy-bridge/prompt-classifier.mjs": "4fe4e2644f6a5bf346fd02b19c38d7749f6ebd8e60edeafa097bac0b989a8839",
+    "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/routing-decision.mjs": "34a61b8ab925d9f8903829880e51910d073bc948e8405c2a79c38511a162849a",
     "proxy/proxy-bridge/routing-trail.mjs": "be565832054a9b5546a0065adc25395117de1d04d4b3ae0d07c914c3bd8c7572",
@@ -295,21 +295,21 @@
     "ui/index.html": "2cb86c66f9c1ddeb2c41971d2d02db69de0bd8e27575b5ff74c36f62562973d4"
   },
   "release": {
-    "version": "0.1.150",
+    "version": "0.1.151",
     "since": {
-      "version": "0.1.149",
-      "coding": "116a9241cf4f7c3b566834083ea7807e676d8a05",
-      "proxy": "a4f5cf52cfc406a1093f7fa7831161d00b5c9549"
+      "version": "0.1.150",
+      "coding": "83ad27639b3afbdcd9d97712cc0c5d6312a1f082",
+      "proxy": "25234d7446ec257bb6fac46f16cbcb1df0c9f496"
     },
-    "summary": "sessions shown together never share a tint",
+    "summary": "one offload decision per call; a long session is not \"small\"",
     "changes": [
       {
-        "title": "feat(viewer): read the relation vocabulary",
-        "ref": "coding@4752060f0"
+        "title": "feat(viewer): hide SUPERSEDED_BY by default; redraw only when the visible graph changed",
+        "ref": "coding@74c716b4c"
       },
       {
-        "title": "fix(dashboard): sessions shown together never share a tint (#150)",
-        "ref": "coding@8bbeb8e97"
+        "title": "fix(routing): one offload decision per call; a long session is not \"small\"",
+        "ref": "proxy#140"
       }
     ]
   }

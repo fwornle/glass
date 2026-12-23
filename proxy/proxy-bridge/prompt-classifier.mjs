@@ -64,6 +64,16 @@ export const CLASSIFIER_RUBRIC = [
   'high   = multi-file refactor, architecture, debugging across systems, or subtle correctness.',
 ].join('\n');
 
+/**
+ * The whole prompt's size (estimated tokens: system, tools, every earlier turn)
+ * above which a turn is not classified. The rubric reads only the last user
+ * message, so a short "go on" deep in a long session looked trivial: a 98K-token
+ * pi turn was lowered to `small` and answered by the small model (2026-12-22).
+ * An agent's fresh first turn with all its tools is 20-28K, so this still lets
+ * the classifier see the turns it exists for.
+ */
+export const CLASSIFIER_MAX_INPUT_TOKENS = 40_000;
+
 /** Ordered cheapest-first. Index comparison is what makes "downgrade" meaningful. */
 export const BAND_ORDER = ['small', 'medium', 'high'];
 
@@ -75,6 +85,7 @@ export const SKIP = Object.freeze({
   ALREADY_LOWEST: 'declared band is already the lowest',
   MID_LOOP: 'turn is inside a tool loop',
   TOO_LARGE: 'request body is larger than the eligibility threshold',
+  TOO_LONG: 'conversation is too long to call trivial',
   NO_USER_TEXT: 'no user message to classify',
   VETOED: 'cheap pre-filter says this is not trivial',
 });
@@ -112,9 +123,14 @@ export const SKIP = Object.freeze({
  * @param {string} input.declaredBand the band that would apply without us
  * @param {Array}  input.messages     the request's messages, either wire
  * @param {number} input.maxBytes     eligibility ceiling on total message bytes
+ * @param {number} [input.inputTokens]    the whole prompt's estimated tokens (unknown passes)
+ * @param {number} [input.maxInputTokens] ceiling on it (CLASSIFIER_MAX_INPUT_TOKENS)
  * @returns {{eligible: boolean, reason: string}}
  */
-export function classifierEligibility({ bandSource, declaredBand, messages, maxBytes = 20000, routeClass = '' }) {
+export function classifierEligibility({
+  bandSource, declaredBand, messages, maxBytes = 20000, routeClass = '',
+  inputTokens, maxInputTokens = CLASSIFIER_MAX_INPUT_TOKENS,
+}) {
   const no = (reason) => ({ eligible: false, reason });
 
   // A background service that hands its band over (bg-okm-*: OKM's own
@@ -145,6 +161,10 @@ export function classifierEligibility({ bandSource, declaredBand, messages, maxB
     if (m?.role === 'user') bytes += byteLength(m.content);
   }
   if (bytes > maxBytes) return no(SKIP.TOO_LARGE);
+
+  // The user bytes above say nothing about the conversation the turn continues:
+  // the answer is written with all of it in context.
+  if (Number.isFinite(inputTokens) && inputTokens > maxInputTokens) return no(SKIP.TOO_LONG);
 
   return { eligible: true, reason: '' };
 }
@@ -244,12 +264,14 @@ export async function classifyRequest({
   allowedBands = ['small'],
   verdictFn = null,
   routeClass = '',
+  inputTokens,
+  maxInputTokens = CLASSIFIER_MAX_INPUT_TOKENS,
 }) {
   const unchanged = (detail) => ({ band: declaredBand, changed: false, source: '', detail });
 
   if (!enabled) return unchanged(SKIP.DISABLED);
 
-  const gate = classifierEligibility({ bandSource, declaredBand, messages, maxBytes, routeClass });
+  const gate = classifierEligibility({ bandSource, declaredBand, messages, maxBytes, routeClass, inputTokens, maxInputTokens });
   if (!gate.eligible) return unchanged(gate.reason);
 
   const text = lastUserText(messages);
