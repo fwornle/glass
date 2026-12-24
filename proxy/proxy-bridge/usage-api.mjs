@@ -5,7 +5,7 @@
 // glass's daemon; neither routes nor forwards anything.
 
 import { getSummary, getRecent, getCost, getAccounts, accountOf } from '../dist/token-usage.js';
-import { decisionOf, sessionLabelOf, summarizeDecisions, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
+import { decisionOf, sessionLabelOf, summarizeDecisions, trialDecision, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
 
 const json = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -37,7 +37,7 @@ const scopeOf = (url) => {
  *   nothing time-critical can leave it out.
  * @returns {(req, res) => boolean} serves a read and returns true, or returns false
  */
-export function createUsageApi({ tokenDb, measurement, accounts, summarize, policy }) {
+export function createUsageApi({ tokenDb, measurement, accounts, summarize, policy, abTrials }) {
   const savedExcluded = () => {
     try { return (accounts?.excluded() ?? []).map(accountOf).filter(Boolean); } catch { return []; }
   };
@@ -48,6 +48,9 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
   const excludeOf = (url) => (url.searchParams.has('exclude')
     ? url.searchParams.get('exclude').split(',').map((a) => accountOf(a)).filter(Boolean)
     : savedExcluded());
+
+  // The calls of A/B trials, by task id (glass); none where nothing runs trials.
+  const trialsNow = () => { try { return abTrials?.() ?? null; } catch { return null; } };
 
   return function handleUsageRead(req, res) {
     // The account selection: GET lists every account with rows (unfiltered, so a
@@ -149,6 +152,7 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         // task_id names the session (sessionLabelOf); conversation_key / call_kind
         // are read alongside it. Older tables may not have these columns.
         const cols = new Set(handle.db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
+        const trials = trialsNow();
         const all = handle.db.prepare(`
           SELECT id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
                  offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms,
@@ -156,7 +160,7 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
                  ${cols.has('conversation_key') ? 'conversation_key' : "'' AS conversation_key"},
                  ${cols.has('call_kind') ? 'call_kind' : "'' AS call_kind"}
           FROM token_usage WHERE timestamp >= ? ORDER BY timestamp DESC
-        `).all(since).map((r) => ({ ...r, decision: decisionOf(r) }));
+        `).all(since).map((r) => ({ ...r, decision: trialDecision(decisionOf(r), trials?.get(r.task_id)) }));
         const groupOf = (r) => (r.decision.foreground ? (r.agent || String(r.route_key || '').split('/')[1] || 'unknown') : 'background');
         const picked = all.filter((r) => (kind === 'fg' ? r.decision.foreground : kind === 'bg' ? !r.decision.foreground : true)
           && (!agent || groupOf(r) === agent)
@@ -203,8 +207,9 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         if (processFilter) recent.data = recent.data.filter((r) => r.process === processFilter).slice(0, limit);
         // The demotion verdict on every row, so a call list can show it without
         // reading the trail itself (routing-decision.mjs).
+        const trials = trialsNow();
         for (const r of recent.data) {
-          const d = decisionOf(r);
+          const d = trialDecision(decisionOf(r), trials?.get(r.task_id));
           r.verdict = d.verdict;
           r.verdict_reason = d.reasonText;
         }
