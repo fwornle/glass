@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "533f02a98db2a27a7e0ce91a6b2cbdf4f820a33c",
+      "sha": "586890b660129603d2d1e7936288b234bbdb5b53",
       "dirty": false
     },
     "proxy": {
-      "sha": "184b7f455453941f172752116a2d9770e431e0c1",
+      "sha": "4e9bbac52446ac2cd38a3604cf9a2f85f2f26339",
       "dirty": false
     }
   },
@@ -51,7 +51,7 @@
     "docs/assets/overview.css": "b46ee1bc44946d483aee1bfe81825194a42b343c9020d63f6737d287b098838c",
     "docs/assets/overview.js": "98ecba4bbdbef7fbc9548c2dafc06976403f3318bbff9360d7f618e6bf04cbb1",
     "docs/assets/tabbed-toc.js": "8d0eccdf5887f9718766cadd2f89888ddcf925e1dc447ceaeb3dc308ac43da37",
-    "docs/cluster.md": "1a7ebdb67fc6699eec35cffc5e20b4d000c64f70a96b35fe70e1a205b06f0fd4",
+    "docs/cluster.md": "fc3a045233c6a55536b4021dc591433c5b67259edc9e1b9323765b328e8014f8",
     "docs/comparing-runs.md": "3f586bf78ce5b196a0d27be3d89a9731011c8cba294533f12009dde34923eed2",
     "docs/connectivity.md": "dde4582527b080f657f6b9c725b9b73d2a7c27ba67798edae9cab222c6b95164",
     "docs/context-window.md": "9e50526bb32ac5113ff91838fa3b920a448378e0aa3584612d88c837d1939ed3",
@@ -149,12 +149,12 @@
     "lib/cost/copilot-pricing.mjs": "9459a0a9609ef0dc001386d7126c7b48e1084efaa5da1c149b98ffacd5d88d97",
     "lib/experiments/timeline-read.mjs": "5b4737732cd1323aa2c478f03cdabf4e20547af7cef8eb85484a6a05ba91eddd",
     "lib/features/vendor/js-yaml.cjs": "c738b0020702aa631abd8de23a902a3079d99d3060e44166955cb51f570881c4",
-    "lib/glass/ab-cli.mjs": "22528847f1b10fac8fa081a77208fcde17912cc02bc81f36eda66c1e5fa392d2",
+    "lib/glass/ab-cli.mjs": "1e874e0b2c6b54421be10e5eab97c7261456728badf30da8791698a2934e0873",
     "lib/glass/ab-confine.mjs": "3020a611d15590dffc76d266343e051b7a7e899320ab128c48092302b75dd2c3",
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
-    "lib/glass/ab.mjs": "f8ea84815a4fd04c093e57e8bb60e99babd7f458511bcb20217d2bf38fbd4267",
+    "lib/glass/ab.mjs": "f759391cb4385906b46218b1fbc2d26679d4196a68bf896d3e23009900387038",
     "lib/glass/cli.mjs": "91ae945d23c7244d1f7882997097e7b2b0c33fe3fed155fbeeaf3dc1f034ae3c",
-    "lib/glass/client.mjs": "c1f8c7284b0be40709b3e441090a0eb3c526097d0e832f867df879a8856ca2c2",
+    "lib/glass/client.mjs": "c3e8c3b8b9ed4f486414144f51a38bb03afba3ed437e1b09ee4cb0f9075aeacb",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "88dccf89f7f1993583cf9b44a2bc524666c48a06c33be566f8775fa6016830f7",
     "lib/glass/combined.mjs": "8750e512f6715143dafd50b92caf61e91230c71b984a44f836629c57d7cee0d7",
@@ -224,7 +224,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "2766cd99056e27e065c61496d48f461eadb7a39bf63b36acef4bf9d351343a93",
+    "package.json": "8240af18fca346a0aaa0a2226489c589402d4604eb81f33dbbcbc2a313c9b40c",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -250,26 +250,27 @@
     "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/responses-chat.mjs": "a7337b1cc613a57d8e74362499dabf6c85ff9874f9a9df6a83013b8e101c0bad",
-    "proxy/proxy-bridge/routing-decision.mjs": "8767d38c5f16bcf2d9ceeb406dce7a190abf15937ec19739acac61310b3624ba",
+    "proxy/proxy-bridge/routing-decision.mjs": "f9c9bd9f0adb729edf994138b95ba9fbab66ad4c46b216341cbf3cd4f1eb498f",
     "proxy/proxy-bridge/routing-trail.mjs": "be565832054a9b5546a0065adc25395117de1d04d4b3ae0d07c914c3bd8c7572",
     "proxy/proxy-bridge/shim-tools.mjs": "4fcf34743abfb7ec863b619042f437e60fae4c4e397811f75366402e8cd895fa",
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "52182cab9cbbc0ca59d4f651e28e60519e68e04942965fc5869f3ed045a275c9",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
-    "proxy/proxy-bridge/usage-api.mjs": "8569aeae27008ef460582becc057ff084862195bc615ce1acd67f31582709c51",
+    "proxy/proxy-bridge/usage-api.mjs": "1da6d8d096a7aa22a4a5902dcb4fb17cdf6dd0507e925033122dd9020fb3a343",
     "proxy/proxy-bridge/usage-summary-runner.mjs": "7627bc1f33c0c89ffb1e1347da5353c6da323a1982a9b43e524bd014ef6d42d1",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
     "tests/ab-leak.test.mjs": "2de6e9d071ae1ec2b10b6b2a668ae1e64d54595a784fed0d3479dbfa8b5f7e58",
-    "tests/ab.test.mjs": "78ecb5e2a67cc6aa8219f84e59b9a731b172cd27cada42d8d013044bd9ecf3e5",
+    "tests/ab.test.mjs": "d907b0b8b9095b71e5133e66f22d2359a5f8349865e6312949c134d1650ed80e",
     "tests/agent-mouse.test.mjs": "8505ea6d59f77bbfcfdd0b9e3ee53ced191129e668a77678960dd17a0021fa8b",
     "tests/cli-help.test.mjs": "248f7e10f32eacbea9a392e1e85caee16d31164b9e29394840b0f8c81ab69915",
+    "tests/client-connection.test.mjs": "84f78b8897fc3581a72346976c750bbe5eac54d530ab39d66ad732385c83821c",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
     "tests/combined.test.mjs": "a0eb7e88654efeccf4e49dd28157813be23f94e83bbd1468289f3bd4da7be71c",
     "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
-    "tests/daemon.test.mjs": "2bd887da9352d096744f0e4d6d7eb0eb6faadc613f20f5086b7e6f58ee3bd060",
+    "tests/daemon.test.mjs": "2f9a1716c4c98dd490f9b8dd273ebaae3f06d928f298032244a68b08d5618349",
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
     "tests/install-check.mjs": "47a7027261e69fd4544b57d554650c617b55b8a25e7b147e414a0163faa99630",
     "tests/job-classes.test.mjs": "cd64fce50101549ee52b43353a3ebfe7101335ccdad19f44bfe6bd1bd07a348d",
@@ -284,38 +285,42 @@
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-CfGweOcW.js": "fef4b057bcc07bb6d2d7faef51fef75a92a2dadfc8ef2848b8adbf29a78fa59f",
-    "ui/assets/JobClassesTab-BTf9WcBr.js": "0a22e1bfa6d546e79706716d0c2392e91c6d683cc25163960cf34ff9dc0568e2",
-    "ui/assets/TrialsTab-DYezX53V.js": "b021d55a7d580a57d459d0ac0d8f8a92c4cc53fd42669404866d33759c16766f",
-    "ui/assets/index-BY4S6MQP.js": "060ec956562b299f6f7f8266cc9374e46ecd1d0a8046cfcedee4ac93439f8535",
-    "ui/assets/index-BvoqzJkd.css": "7419cb45b83c08b82c259c3353d53f2dc7d703aa8f259faaa21c3506bfb50682",
+    "ui/assets/CostTab-BAN9zIWH.js": "13d77e1a7d2daa08bf2c406654e254d7b354074ab2abc9e9a3e6019fd85b1669",
+    "ui/assets/JobClassesTab-D61-bMHm.js": "0dba0fa59e9806db4a6a0b8c0e423fca4ed76c4e3773aedf3c28b59ad36ca744",
+    "ui/assets/TrialsTab-_DvpyhnT.js": "c80f75cc58e0bb0decadd27335ac25e0a0905e0e5e9939752d1a09f193fbc9df",
+    "ui/assets/index-B0BZurDR.js": "91feefbb2b55dc371583c53a631da6361664ef64ecdda2619b1329b54ed71701",
+    "ui/assets/index-ZkWCvdxZ.css": "bdee33c59a2393dd5b489a55de2cb02febe578c1a09d309233cc330e3ed17dc2",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "e51365ee10abb3b8d2b67abde23aee1db4a1b9c8923b150b1670f9d87a18de9a"
+    "ui/index.html": "1f9e4eb4a908bfb29003576cac3da92e5b1e0de03e3c85ca3165047f453af929"
   },
   "release": {
-    "version": "0.1.162",
+    "version": "0.1.163",
     "since": {
-      "version": "0.1.161",
-      "coding": "cc40bbb28a9fbf5e13dff085c1cf9c92787e89b5",
-      "proxy": "747b3a630e7402e49621f2f4a82a65284846dbe5"
+      "version": "0.1.162",
+      "coding": "9f94541f118dba5965115e08f06e29990235db37",
+      "proxy": "184b7f455453941f172752116a2d9770e431e0c1"
     },
-    "summary": "A/B trials bypass offload and show in blue; a lost mouse mode repairs itself",
+    "summary": "A/B trials survive a slow repository copy, and Routing says which trial a call belongs to",
     "changes": [
-      {
-        "title": "feat(glass): A/B trials bypass offload and show in blue; clicks repair a lost mouse mode",
-        "ref": "fwornle/coding#177"
-      },
       {
         "title": "docs(glass): add the 2:15 explainer video page (public site)",
         "ref": "fwornle/coding#180"
       },
       {
-        "title": "feat(usage): show the calls of A/B trials as experiments",
-        "ref": "proxy#148"
+        "title": "fix(glass): A/B trials survive a slow repository copy",
+        "ref": "fwornle/coding#181"
+      },
+      {
+        "title": "feat(glass): the Routing tab says which A/B trial a call belongs to and how it ended",
+        "ref": "fwornle/coding#182"
+      },
+      {
+        "title": "feat(usage): A/B calls carry their trial and their place in it",
+        "ref": "proxy#149"
       }
     ]
   }

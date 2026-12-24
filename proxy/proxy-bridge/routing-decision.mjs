@@ -194,12 +194,14 @@ export function decisionOf(row = {}) {
  * model, so the call is an 'experiment' whoever served it. A call nothing answered stays
  * 'failed'.
  * @param {ReturnType<typeof decisionOf>} decision
+ * `trial` is handed on as given: a view shows what else its source knows (the result, the
+ * model under test).
  * @param {{ variant: string, label?: string, trial?: number }|null|undefined} trial
  */
 export function trialDecision(decision, trial) {
   if (!trial || decision.verdict === 'failed') return decision;
   const detail = [trial.variant, trial.label && `of ${trial.label}`, trial.trial && `(trial ${trial.trial})`].filter(Boolean).join(' ');
-  return { ...decision, verdict: 'experiment', reason: 'ab_trial', reasonText: `${REASONS.ab_trial} — ${detail}`, detail, requested: '', foreground: true };
+  return { ...decision, verdict: 'experiment', reason: 'ab_trial', reasonText: `${REASONS.ab_trial} — ${detail}`, detail, requested: '', foreground: true, trial };
 }
 
 /**

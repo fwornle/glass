@@ -37,6 +37,26 @@ const scopeOf = (url) => {
  *   nothing time-critical can leave it out.
  * @returns {(req, res) => boolean} serves a read and returns true, or returns false
  */
+/**
+ * What the row list says about a trial's call besides its decision: which call of its trial
+ * it is (counted over the whole trial, not the window), the time to its first token, and its
+ * tool calls and thinking tokens where the table has them.
+ * @returns {(row: object) => object|undefined}
+ */
+function trialCallsOf(db, cols, rows) {
+  const keyOf = (r) => `${r.task_id}\n${r.timestamp}\n${r.id}`;
+  const facts = new Map();
+  const col = (c) => (cols.has(c) ? c : `NULL AS ${c}`);
+  for (const task of new Set(rows.filter((r) => r.decision.trial).map((r) => r.task_id))) {
+    const calls = db.prepare(`SELECT id, timestamp, task_id, ${col('ttft_ms')}, ${col('tool_calls')}, ${col('reasoning_tokens')}
+      FROM token_usage WHERE task_id = ? ORDER BY timestamp, id`).all(task);
+    calls.forEach((c, i) => facts.set(keyOf(c), {
+      n: i + 1, of: calls.length, ttftMs: c.ttft_ms ?? null, toolCalls: c.tool_calls ?? null, reasoningTokens: c.reasoning_tokens ?? null,
+    }));
+  }
+  return (r) => (r.decision.trial ? facts.get(keyOf(r)) : undefined);
+}
+
 export function createUsageApi({ tokenDb, measurement, accounts, summarize, policy, abTrials }) {
   const savedExcluded = () => {
     try { return (accounts?.excluded() ?? []).map(accountOf).filter(Boolean); } catch { return []; }
@@ -167,6 +187,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
           && (!verdict || r.decision.verdict === verdict)
           && (!session || sessionLabelOf(r.task_id) === session || (r.task_id || '') === session)
           && !except.has(r.decision.reason));
+        const listed = picked.slice(0, limit);
+        const trialCall = trialCallsOf(handle.db, cols, listed);
         let pol = null;
         try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }
         json(res, 200, {
@@ -175,14 +197,14 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
           legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
           summary: summarizeDecisions(all),
           total: picked.length,
-          rows: picked.slice(0, limit).map((r) => ({
+          rows: listed.map((r) => ({
             id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
             process: r.process, routeKey: r.route_key,
             band: r.route_band, bandSource: r.band_source, provider: r.provider, model: r.model,
             inputTokens: r.input_tokens, outputTokens: r.output_tokens, cacheReadTokens: r.cache_read_tokens, latencyMs: r.latency_ms,
             // the raw ids of the session the call belongs to — lets a view spot a context drop (compaction) within it
             conversationKey: r.conversation_key || '', callKind: r.call_kind || '',
-            ...r.decision, trail: r.attempt_trail || '',
+            ...r.decision, trialCall: trialCall(r), trail: r.attempt_trail || '',
           })),
         });
       } catch (err) {
