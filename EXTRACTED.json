@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "9f94541f118dba5965115e08f06e29990235db37",
+      "sha": "533f02a98db2a27a7e0ce91a6b2cbdf4f820a33c",
       "dirty": false
     },
     "proxy": {
@@ -11,7 +11,7 @@
       "dirty": false
     }
   },
-  "manifest": "a5592281e9b5cab7d45f50ecba7cc49bd16ea291e0ceb7203039581a4c3fb763",
+  "manifest": "d2165c021d7956ad4f54c82a15a4a9cd38982c39ec124b16c29013beed3b1e3f",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "8d2f61e1de79f0548bbbd23bb4f550e184d6ab4798fa7f452e77f947b48afae9",
@@ -103,7 +103,7 @@
     "docs/images/ui-token-usage-recent.png": "83ed369624108d2509341a17b282e745c63fd27f1245b7b90c66f9bab34964bf",
     "docs/images/ui-trials.png": "4018fed627ae79edc2375c361925492e9cf5e1c970ebb10708cd7854e4ce12bc",
     "docs/images/ui-turn-detail.png": "c5af169d098578b5bc11e1a41c2c413ed3740d4c1a0c88a5460160aa9d649fd7",
-    "docs/index.md": "ad7afe63cf25578ecf684f8a5f4164165dfedc3fad3ccdb6bed00ff338c0afaa",
+    "docs/index.md": "b18fbb64088918906943d6ebb05b4e5c6b364ead781a3b5679952767613a8c81",
     "docs/job-classes-overview.md": "2ae32fb5f05580d5bdd765ed8db611e3048f5eb44d69581a0b3ba15b7e84cfd1",
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
     "docs/models.md": "46ddc2c1acb3174f2f5f7dc72e12bf85c5b8a1cb862aed090a010f2ce2ef2057",
@@ -128,6 +128,7 @@
     "docs/token-usage.md": "bd6841820bcb6ac782ce5dca60ab554c2f36a159c5c57fbca8828844fd50d4e5",
     "docs/troubleshooting.md": "13ec997bcc0c5bb01dfd1b867a00a93e49420730abfe8a72b359b20ab11baf04",
     "docs/tutorial-job-classes.md": "e6fbde84bd95ea5bcc14d987786a5ff5c52c6b345e0ce00866b94a9c419cf66f",
+    "docs/video.md": "3d75122335d3e9e3ba069a2a755b5c4b41c266b77c21a87eed68d069bd95633f",
     "lib/agents/agent-versions.mjs": "5f86a546c570b81d5f0d616654b513c8769385df30bff80d35458bd655fc719b",
     "lib/align/apply.mjs": "37a6d2c3cd16d57a0acd2dda60a57c6cca42772b52651fb7cd26844d48ce1a12",
     "lib/align/changesets.mjs": "4c5050bca2be1e46ebded4b0e018db1912b6aecb05ca6ad59c4038da8939efb7",
@@ -221,7 +222,7 @@
     "lib/statusline/visible-cell-width.cjs": "ff6a0f08f5deb2320d710645450c902aee209ff772189b5067232fd66a600226",
     "lib/teams/config.cjs": "2d8fd9b6e2051baafa255dee8df940eb08f4c0006df1339aaedfe5702b1e921d",
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
-    "mkdocs.yml": "ccb69cd5b74d44c588269f4f17c59c305295938a45b8fb7e29c3cb444313e825",
+    "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
     "package.json": "2766cd99056e27e065c61496d48f461eadb7a39bf63b36acef4bf9d351343a93",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
@@ -283,17 +284,17 @@
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-BGX6VlHw.js": "31a73ec6e97e7500d618ed123111830f21c06035953351f52d3d8f09aace32f3",
-    "ui/assets/JobClassesTab-DwTlg3n4.js": "03b4c824aaf20f20d9d793eb16d729c69d04fc8f94a89609b7449f4d97a8e5de",
-    "ui/assets/TrialsTab-CZBgNJWs.js": "dec0934ebb80e2b2bbd29257e29452ae5c79bd6f30a8f8c69ed29dac2e3ab286",
-    "ui/assets/index-BHlqCfWC.js": "0340564e4ba31b0b8e395e14ba801e3f112ba8aca5ed6c16b99cc49894503b13",
-    "ui/assets/index-I9iYDb7-.css": "e328ff878fbfaadfc56fd698aeaabc1cc4d94afe98eb3d50a933ee8df58ad1d1",
+    "ui/assets/CostTab-CfGweOcW.js": "fef4b057bcc07bb6d2d7faef51fef75a92a2dadfc8ef2848b8adbf29a78fa59f",
+    "ui/assets/JobClassesTab-BTf9WcBr.js": "0a22e1bfa6d546e79706716d0c2392e91c6d683cc25163960cf34ff9dc0568e2",
+    "ui/assets/TrialsTab-DYezX53V.js": "b021d55a7d580a57d459d0ac0d8f8a92c4cc53fd42669404866d33759c16766f",
+    "ui/assets/index-BY4S6MQP.js": "060ec956562b299f6f7f8266cc9374e46ecd1d0a8046cfcedee4ac93439f8535",
+    "ui/assets/index-BvoqzJkd.css": "7419cb45b83c08b82c259c3353d53f2dc7d703aa8f259faaa21c3506bfb50682",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "a67a75e68eb1b1ec68b45b9ab77136e2e14bc2eee8b376b081884534e7230abf"
+    "ui/index.html": "e51365ee10abb3b8d2b67abde23aee1db4a1b9c8923b150b1670f9d87a18de9a"
   },
   "release": {
     "version": "0.1.162",
@@ -307,6 +308,10 @@
       {
         "title": "feat(glass): A/B trials bypass offload and show in blue; clicks repair a lost mouse mode",
         "ref": "fwornle/coding#177"
+      },
+      {
+        "title": "docs(glass): add the 2:15 explainer video page (public site)",
+        "ref": "fwornle/coding#180"
       },
       {
         "title": "feat(usage): show the calls of A/B trials as experiments",
