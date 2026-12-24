@@ -18,11 +18,12 @@
 // odd row shows nothing at all.
 
 /** The verdicts, in the order a summary lists them. */
-export const VERDICTS = Object.freeze(['demoted', 'standard', 'picked', 'fallback', 'failed']);
+export const VERDICTS = Object.freeze(['demoted', 'experiment', 'standard', 'picked', 'fallback', 'failed']);
 
 /** What each verdict means, for a legend. */
 export const VERDICT_TEXT = Object.freeze({
   demoted: 'sent to the local cluster',
+  experiment: 'a trial of an A/B experiment — sent to the model under test, never demoted',
   standard: 'answered by the standard model',
   picked: 'model picked in the agent — never demoted',
   fallback: 'meant for the cluster, which could not serve it',
@@ -34,6 +35,7 @@ export const VERDICT_TEXT = Object.freeze({
  * cluster did not serve it). Each has a short label for a column and a filter.
  */
 export const REASONS = Object.freeze({
+  ab_trial: 'A/B trial',
   picked: 'model picked in the agent',
   images: 'has images (no image model on the cluster)',
   too_many_images: 'more images than the cluster\u2019s image model takes',
@@ -188,6 +190,19 @@ export function decisionOf(row = {}) {
 }
 
 /**
+ * The decision for a call of an A/B trial. No router decided it: the experiment names the
+ * model, so the call is an 'experiment' whoever served it. A call nothing answered stays
+ * 'failed'.
+ * @param {ReturnType<typeof decisionOf>} decision
+ * @param {{ variant: string, label?: string, trial?: number }|null|undefined} trial
+ */
+export function trialDecision(decision, trial) {
+  if (!trial || decision.verdict === 'failed') return decision;
+  const detail = [trial.variant, trial.label && `of ${trial.label}`, trial.trial && `(trial ${trial.trial})`].filter(Boolean).join(' ');
+  return { ...decision, verdict: 'experiment', reason: 'ab_trial', reasonText: `${REASONS.ab_trial} — ${detail}`, detail, requested: '', foreground: true };
+}
+
+/**
  * Per-agent (or per-process for background) totals of `rows`, each with its
  * verdict counts and the reasons that kept calls off the cluster, largest first.
  * @param {Array<object>} rows token_usage rows
@@ -204,7 +219,7 @@ export function summarizeDecisions(rows = []) {
     }
     g.calls += 1;
     g.verdicts[d.verdict] = (g.verdicts[d.verdict] || 0) + 1;
-    if (d.reason && d.verdict !== 'demoted') g.reasons[d.reason] = (g.reasons[d.reason] || 0) + 1;
+    if (d.reason && d.verdict !== 'demoted' && d.verdict !== 'experiment') g.reasons[d.reason] = (g.reasons[d.reason] || 0) + 1;
   }
   return [...groups.values()]
     .map((g) => ({
