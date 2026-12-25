@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "462a0c8654bf7b55726d280aa0b5e31452321828",
+      "sha": "a322e154e56e8744b09011090cd2d41c92a2f95d",
       "dirty": false
     },
     "proxy": {
@@ -224,7 +224,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "76b2bb68bd720484a1b653fd9e5c07895d98690ced1e8285a7d67ea1e344f749",
+    "package.json": "9330766bd00e94eacefdee1fd850e12e99fc3edb62fff3dbe022e8f7e177c76b",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -285,41 +285,33 @@
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-ByXvLIev.js": "ad814d46bfbe28c3c61afd4a522ad32cfe8eb84b52661773bcdf0b5c59a72786",
-    "ui/assets/JobClassesTab-CuqSYOEY.js": "d7e58480957f2ccc7bbffc49a1e789874286d2fc0d41ea534f9ea4272799052e",
-    "ui/assets/TrialsTab-CPMQ9eQ5.js": "3ea41198837a372e07f5e5330a4dd89b996e5282d91e5c6782a6acf87186a351",
-    "ui/assets/index-WLwGKYo6.js": "fa60f61ad280be123702ef66067cf3efb615baeb6a1fdfefd219c84764d16475",
+    "ui/assets/CostTab-BUV6DM35.js": "9ffe561698f9b865accfa4d58177cadb4b0718e20d540106146ae2f7021250f8",
+    "ui/assets/JobClassesTab-Cc-hSDvX.js": "c52be0e9c00de599e3f9730ef7895596589a802f271d5057ef107f15ec34109d",
+    "ui/assets/TrialsTab-KdPKBj8K.js": "b2ffd87e3806e24a18037e889421fe57fa087ff000453374d16177cb7ccef6a5",
+    "ui/assets/index-DoBROTf0.js": "7d99a0740ef30c551a657cd7c27fae161b9499f3a7c59913300a0af1bf86f0d2",
     "ui/assets/index-ZkWCvdxZ.css": "bdee33c59a2393dd5b489a55de2cb02febe578c1a09d309233cc330e3ed17dc2",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "9f1e646e6819a5da7e44041d8594101351939023dcebef42ad5fd8ed0af35cb5"
+    "ui/index.html": "31a6dc3f8b2cdb6f319994b9b6b95f7a79c1c7685b85d5ab96cb81a24db375c1"
   },
   "release": {
-    "version": "0.1.164",
+    "version": "0.1.165",
     "since": {
-      "version": "0.1.163",
-      "coding": "586890b660129603d2d1e7936288b234bbdb5b53",
-      "proxy": "4e9bbac52446ac2cd38a3604cf9a2f85f2f26339"
+      "version": "0.1.164",
+      "coding": "462a0c8654bf7b55726d280aa0b5e31452321828",
+      "proxy": "403a9f2451a6bb7036a39a76f38f472ed725d8aa"
     },
     "changes": [
       {
-        "title": "docs(glass): the explainer video page is on the internal site too",
-        "ref": "fwornle/coding#184"
+        "title": "feat(glass): the Routing tab picks its time window at the top",
+        "ref": "coding@1abf47e60"
       },
       {
-        "title": "fix(dashboard): the Sessions menu lists every session of the window",
-        "ref": "coding@323b95643"
-      },
-      {
-        "title": "chore(glass): version 0.1.164",
-        "ref": "coding@e41c7e36c"
-      },
-      {
-        "title": "feat(usage): decisions list every session of the window",
-        "ref": "proxy#151"
+        "title": "chore(glass): version 0.1.165",
+        "ref": "coding@392d0e266"
       }
     ]
   }
