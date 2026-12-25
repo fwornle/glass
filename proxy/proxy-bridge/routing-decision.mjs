@@ -205,6 +205,32 @@ export function trialDecision(decision, trial) {
 }
 
 /**
+ * The calls of each agent's task ids: how many, and when the first and last came.
+ * Which task ids are sessions, and what they are called, is the reader's rule.
+ * Calls without a task id are left out.
+ * @param {Array<{task_id?: string, timestamp: string}>} rows token_usage rows
+ * @param {(row: object) => string} groupOf the agent a row is shown under
+ * @returns {Array<{group: string, session: string, taskId: string, calls: number, first: string, last: string}>}
+ */
+export function callsByTask(rows, groupOf) {
+  const tasks = new Map();
+  for (const row of rows) {
+    if (!row.task_id) continue;
+    const group = groupOf(row);
+    const key = `${group}|${row.task_id}`;
+    const t = tasks.get(key);
+    if (!t) {
+      tasks.set(key, { group, session: sessionLabelOf(row.task_id), taskId: row.task_id, calls: 1, first: row.timestamp, last: row.timestamp });
+      continue;
+    }
+    t.calls += 1;
+    if (row.timestamp < t.first) t.first = row.timestamp;
+    if (row.timestamp > t.last) t.last = row.timestamp;
+  }
+  return [...tasks.values()];
+}
+
+/**
  * Per-agent (or per-process for background) totals of `rows`, each with its
  * verdict counts and the reasons that kept calls off the cluster, largest first.
  * @param {Array<object>} rows token_usage rows

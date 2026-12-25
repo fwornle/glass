@@ -3,15 +3,15 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "586890b660129603d2d1e7936288b234bbdb5b53",
+      "sha": "462a0c8654bf7b55726d280aa0b5e31452321828",
       "dirty": false
     },
     "proxy": {
-      "sha": "4e9bbac52446ac2cd38a3604cf9a2f85f2f26339",
+      "sha": "403a9f2451a6bb7036a39a76f38f472ed725d8aa",
       "dirty": false
     }
   },
-  "manifest": "d2165c021d7956ad4f54c82a15a4a9cd38982c39ec124b16c29013beed3b1e3f",
+  "manifest": "a5592281e9b5cab7d45f50ecba7cc49bd16ea291e0ceb7203039581a4c3fb763",
   "files": {
     ".gitguardian.yaml": "a766a085a4ff9ddecfd1176b50616bd5a24e5b51506b4171d6d303193ce760cc",
     ".github/workflows/ci.yml": "8d2f61e1de79f0548bbbd23bb4f550e184d6ab4798fa7f452e77f947b48afae9",
@@ -224,7 +224,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "8240af18fca346a0aaa0a2226489c589402d4604eb81f33dbbcbc2a313c9b40c",
+    "package.json": "76b2bb68bd720484a1b653fd9e5c07895d98690ced1e8285a7d67ea1e344f749",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -250,13 +250,13 @@
     "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
     "proxy/proxy-bridge/raw-bodies.mjs": "dc0a777780fad655611eb9729c55b2b4835215164ee08ff4059cbff0ce815008",
     "proxy/proxy-bridge/responses-chat.mjs": "a7337b1cc613a57d8e74362499dabf6c85ff9874f9a9df6a83013b8e101c0bad",
-    "proxy/proxy-bridge/routing-decision.mjs": "f9c9bd9f0adb729edf994138b95ba9fbab66ad4c46b216341cbf3cd4f1eb498f",
+    "proxy/proxy-bridge/routing-decision.mjs": "62f3e62ec5c5e117938e852c6b855dbb5512c6e289edcec1fd04152a94711a8d",
     "proxy/proxy-bridge/routing-trail.mjs": "be565832054a9b5546a0065adc25395117de1d04d4b3ae0d07c914c3bd8c7572",
     "proxy/proxy-bridge/shim-tools.mjs": "4fcf34743abfb7ec863b619042f437e60fae4c4e397811f75366402e8cd895fa",
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "52182cab9cbbc0ca59d4f651e28e60519e68e04942965fc5869f3ed045a275c9",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
-    "proxy/proxy-bridge/usage-api.mjs": "1da6d8d096a7aa22a4a5902dcb4fb17cdf6dd0507e925033122dd9020fb3a343",
+    "proxy/proxy-bridge/usage-api.mjs": "9e82b7f2d7a65e8b79e9468317e112046c04820844347a726fb2b7b6af334e6f",
     "proxy/proxy-bridge/usage-summary-runner.mjs": "7627bc1f33c0c89ffb1e1347da5353c6da323a1982a9b43e524bd014ef6d42d1",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
@@ -285,42 +285,41 @@
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-BAN9zIWH.js": "13d77e1a7d2daa08bf2c406654e254d7b354074ab2abc9e9a3e6019fd85b1669",
-    "ui/assets/JobClassesTab-D61-bMHm.js": "0dba0fa59e9806db4a6a0b8c0e423fca4ed76c4e3773aedf3c28b59ad36ca744",
-    "ui/assets/TrialsTab-_DvpyhnT.js": "c80f75cc58e0bb0decadd27335ac25e0a0905e0e5e9939752d1a09f193fbc9df",
-    "ui/assets/index-B0BZurDR.js": "91feefbb2b55dc371583c53a631da6361664ef64ecdda2619b1329b54ed71701",
+    "ui/assets/CostTab-ByXvLIev.js": "ad814d46bfbe28c3c61afd4a522ad32cfe8eb84b52661773bcdf0b5c59a72786",
+    "ui/assets/JobClassesTab-CuqSYOEY.js": "d7e58480957f2ccc7bbffc49a1e789874286d2fc0d41ea534f9ea4272799052e",
+    "ui/assets/TrialsTab-CPMQ9eQ5.js": "3ea41198837a372e07f5e5330a4dd89b996e5282d91e5c6782a6acf87186a351",
+    "ui/assets/index-WLwGKYo6.js": "fa60f61ad280be123702ef66067cf3efb615baeb6a1fdfefd219c84764d16475",
     "ui/assets/index-ZkWCvdxZ.css": "bdee33c59a2393dd5b489a55de2cb02febe578c1a09d309233cc330e3ed17dc2",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "1f9e4eb4a908bfb29003576cac3da92e5b1e0de03e3c85ca3165047f453af929"
+    "ui/index.html": "9f1e646e6819a5da7e44041d8594101351939023dcebef42ad5fd8ed0af35cb5"
   },
   "release": {
-    "version": "0.1.163",
+    "version": "0.1.164",
     "since": {
-      "version": "0.1.162",
-      "coding": "9f94541f118dba5965115e08f06e29990235db37",
-      "proxy": "184b7f455453941f172752116a2d9770e431e0c1"
+      "version": "0.1.163",
+      "coding": "586890b660129603d2d1e7936288b234bbdb5b53",
+      "proxy": "4e9bbac52446ac2cd38a3604cf9a2f85f2f26339"
     },
-    "summary": "A/B trials survive a slow repository copy, and Routing says which trial a call belongs to",
     "changes": [
       {
-        "title": "docs(glass): add the 2:15 explainer video page (public site)",
-        "ref": "fwornle/coding#180"
+        "title": "docs(glass): the explainer video page is on the internal site too",
+        "ref": "fwornle/coding#184"
       },
       {
-        "title": "fix(glass): A/B trials survive a slow repository copy",
-        "ref": "fwornle/coding#181"
+        "title": "fix(dashboard): the Sessions menu lists every session of the window",
+        "ref": "coding@323b95643"
       },
       {
-        "title": "feat(glass): the Routing tab says which A/B trial a call belongs to and how it ended",
-        "ref": "fwornle/coding#182"
+        "title": "chore(glass): version 0.1.164",
+        "ref": "coding@e41c7e36c"
       },
       {
-        "title": "feat(usage): A/B calls carry their trial and their place in it",
-        "ref": "proxy#149"
+        "title": "feat(usage): decisions list every session of the window",
+        "ref": "proxy#151"
       }
     ]
   }
