@@ -5,7 +5,7 @@
 // glass's daemon; neither routes nor forwards anything.
 
 import { getSummary, getRecent, getCost, getAccounts, accountOf } from '../dist/token-usage.js';
-import { decisionOf, sessionLabelOf, summarizeDecisions, trialDecision, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
+import { callsByTask, decisionOf, sessionLabelOf, summarizeDecisions, trialDecision, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
 
 const json = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -150,7 +150,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     // Demotion decisions: one verdict + one reason per call (routing-decision.mjs),
     // what both dashboards show for "was this demoted, and if not, why not?". The
     // summary covers the whole window; `rows` are the newest `limit` that pass the
-    // filters. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport
+    // filters; `sessions` counts every call that passes them, listed or not, and
+    // ignores ?session= so a reader can offer the others while one is selected. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport
     // &session=<label|raw task id> &limit=200
     if (at(req, '/api/token-usage/decisions')) {
       const handle = tokenDb();
@@ -182,11 +183,13 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
           FROM token_usage WHERE timestamp >= ? ORDER BY timestamp DESC
         `).all(since).map((r) => ({ ...r, decision: trialDecision(decisionOf(r), trials?.get(r.task_id)) }));
         const groupOf = (r) => (r.decision.foreground ? (r.agent || String(r.route_key || '').split('/')[1] || 'unknown') : 'background');
-        const picked = all.filter((r) => (kind === 'fg' ? r.decision.foreground : kind === 'bg' ? !r.decision.foreground : true)
+        const matching = all.filter((r) => (kind === 'fg' ? r.decision.foreground : kind === 'bg' ? !r.decision.foreground : true)
           && (!agent || groupOf(r) === agent)
           && (!verdict || r.decision.verdict === verdict)
-          && (!session || sessionLabelOf(r.task_id) === session || (r.task_id || '') === session)
           && !except.has(r.decision.reason));
+        const picked = session
+          ? matching.filter((r) => sessionLabelOf(r.task_id) === session || (r.task_id || '') === session)
+          : matching;
         const listed = picked.slice(0, limit);
         const trialCall = trialCallsOf(handle.db, cols, listed);
         let pol = null;
@@ -197,6 +200,7 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
           legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
           summary: summarizeDecisions(all),
           total: picked.length,
+          sessions: callsByTask(matching, groupOf),
           rows: listed.map((r) => ({
             id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
             process: r.process, routeKey: r.route_key,
