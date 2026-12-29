@@ -47,12 +47,21 @@ function trialCallsOf(db, cols, rows) {
   const keyOf = (r) => `${r.task_id}\n${r.timestamp}\n${r.id}`;
   const facts = new Map();
   const col = (c) => (cols.has(c) ? c : `NULL AS ${c}`);
-  for (const task of new Set(rows.filter((r) => r.decision.trial).map((r) => r.task_id))) {
+  // One query for all of them: task_id has no index, so each one reads the whole table,
+  // and a collapsed list can name every trial of the window.
+  const tasks = [...new Set(rows.filter((r) => r.decision.trial).map((r) => r.task_id))];
+  if (tasks.length) {
     const calls = db.prepare(`SELECT id, timestamp, task_id, ${col('ttft_ms')}, ${col('tool_calls')}, ${col('reasoning_tokens')}
-      FROM token_usage WHERE task_id = ? ORDER BY timestamp, id`).all(task);
-    calls.forEach((c, i) => facts.set(keyOf(c), {
-      n: i + 1, of: calls.length, ttftMs: c.ttft_ms ?? null, toolCalls: c.tool_calls ?? null, reasoningTokens: c.reasoning_tokens ?? null,
-    }));
+      FROM token_usage WHERE task_id IN (${tasks.map(() => '?').join(', ')}) ORDER BY timestamp, id`).all(...tasks);
+    const count = new Map();
+    for (const c of calls) count.set(c.task_id, (count.get(c.task_id) ?? 0) + 1);
+    const n = new Map();
+    for (const c of calls) {
+      n.set(c.task_id, (n.get(c.task_id) ?? 0) + 1);
+      facts.set(keyOf(c), {
+        n: n.get(c.task_id), of: count.get(c.task_id), ttftMs: c.ttft_ms ?? null, toolCalls: c.tool_calls ?? null, reasoningTokens: c.reasoning_tokens ?? null,
+      });
+    }
   }
   return (r) => (r.decision.trial ? facts.get(keyOf(r)) : undefined);
 }
