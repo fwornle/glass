@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "4f023f9bef1ab6f898e52a52a5a0311acfa0133a",
+      "sha": "2706a82ad53e42bfc340e38e9919f34cb26d2b13",
       "dirty": false
     },
     "proxy": {
-      "sha": "efb4e675812dd2702c852c8a808ce436c8bfb6ec",
+      "sha": "473da5861b478e1e8d0084eeb87bc8f89826d98f",
       "dirty": false
     }
   },
@@ -26,7 +26,7 @@
     "align-ui/assets/index-CwIe-GRp.css": "98dbc419b1b182d18e12d3b8d37c41d0a2c7654759f95441c373cb561ae53c3c",
     "align-ui/index.html": "4405c12fd5134d00cccea3ffa1ea62637782f4a704a9b9d4c33cbfbef01a1c31",
     "bin/glass-exec": "1d2eadcf26ebf54fcc0f00635704c04acddc7223d34860f51a9f1069bcf1fd9c",
-    "bin/glass.mjs": "ca46f2c603330bed89f6414ead1db2caee3f1fcd2abf567b00ce9afde397944a",
+    "bin/glass.mjs": "6c3480c2c5461399663afbc0e80e0972a30e9813ef843d96f7c31de94489984d",
     "config/job-classes.yaml": "6381143a74b36460b1ca9c89f16a8af93869c3687b7c73595352c7c4049ef3c6",
     "config/redaction/redaction-patterns.json": "b676f618434a026f7607519e1184c3c80c1e101559be5738e9cc26cf213d9635",
     "docs/_tiers/architecture.deep.md": "975d10bb9c9d18fce579f1a34e2a55a38b8fa8e820ca091e811e1b6fd7e2d505",
@@ -212,7 +212,7 @@
     "lib/proxy/proxy-paths.cjs": "074feab980bd4ce31303a21a93471c02308b4da7924101af5c97dc1e01f1d38c",
     "lib/release/release-notes.mjs": "b1c980ac01c52624c0475ea171492ae6d0b95b9e05accd955c3ca522b7fd617c",
     "lib/scope/resolve.cjs": "10226241d0557547ab01f7a1fe3a570a413eb4740e28aed2d225f5f5d12f4364",
-    "lib/sealed-box/box.mjs": "098e060714722c88c23965a368d44545196226dbba06956ac0c47b1f1741fb89",
+    "lib/sealed-box/box.mjs": "767f9feb2841a121861fccf8f7e83641f7bdf6ec763d3a3b503dc39262f6b69c",
     "lib/sealed-box/engine.mjs": "ad82b4d8d936d6e91da70304319ac0da9a47ae8929de640fc6a7c602e51aa739",
     "lib/sealed-box/mcp-relay.mjs": "8119f8519f242333042092b968139bd66cf174c5d29bbcb1de415885ee845de4",
     "lib/sealed-box/stage.mjs": "7666f7838bd865ef9f879af692accd10255ee54eaa9156339763d7b7805a6cc1",
@@ -225,7 +225,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "b97dcad24cc158ec34d3c47826c2ce199b01446dce78bf17ac3fa392ad65d2b8",
+    "package.json": "cfd079e1089aa6a1907d1a206d8ec59f8014ae1dda9390418be626e0ccc008aa",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -257,7 +257,7 @@
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "52182cab9cbbc0ca59d4f651e28e60519e68e04942965fc5869f3ed045a275c9",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
-    "proxy/proxy-bridge/usage-api.mjs": "2d7e6e8cca78a0441075d5945610b25ba7c9304a0d981690dddb87dd2d058c2b",
+    "proxy/proxy-bridge/usage-api.mjs": "125b610f223851d555cd802a201a33f00cd697ed923b62910b7a6c488f0291d1",
     "proxy/proxy-bridge/usage-summary-runner.mjs": "7627bc1f33c0c89ffb1e1347da5353c6da323a1982a9b43e524bd014ef6d42d1",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
@@ -276,13 +276,13 @@
     "tests/gate-member.test.mjs": "f28eb99623c30d9a653faa848d3bb1f4c90d856843aa3ae16b4c6625e484a317",
     "tests/install-check.mjs": "47a7027261e69fd4544b57d554650c617b55b8a25e7b147e414a0163faa99630",
     "tests/job-classes.test.mjs": "cd64fce50101549ee52b43353a3ebfe7101335ccdad19f44bfe6bd1bd07a348d",
-    "tests/keep-daemon.test.mjs": "fa4f478dbe29c65d492da4cbe4a2102a35c7b5cbffb5ec096b98e6183f107d59",
+    "tests/keep-daemon.test.mjs": "ffac6f910aa15fe69fe32381114aa2a7560db994f882e2af66647c3d00a9873c",
     "tests/network.test.mjs": "86ccf81c267ed708c3c576b89353a95acb6d5e0ed8e15e03a01199f05e654601",
     "tests/provenance.test.mjs": "2cd499bb23d6d2e7ac9f3628f370509971dc7be64a293b50c7a9051f85241916",
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
     "tests/routing-telemetry.test.mjs": "f8f31fbc736d09b5a79d4be79d1fc6c350c7ab3421be293923c6e093d1cd5ec3",
     "tests/routing.test.mjs": "5078d038550c484f1eb7d283b39289bb051920cf4e14567b1045e2d8f9d3761d",
-    "tests/sealed-box.test.mjs": "620f3826a01e6521bee8aa67f7e28d6469db4937ff1f47d216269fc6223eb3f9",
+    "tests/sealed-box.test.mjs": "1605c43220aca82ea70fc76a5d4969e4cdef4db27cae66339b1b8d8e73633042",
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
@@ -300,21 +300,25 @@
     "ui/index.html": "a25735b0df9bc38d3306643678801434226408ec183064586522046dc96e14d5"
   },
   "release": {
-    "version": "0.1.169",
+    "version": "0.1.170",
     "since": {
-      "version": "0.1.168",
-      "coding": "c9716c3f937bf89ea988284cfd2328730834e970",
-      "proxy": "f4268b5aaa62a4daab005700b881d07cc652b600"
+      "version": "0.1.169",
+      "coding": "4f023f9bef1ab6f898e52a52a5a0311acfa0133a",
+      "proxy": "efb4e675812dd2702c852c8a808ce436c8bfb6ec"
     },
-    "summary": "A/B trials as one row on the Routing tab; Copilot sessions from the agent box are read from their own files",
+    "summary": "the Routing tab no longer stalls glass when many A/B trials are listed",
     "changes": [
       {
-        "title": "fix(tokens): proxied Copilot calls counted once; A/B trials as one row on the Routing tab",
-        "ref": "fwornle/coding#189"
+        "title": "fix(sealed-box): kgbench and experiment boxes reach the LLM proxy's model routes only",
+        "ref": "coding@c355ceb0b"
       },
       {
-        "title": "feat(usage): the decisions list can show an A/B trial as one row",
-        "ref": "proxy#154"
+        "title": "fix(glass): a second daemon leaves before it opens the databases",
+        "ref": "fwornle/coding#192"
+      },
+      {
+        "title": "fix(usage): the calls of all listed A/B trials are read in one query",
+        "ref": "proxy#155"
       }
     ]
   }
