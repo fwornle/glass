@@ -648,6 +648,17 @@ export function initTokenDb(overrideDataDir) {
         process.stderr.write(`[token-usage] project column migration failed (non-fatal): ${err.message}\n`);
     }
     // -----------------------------------------------------------------------
+    // A session's calls by its task_id (the routing view's trials, per-run reads).
+    // Not partial: a bound `task_id = ?` cannot use an index WHERE task_id != ''.
+    // 0.5 s to build and 26 MB on 616k rows, where each such read took a scan.
+    // -----------------------------------------------------------------------
+    try {
+        db.exec(`CREATE INDEX IF NOT EXISTS idx_token_usage_task ON token_usage(task_id, timestamp)`);
+    }
+    catch (err) {
+        process.stderr.write(`[token-usage] task index failed (non-fatal): ${err.message}\n`);
+    }
+    // -----------------------------------------------------------------------
     // Call facts — upstream + call_kind (see TokenUsageRow). Same shape as every
     // block above: PRAGMA-guarded, additive, non-fatal. No index: they are read
     // with a session's rows, which the task_id / timestamp indexes already find.

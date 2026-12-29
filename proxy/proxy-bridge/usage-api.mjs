@@ -47,8 +47,8 @@ function trialCallsOf(db, cols, rows) {
   const keyOf = (r) => `${r.task_id}\n${r.timestamp}\n${r.id}`;
   const facts = new Map();
   const col = (c) => (cols.has(c) ? c : `NULL AS ${c}`);
-  // One query for all of them: task_id has no index, so each one reads the whole table,
-  // and a collapsed list can name every trial of the window.
+  // One query for all of them: a collapsed list can name every trial of the window, and on
+  // a table without an index on task_id each query reads all of it.
   const tasks = [...new Set(rows.filter((r) => r.decision.trial).map((r) => r.task_id))];
   if (tasks.length) {
     const calls = db.prepare(`SELECT id, timestamp, task_id, ${col('ttft_ms')}, ${col('tool_calls')}, ${col('reasoning_tokens')}
