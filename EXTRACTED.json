@@ -3,11 +3,11 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "a322e154e56e8744b09011090cd2d41c92a2f95d",
+      "sha": "22fd4e106e2d73ae00985cf745a4fb2904d1e973",
       "dirty": false
     },
     "proxy": {
-      "sha": "403a9f2451a6bb7036a39a76f38f472ed725d8aa",
+      "sha": "f4268b5aaa62a4daab005700b881d07cc652b600",
       "dirty": false
     }
   },
@@ -31,7 +31,7 @@
     "config/redaction/redaction-patterns.json": "b676f618434a026f7607519e1184c3c80c1e101559be5738e9cc26cf213d9635",
     "docs/_tiers/architecture.deep.md": "975d10bb9c9d18fce579f1a34e2a55a38b8fa8e820ca091e811e1b6fd7e2d505",
     "docs/_tiers/cluster.deep.md": "801b8bc72f067389b4d47428fa8fcac58826fd003b55e092b51a7f1540c0c780",
-    "docs/_tiers/comparing-runs.deep.md": "6e1a2d1150bc4a64f80ebb89992578adcca08fbba7192e82020816e389970ae6",
+    "docs/_tiers/comparing-runs.deep.md": "a9aefd7feccfe34823a19f3d20cd4f6a90a20618689609d721d4399d401fa182",
     "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
     "docs/_tiers/development.deep.md": "455b18b5e2dd9650e34c9a73a1df109da2bd55d967b95c74a73361e1f870ff2d",
     "docs/_tiers/gas-city.deep.md": "1236a1d1b70e6e13bac9a6e93f879a8ede76f4f95bebca031da947f5339c1b06",
@@ -52,7 +52,7 @@
     "docs/assets/overview.js": "98ecba4bbdbef7fbc9548c2dafc06976403f3318bbff9360d7f618e6bf04cbb1",
     "docs/assets/tabbed-toc.js": "8d0eccdf5887f9718766cadd2f89888ddcf925e1dc447ceaeb3dc308ac43da37",
     "docs/cluster.md": "fc3a045233c6a55536b4021dc591433c5b67259edc9e1b9323765b328e8014f8",
-    "docs/comparing-runs.md": "3f586bf78ce5b196a0d27be3d89a9731011c8cba294533f12009dde34923eed2",
+    "docs/comparing-runs.md": "bee577224fe8fdb4099b1e8a60f7e0ac12422b82f959196b58d57356e8bb258c",
     "docs/connectivity.md": "dde4582527b080f657f6b9c725b9b73d2a7c27ba67798edae9cab222c6b95164",
     "docs/context-window.md": "9e50526bb32ac5113ff91838fa3b920a448378e0aa3584612d88c837d1939ed3",
     "docs/development.md": "4be929a5cf488f18af3301edf2f512b253b51c2658d97f4f2ddb000420eccee7",
@@ -149,7 +149,7 @@
     "lib/cost/copilot-pricing.mjs": "9459a0a9609ef0dc001386d7126c7b48e1084efaa5da1c149b98ffacd5d88d97",
     "lib/experiments/timeline-read.mjs": "5b4737732cd1323aa2c478f03cdabf4e20547af7cef8eb85484a6a05ba91eddd",
     "lib/features/vendor/js-yaml.cjs": "c738b0020702aa631abd8de23a902a3079d99d3060e44166955cb51f570881c4",
-    "lib/glass/ab-cli.mjs": "1e874e0b2c6b54421be10e5eab97c7261456728badf30da8791698a2934e0873",
+    "lib/glass/ab-cli.mjs": "38917e4b3f6b6e11ee91d92f58135b2e7492b6996e3038273a7a4e9c0428e172",
     "lib/glass/ab-confine.mjs": "3020a611d15590dffc76d266343e051b7a7e899320ab128c48092302b75dd2c3",
     "lib/glass/ab-leak.mjs": "b6c5ce026166c8740468f316bae7046b23fd2765fc6291e1c1d0c046fffc5ced",
     "lib/glass/ab.mjs": "f759391cb4385906b46218b1fbc2d26679d4196a68bf896d3e23009900387038",
@@ -189,7 +189,7 @@
     "lib/llm/proxy-complete.mjs": "c8db0b74afe6f59a27fa2f1194cc4c670232ca9ed9d3ef58ba74719878f20f5f",
     "lib/lsl/adapters/claude-subagent-path.mjs": "1bc309a3f9b28a760c8c3af2a1f69cbbaa8d9fcf327d12275d8d405cc32a60df",
     "lib/lsl/adapters/index.mjs": "8940b095716640e667014326210b6dcae6789659da54179a4f3b715f16cc2978",
-    "lib/lsl/opencode-dbs.cjs": "3ec5728dcb473a0317aec1402e86ba2402f26c8154a71dc35de6a2405f44a317",
+    "lib/lsl/opencode-dbs.cjs": "0ae5abc6b2cf5f80abc7484a47cfeb60bf1c469f37f2fa984372ac14a7634fed",
     "lib/lsl/token/claude-token-rows.mjs": "8c3af7aa3ffa84edabe2e673d8f35c344361fd8129004a1d1e8a395b2c7ae477",
     "lib/lsl/token/copilot-token-rows.mjs": "2306bd24913f0e7901acc943d6a2270a3d9dbbcafd260a785da4f09466f9bb59",
     "lib/lsl/token/opencode-token-rows.mjs": "34dc7f54350c95bc9478646684cb68058e3d56ab162ca85028a3083baf935994",
@@ -211,10 +211,10 @@
     "lib/proxy/proxy-paths.cjs": "074feab980bd4ce31303a21a93471c02308b4da7924101af5c97dc1e01f1d38c",
     "lib/release/release-notes.mjs": "b1c980ac01c52624c0475ea171492ae6d0b95b9e05accd955c3ca522b7fd617c",
     "lib/scope/resolve.cjs": "10226241d0557547ab01f7a1fe3a570a413eb4740e28aed2d225f5f5d12f4364",
-    "lib/sealed-box/box.mjs": "77e523510b805fdf08b03e76be7beac337495e292856e7244228d81486b74e70",
+    "lib/sealed-box/box.mjs": "c11d4da3400f22599b219a57387664cf4c82b4af2d9399b9760d9e8ef2916e92",
     "lib/sealed-box/engine.mjs": "ad82b4d8d936d6e91da70304319ac0da9a47ae8929de640fc6a7c602e51aa739",
     "lib/sealed-box/mcp-relay.mjs": "8119f8519f242333042092b968139bd66cf174c5d29bbcb1de415885ee845de4",
-    "lib/sealed-box/stage.mjs": "1c1416ae9d9dc4d04fdbc81cc45479da561419527e91c7a8c0c3ae66949b0efa",
+    "lib/sealed-box/stage.mjs": "7666f7838bd865ef9f879af692accd10255ee54eaa9156339763d7b7805a6cc1",
     "lib/statusline/browser-tab.mjs": "f117f36df1c45c98eba8b67053068bb89a56834fa34e744c7a48af3569c54739",
     "lib/statusline/clickable.cjs": "cba5edc68b775c971330ecfdc28e23e6b18be16036d161ffee4bba4c5c1b5023",
     "lib/statusline/context-gauge.cjs": "db20b1d99ab16c62ed0ceb06f8bb3553a585b2c65ad6a071b27896805395c17a",
@@ -224,7 +224,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "9330766bd00e94eacefdee1fd850e12e99fc3edb62fff3dbe022e8f7e177c76b",
+    "package.json": "6bc80b7134092bda9ac415f9a10d939210930264bcc3eee887309587075bf040",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -244,7 +244,7 @@
     "proxy/proxy-bridge/model-trials.mjs": "b0bad08b93171c3f8bfac34f2fe631ca96011fa878e0b77cf5336fbd0b1708df",
     "proxy/proxy-bridge/no-proxy.mjs": "9f046217a50188971c42017cb21bb0991a43fcfc1f83537ce2615da033bf92e7",
     "proxy/proxy-bridge/offload-settings.mjs": "d412b1a5588452f9438acf4140eeee08ff0ee8af063039c0f2e4a0eb41cb4809",
-    "proxy/proxy-bridge/offload.mjs": "dd3ff78525b2d254a9868b586c1f2b1ddadc1039e5dc560a382009b443c15d51",
+    "proxy/proxy-bridge/offload.mjs": "7c5b537f16db4e0035dcbf2f60dd95e94886fd0514a2bd09875d39a646863178",
     "proxy/proxy-bridge/openai-passthrough.mjs": "12707b873a4cb574e2e8edfb04cfb6b08dad4f69d04597720c79c4ff782653e2",
     "proxy/proxy-bridge/prefill-estimate.mjs": "f47c87b598646241e36438bf9b3301234e88d805c5b656b34a3d02eb963012ff",
     "proxy/proxy-bridge/prompt-classifier.mjs": "0113726f0b328e71b0d24e07accb205d429d8dc6bd73bc76a50f85538828c2d0",
@@ -280,7 +280,7 @@
     "tests/release-notes.test.mjs": "243b7ec44d822db3e690029b1301affc7ce25d945afbb9b747d67262dd5f862f",
     "tests/routing-telemetry.test.mjs": "f8f31fbc736d09b5a79d4be79d1fc6c350c7ab3421be293923c6e093d1cd5ec3",
     "tests/routing.test.mjs": "5078d038550c484f1eb7d283b39289bb051920cf4e14567b1045e2d8f9d3761d",
-    "tests/sealed-box.test.mjs": "15c89fa5f7e9e4e7172f5f01c3ea0af77ccf03054099a49322d2a4357261f4de",
+    "tests/sealed-box.test.mjs": "29dff69fcda1a915b27d22b9fbad0ce69896cfea6cf25a692a9a58d2ca27c12c",
     "tests/skills.test.mjs": "3cedacdafe240c6d391669f81c021a57d199dcaa1fe6f0dbc2bfb27b38eac95d",
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
@@ -298,20 +298,28 @@
     "ui/index.html": "31a6dc3f8b2cdb6f319994b9b6b95f7a79c1c7685b85d5ab96cb81a24db375c1"
   },
   "release": {
-    "version": "0.1.165",
+    "version": "0.1.166",
     "since": {
-      "version": "0.1.164",
-      "coding": "462a0c8654bf7b55726d280aa0b5e31452321828",
+      "version": "0.1.165",
+      "coding": "a322e154e56e8744b09011090cd2d41c92a2f95d",
       "proxy": "403a9f2451a6bb7036a39a76f38f472ed725d8aa"
     },
     "changes": [
       {
-        "title": "feat(glass): the Routing tab picks its time window at the top",
-        "ref": "coding@1abf47e60"
+        "title": "fix(agent-box): close the open ways out of the box",
+        "ref": "coding@c111c1241"
       },
       {
-        "title": "chore(glass): version 0.1.165",
-        "ref": "coding@392d0e266"
+        "title": "fix(sealed-box): the login volume stays out of the trial; glass ab checks in a box",
+        "ref": "coding@4a3143a47"
+      },
+      {
+        "title": "chore(glass): version 0.1.166",
+        "ref": "coding@177bed301"
+      },
+      {
+        "title": "chore: comments and descriptions no longer name the cluster's server",
+        "ref": "proxy#153"
       }
     ]
   }
