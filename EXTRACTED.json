@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "041ec15385170865167eb3721f3c79f4a0391765",
+      "sha": "af3d43d222cf1e0cb71af4a10e824faf363f3c1a",
       "dirty": false
     },
     "proxy": {
@@ -158,7 +158,7 @@
     "lib/glass/client.mjs": "5a96d6642fae592e012c2b4c3470476a95afb1531af04c11da70a49cfe5609e1",
     "lib/glass/cluster.mjs": "0843202e9214439d8b0ed91b61774ba2011bfcbb526c7357da8a4d737ce2f60b",
     "lib/glass/coexist.mjs": "c4ce38ebe8b95b4af54a1d4a1756cb29a1ab3279bd4acbe49295574542a49241",
-    "lib/glass/combined.mjs": "7d7ad49fc41dae3ec911fc4366c22a2fbafdaf720a7809d966f26f22eb84eba5",
+    "lib/glass/combined.mjs": "09d8381ff2770338238dd913b7da3486a18667964f30bd71bd470d27d1091c0d",
     "lib/glass/context-tail.mjs": "5643fa07bd7c6149aae29af6132516df0dcc1616b3ffa1054223b30b7895cd29",
     "lib/glass/copilot-quota.mjs": "d09aad330f18d4571124484a908caf7f875b6ab79e3c176de3e097b69ecfeb3d",
     "lib/glass/cost.mjs": "e9332dd6c1f4dcaedd7b07a31e08333cc0dff524eb717a8e7877395bb830a574",
@@ -225,7 +225,7 @@
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "fce76443cd8a110e95cb1da12642ddacad080c91d04e53a2a5804873189bf25f",
+    "package.json": "8a2903c1c86326e4cf8d987be066343d47c500e6fc677b87e489782b87a28028",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "fecbb87394dd3ee9d2a9fdd7412db2dd75704512bc6334c7f6f12fee29c362aa",
@@ -269,7 +269,7 @@
     "tests/client-connection.test.mjs": "84f78b8897fc3581a72346976c750bbe5eac54d530ab39d66ad732385c83821c",
     "tests/cluster.test.mjs": "6b06048ce519521f5f46eaafa79e0adab80d9fe8bfead42b7489adcffab7159b",
     "tests/coexist.test.mjs": "7784774a169e61da19ce9e3f2265a506a9894660e6b98c107fc698a2a16141cd",
-    "tests/combined.test.mjs": "1cb4af108ce80a476b963e183e44dc21610a6be094989a1d89bc7a8b746973f7",
+    "tests/combined.test.mjs": "a734dd7983e1de3002633eea259e2dba75e77fa463173a9c975c06d310568a97",
     "tests/context-tail.test.mjs": "622c127c61b007de9f5384cb72f3a2612a9bc4b02bb826930c08150948fa3bcc",
     "tests/copilot-quota.test.mjs": "cd62b24972fb4252c7f00010776885cc141b7ca561df60b73d39abaa7dbe441c",
     "tests/daemon.test.mjs": "25d2b1f707578cd87451f0844dea877a87c35438680f130075b95471f1774424",
@@ -300,22 +300,13 @@
     "ui/index.html": "f6d90046a769fc80e894ed29334ae7012de645623c361deaf6de10ca9c756be2"
   },
   "release": {
-    "version": "0.1.171",
+    "version": "0.1.172",
     "since": {
-      "version": "0.1.170",
-      "coding": "2706a82ad53e42bfc340e38e9919f34cb26d2b13",
-      "proxy": "473da5861b478e1e8d0084eeb87bc8f89826d98f"
+      "version": "0.1.171",
+      "coding": "041ec15385170865167eb3721f3c79f4a0391765",
+      "proxy": "2cae7f500c3ee08239569de998504993b18ba7a7"
     },
-    "summary": "the Routing tab loads in a fraction of a second; update --restart replaces a busy daemon",
-    "changes": [
-      {
-        "title": "fix(glass): update --restart replaces a busy daemon; the Routing tab reads its call log only while open",
-        "ref": "fwornle/coding#194"
-      },
-      {
-        "title": "perf(usage): an index on task_id finds a session's calls",
-        "ref": "proxy#156"
-      }
-    ]
+    "summary": "the usage views look up the offload target's names once a minute",
+    "changes": []
   }
 }
