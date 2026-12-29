@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "22fd4e106e2d73ae00985cf745a4fb2904d1e973",
+      "sha": "8bc17b9d24c806f9d69f6dc404077a1eec6263b9",
       "dirty": false
     },
     "proxy": {
@@ -31,7 +31,7 @@
     "config/redaction/redaction-patterns.json": "b676f618434a026f7607519e1184c3c80c1e101559be5738e9cc26cf213d9635",
     "docs/_tiers/architecture.deep.md": "975d10bb9c9d18fce579f1a34e2a55a38b8fa8e820ca091e811e1b6fd7e2d505",
     "docs/_tiers/cluster.deep.md": "801b8bc72f067389b4d47428fa8fcac58826fd003b55e092b51a7f1540c0c780",
-    "docs/_tiers/comparing-runs.deep.md": "a9aefd7feccfe34823a19f3d20cd4f6a90a20618689609d721d4399d401fa182",
+    "docs/_tiers/comparing-runs.deep.md": "3f11319238b1fea6c305f65d184026f4a8804aaab50e0db5126262e9e722bd67",
     "docs/_tiers/context-window.deep.md": "b4eafb038f338417a9faa4b27e5764e0bb3d6f12f19905a0b5dfd8f8a9a5a2f3",
     "docs/_tiers/development.deep.md": "455b18b5e2dd9650e34c9a73a1df109da2bd55d967b95c74a73361e1f870ff2d",
     "docs/_tiers/gas-city.deep.md": "1236a1d1b70e6e13bac9a6e93f879a8ede76f4f95bebca031da947f5339c1b06",
@@ -217,14 +217,14 @@
     "lib/sealed-box/stage.mjs": "7666f7838bd865ef9f879af692accd10255ee54eaa9156339763d7b7805a6cc1",
     "lib/statusline/browser-tab.mjs": "f117f36df1c45c98eba8b67053068bb89a56834fa34e744c7a48af3569c54739",
     "lib/statusline/clickable.cjs": "cba5edc68b775c971330ecfdc28e23e6b18be16036d161ffee4bba4c5c1b5023",
-    "lib/statusline/context-gauge.cjs": "db20b1d99ab16c62ed0ceb06f8bb3553a585b2c65ad6a071b27896805395c17a",
+    "lib/statusline/context-gauge.cjs": "d7170d5009176c0e549730a9316c101dff32f4984dfad98f372f14b47838fa81",
     "lib/statusline/model-limits.cjs": "354452b7807f9f442b29a4c3616116b5bac557b705b856f42f6fe4045a5c0761",
     "lib/statusline/visible-cell-width.cjs": "ff6a0f08f5deb2320d710645450c902aee209ff772189b5067232fd66a600226",
     "lib/teams/config.cjs": "2d8fd9b6e2051baafa255dee8df940eb08f4c0006df1339aaedfe5702b1e921d",
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "6bc80b7134092bda9ac415f9a10d939210930264bcc3eee887309587075bf040",
+    "package.json": "cb4f443f7a677d72d920d251146c1847b4e77d4c74a67a99b2f2c4febba1bb5d",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "ca1d7b98c4f0e5d3ed1eb5538d52f7d584200af2d6cc3c8d1b5c335e48cf4a32",
@@ -285,25 +285,26 @@
     "tests/statusline.test.mjs": "ddd4b17e24892c2a3e9a352263df04cd9d6e34e9d94b5e32f53eb28eefd956b0",
     "tests/update.test.mjs": "d5f813fd8e72a30389d8eeab1fc37f66bafcbb9c7f993503b4663615d7301497",
     "tests/usage-summary-worker.test.mjs": "d1f86246520c86495fdfa04a1926a4ad629a487d0096daa433ae4961d6c5ad7c",
-    "ui/assets/CostTab-BUV6DM35.js": "9ffe561698f9b865accfa4d58177cadb4b0718e20d540106146ae2f7021250f8",
-    "ui/assets/JobClassesTab-Cc-hSDvX.js": "c52be0e9c00de599e3f9730ef7895596589a802f271d5057ef107f15ec34109d",
-    "ui/assets/TrialsTab-KdPKBj8K.js": "b2ffd87e3806e24a18037e889421fe57fa087ff000453374d16177cb7ccef6a5",
-    "ui/assets/index-DoBROTf0.js": "7d99a0740ef30c551a657cd7c27fae161b9499f3a7c59913300a0af1bf86f0d2",
-    "ui/assets/index-ZkWCvdxZ.css": "bdee33c59a2393dd5b489a55de2cb02febe578c1a09d309233cc330e3ed17dc2",
+    "ui/assets/CostTab-DbacGoz7.js": "86823b406d3ecda300b13f7cb4fa640e221b7a973dabefbb26275c7bb3f1c5b6",
+    "ui/assets/JobClassesTab-C6t_r4YK.js": "da6e87dbdb83ac564d8926746dbba04a739dc73f4ba70eaf4300a13cd3cb110b",
+    "ui/assets/TrialsTab-D0aGu_nb.js": "98511e1d3a59b52e9b5ae7d9eeda78c85639f06f808961f0dd1b7587c928d0f9",
+    "ui/assets/index-CMvt6Q0r.css": "1ca0b57e9a11666ced2bd98d05eada64c2c2329b878fb73325c7233ea95f4790",
+    "ui/assets/index-Cl0d177T.js": "873e1330b928b385f065ebf021344c257bc1fb4e62b2212366cccc84e34255c4",
     "ui/assets/omitted-Be0_Qxkl.js": "166d9bf3626149b25a8a52b6c7c123fd5da132c215f410ae6a2d86e0781fa4a3",
     "ui/assets/vendor-charts-Dwi50mnp.js": "8f2b5ed14c6f03d9ed615e98b894ffb97e65b924803bc7b6147a912d694506c0",
     "ui/assets/vendor-icons-BRMS8TeC.js": "7ddc2e390c16367c7a9ee653dea0f407426943f829fdd17de039d00366e778f2",
     "ui/assets/vendor-react-BixgUiYW.js": "84207fbc9bd45aef633cc3d9e883f2fd4c0ae2c99df3f920d9ba14883a464cc6",
     "ui/assets/vendor-redux-XJVtE8Si.js": "0430373614e66c5e7250f6605a1abcae05c64dd9fa26ca4c1570fbd79aff8aaa",
-    "ui/index.html": "31a6dc3f8b2cdb6f319994b9b6b95f7a79c1c7685b85d5ab96cb81a24db375c1"
+    "ui/index.html": "2f48d189c459cfd411528a0372c7c74a53aab35eeac8ae7225638c72d56a4780"
   },
   "release": {
-    "version": "0.1.166",
+    "version": "0.1.167",
     "since": {
       "version": "0.1.165",
       "coding": "a322e154e56e8744b09011090cd2d41c92a2f95d",
       "proxy": "403a9f2451a6bb7036a39a76f38f472ed725d8aa"
     },
+    "summary": "the Routing tab shows an A/B trial's result once, above its calls",
     "changes": [
       {
         "title": "fix(agent-box): close the open ways out of the box",
@@ -316,6 +317,14 @@
       {
         "title": "chore(glass): version 0.1.166",
         "ref": "coding@177bed301"
+      },
+      {
+        "title": "fix(glass): the Routing tab shows an A/B trial's result once, above its calls",
+        "ref": "fwornle/coding#187"
+      },
+      {
+        "title": "fix(statusline): current Claude models are 1M without opencode or GSD",
+        "ref": "fwornle/coding#186"
       },
       {
         "title": "chore: comments and descriptions no longer name the cluster's server",
