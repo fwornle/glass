@@ -764,7 +764,7 @@ export function createOffloader({
         : body;
       const out = { ...sent, model: decision.model };
       // A reasoning model (qwen3.8-27b) thinks by default, and on a short
-      // foreground prompt the thinking IS the latency: measured on turing2
+      // foreground prompt the thinking IS the latency: measured on the cluster
       // 2026-12-18, thinking off answers a short prompt in ~0.2 s. The band's
       // setting wins over the agent's for enable_thinking only; anything else
       // the agent put in chat_template_kwargs travels unchanged.
