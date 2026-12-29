@@ -153,6 +153,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     // filters; `sessions` counts every call that passes them, listed or not, and
     // ignores ?session= so a reader can offer the others while one is selected. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport
     // &session=<label|raw task id> &limit=200
+    // &trials=collapsed lists an A/B trial as its newest call alone, so that one trial's
+    // hundreds of calls do not fill the page; ?session=<its task id> lists them.
     if (at(req, '/api/token-usage/decisions')) {
       const handle = tokenDb();
       if (!handle?.db) { dbMissing(res); return true; }
@@ -190,7 +192,11 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
         const picked = session
           ? matching.filter((r) => sessionLabelOf(r.task_id) === session || (r.task_id || '') === session)
           : matching;
-        const listed = picked.slice(0, limit);
+        const seen = new Set();
+        const shown = url.searchParams.get('trials') === 'collapsed'
+          ? picked.filter((r) => !r.decision.trial || (!seen.has(r.task_id) && seen.add(r.task_id)))
+          : picked;
+        const listed = shown.slice(0, limit);
         const trialCall = trialCallsOf(handle.db, cols, listed);
         let pol = null;
         try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }
@@ -199,7 +205,7 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
           policy: pol,
           legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
           summary: summarizeDecisions(all),
-          total: picked.length,
+          total: shown.length,
           sessions: callsByTask(matching, groupOf),
           rows: listed.map((r) => ({
             id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
