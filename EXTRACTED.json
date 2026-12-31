@@ -3,7 +3,7 @@
   "target": "public",
   "sources": {
     "coding": {
-      "sha": "af3d43d222cf1e0cb71af4a10e824faf363f3c1a",
+      "sha": "29e51f898595cdb2d886c85eb936bd17f930635f",
       "dirty": false
     },
     "proxy": {
@@ -97,9 +97,9 @@
     "docs/images/ui-session-timeline.png": "031e0749a6a6f928d0ba344fef05b1c8b32b6d67f353da49bb6802d81b6c7fc0",
     "docs/images/ui-sessions-one-task.png": "34e8d347d322dd1ffae8cbb0a16f9f845743a64e23fc8da6ade69f44459ec20c",
     "docs/images/ui-sessions.png": "561d0e7454e539f56a333ae242fea9d6fcb2e197fc8b02befeb14737070f07b0",
-    "docs/images/ui-token-usage-cost.png": "73e6f2eff8834411d99b810fc8a21d2248499c11ed5b3d9486494538be2a4697",
+    "docs/images/ui-token-usage-cost.png": "5ea884d70a0d24ef8809118931d55dd2b29c34b522513c3cd1ba4bb869a5582b",
     "docs/images/ui-token-usage-evolution.png": "47e4696133946f4f697eb67127d6d1bfc8cd4d845389b9ad4e2c3e316efaa59a",
-    "docs/images/ui-token-usage-overview.png": "fcc39dc39c653ba4d7999209768af578caa2cbc3a4752fcc8c9bd9a18beb3461",
+    "docs/images/ui-token-usage-overview.png": "6f03b2a1058b3201f09f28126d3fdf5315d85d5bc19141ba53e0d550eb65a3c8",
     "docs/images/ui-token-usage-recent.png": "83ed369624108d2509341a17b282e745c63fd27f1245b7b90c66f9bab34964bf",
     "docs/images/ui-trials.png": "4018fed627ae79edc2375c361925492e9cf5e1c970ebb10708cd7854e4ce12bc",
     "docs/images/ui-turn-detail.png": "c5af169d098578b5bc11e1a41c2c413ed3740d4c1a0c88a5460160aa9d649fd7",
@@ -108,7 +108,7 @@
     "docs/job-classes.md": "85999447b156a93cdf815f359a40c969e2660bd1e397352e3509c9876a71f686",
     "docs/models.md": "46ddc2c1acb3174f2f5f7dc72e12bf85c5b8a1cb862aed090a010f2ce2ef2057",
     "docs/offload.md": "930e656cb2a9826fd43442b63941a77fee2ae16ac83e8cb4c2390c96282de8e9",
-    "docs/overview.md": "c7ff602e71f640c59ac4afdd29546e483f00d3947b2cb43c276b4a1ee77aae7f",
+    "docs/overview.md": "0fb075dd0abc3329395a6147bea8901693332becee663d1f5122ffe38b8bd081",
     "docs/privacy.md": "b886b3e943326d9c7d5b6bf96546957967d4a35a98b1501f527b3a1fb1cb0246",
     "docs/puml/_standard-style.puml": "c0d793f8dbcbf305650674089ee9df0e3298e136ea29d10bab588cdddbba5c8f",
     "docs/puml/glass-ab-isolation.puml": "4dd4f26258e2e49ba577e4fbd1a8dc50a51e4c97a5f71fda08aed31b86f93867",
@@ -198,15 +198,15 @@
     "lib/lsl/token/reconcile.mjs": "7fb707a4d19a04ac8c89007658c6add0a18753dc63bc24a2e8816c169885f508",
     "lib/lsl/token/stop-adapter-registry.mjs": "53be81eb49c795abe802b64443588fe5a351fb437887fc848280ef35a7ae11a8",
     "lib/lsl/token/task-id.mjs": "977782f67e45c0389d35d6bfa63ce305ae38e06c23c7f243202ab81dd40825d9",
-    "lib/lsl/token/token-db.mjs": "caf61a1ff527a3bedee63a50a185ce3c6d193ed3d52571619ac082b5d2c59cdb",
+    "lib/lsl/token/token-db.mjs": "b4a2fbf14bd4377416c66ae8ab0c2d0fb872bb2f682ebfc8172e1d8a0598d873",
     "lib/lsl/token/vscode-token-rows.mjs": "1f8f13ef33a6931f29526728a613e7dcb8b748ea4114837e51281e9f401aeea2",
-    "lib/measurement/context-turns-retention.mjs": "953f064ff4863fc53ceb11e5358fc52559975f6c1bd2f6f92c8128eb352a1289",
+    "lib/measurement/context-turns-retention.mjs": "69a0bfa7f02f98fe49132539907e678e4e4926061ba8a222288911606bac9bc1",
     "lib/measurement/foreground-sessions.mjs": "5634d98434111990ef473d88eed29b604e4ed178bea321875404d9586441c43c",
     "lib/network/location-hysteresis.mjs": "bc380bf8fc36c9a41a86db49d68bcbaecdf2a9351ee33295e66149c825337302",
     "lib/network/location-probe.mjs": "f6b1ee8315f57fafce7f678e4fda762384e2e3b3296a4f2b0090d2abe37e9cee",
     "lib/network/network-change-watcher.mjs": "488253098da79af5c57e5124213985f0c3b39ee86f7ebfc2a72eaa6060f16d34",
-    "lib/paths/data-home.cjs": "81bb1cdf3f8cdacdc03c4e924fa2da8e6c9fcf47a6a21371fe4ff2f88ad6688d",
-    "lib/paths/index.mjs": "172b378b3e2dccc4760402c929a074791776ec0a151379c1291a416753866218",
+    "lib/paths/data-home.cjs": "86889111ab610d006f7b5127c35db12ab41f37c5f3f5861c21aa61742c298e21",
+    "lib/paths/index.mjs": "d35a19f32627290cf29b165b7703f3c31d6001f0484d6f287869190c1a19f487",
     "lib/paths/main-checkout.cjs": "3f7d32dd5695a6d7a04dacb6767edb053f12db3f485e70440c93b593876ea05d",
     "lib/presence/hid-idle.mjs": "0a7014a5db3b05f0a18f52c084cef23ede12aff14447f5d44f7d69c99ad9dbf7",
     "lib/proxy/proxy-paths.cjs": "074feab980bd4ce31303a21a93471c02308b4da7924101af5c97dc1e01f1d38c",
@@ -221,11 +221,11 @@
     "lib/statusline/context-gauge.cjs": "d7170d5009176c0e549730a9316c101dff32f4984dfad98f372f14b47838fa81",
     "lib/statusline/model-limits.cjs": "354452b7807f9f442b29a4c3616116b5bac557b705b856f42f6fe4045a5c0761",
     "lib/statusline/visible-cell-width.cjs": "ff6a0f08f5deb2320d710645450c902aee209ff772189b5067232fd66a600226",
-    "lib/teams/config.cjs": "2d8fd9b6e2051baafa255dee8df940eb08f4c0006df1339aaedfe5702b1e921d",
+    "lib/teams/config.cjs": "f2171703ce5c6fde63c8012326483ad91253d0a4ef2224e830776dae07268143",
     "lib/utils/esm-cli.js": "a5a3c33d8a8179d5559fd7420d2fd4148dec94832a37505ae63e1e0e0ce1e30f",
     "mkdocs.yml": "a8392c3575754688340aba09c7a00e548774ad36d79ed40eee1c6f23367e61a5",
     "overrides/main.html": "58bef75c205f2ecf969addf151ae02b35b434c1a6b527dce12d153a9005fc42f",
-    "package.json": "8a2903c1c86326e4cf8d987be066343d47c500e6fc677b87e489782b87a28028",
+    "package.json": "1ca8eefbef0e061035e50489d1ef2d183c78a9af9c076fe29fb032dd5bcd0af5",
     "proxy/dist/background-process.js": "6762d7c1f990085eff3b9e366bbbd0ee37530c72c328a17274753eb6a78df1fa",
     "proxy/dist/measurement-span.js": "7463cd40b12b6a303e28c598223fc588f3a39dcc4de370580536d15c30ed7c93",
     "proxy/dist/token-usage.js": "fecbb87394dd3ee9d2a9fdd7412db2dd75704512bc6334c7f6f12fee29c362aa",
@@ -300,13 +300,42 @@
     "ui/index.html": "f6d90046a769fc80e894ed29334ae7012de645623c361deaf6de10ca9c756be2"
   },
   "release": {
-    "version": "0.1.172",
+    "version": "0.1.173",
     "since": {
-      "version": "0.1.171",
-      "coding": "041ec15385170865167eb3721f3c79f4a0391765",
+      "version": "0.1.172",
+      "coding": "af3d43d222cf1e0cb71af4a10e824faf363f3c1a",
       "proxy": "2cae7f500c3ee08239569de998504993b18ba7a7"
     },
-    "summary": "the usage views look up the offload target's names once a minute",
-    "changes": []
+    "summary": "current Token Usage screenshots in the docs",
+    "changes": [
+      {
+        "title": "fix(tokens): a Copilot session's first calls are filed under it",
+        "ref": "fwornle/coding#197"
+      },
+      {
+        "title": "feat(share): coding share joins separately started setups",
+        "ref": "fwornle/coding#198"
+      },
+      {
+        "title": "feat(runtime): daemon logs and state live in the data home, with a size limit",
+        "ref": "coding@98fc39d02"
+      },
+      {
+        "title": "feat(runtime): evaluation output lives in the data home; digest-refs-sweeper retired",
+        "ref": "coding@dcf9e6177"
+      },
+      {
+        "title": "feat(runtime): experiment and benchmark runs live in the data home (step 2b)",
+        "ref": "coding@2d5a7df47"
+      },
+      {
+        "title": "feat(paths): code indexes and the embedding model leave coding/.data (step 3)",
+        "ref": "coding@9c81dc7d7"
+      },
+      {
+        "title": "docs(screenshots): current light-mode screenshots",
+        "ref": "fwornle/coding#199"
+      }
+    ]
   }
 }
