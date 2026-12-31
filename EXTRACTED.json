@@ -309,30 +309,6 @@
     "summary": "current Token Usage screenshots in the docs",
     "changes": [
       {
-        "title": "fix(tokens): a Copilot session's first calls are filed under it",
-        "ref": "fwornle/coding#197"
-      },
-      {
-        "title": "feat(share): coding share joins separately started setups",
-        "ref": "fwornle/coding#198"
-      },
-      {
-        "title": "feat(runtime): daemon logs and state live in the data home, with a size limit",
-        "ref": "coding@98fc39d02"
-      },
-      {
-        "title": "feat(runtime): evaluation output lives in the data home; digest-refs-sweeper retired",
-        "ref": "coding@dcf9e6177"
-      },
-      {
-        "title": "feat(runtime): experiment and benchmark runs live in the data home (step 2b)",
-        "ref": "coding@2d5a7df47"
-      },
-      {
-        "title": "feat(paths): code indexes and the embedding model leave coding/.data (step 3)",
-        "ref": "coding@9c81dc7d7"
-      },
-      {
         "title": "docs(screenshots): current light-mode screenshots",
         "ref": "fwornle/coding#199"
       }
