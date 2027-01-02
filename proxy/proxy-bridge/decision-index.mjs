@@ -1,112 +1,130 @@
 // proxy-bridge/decision-index.mjs
 //
-// The demotion verdict of every call in the token table, in memory: what
-// /api/token-usage/decisions counts and lists from, for any time range. Judging a call
-// means parsing its trail, and the table holds hundreds of thousands, so each call is
-// judged once. The table is read in slices with the event loop free in between, because
-// the host may be the proxy that carries the agents' traffic; after that only new rows
-// are read, whatever their timestamp (adapters and imports write old ones).
+// The demotion verdict of every call, in memory: what /api/token-usage/decisions counts
+// and lists from, for any time range. Judging a call means parsing its trail, and there
+// are hundreds of thousands, so a request must not judge them all again.
 //
-// Rows are append-only but for a few backfills (a task id set later); the index is built
-// anew every REBUILD_MS to take those in, and at once when rows were deleted.
+// Kept in blocks of six hours. The newest are read at every request, the others once and
+// then every STALE_MS, for rows written late (adapters, imports) or changed (a session id
+// filled in). Reading is done a slice at a time with the event loop free in between,
+// because the host may be the proxy that carries the agents' traffic.
+//
+// Only columns and timestamps are relied on: in glass, token_usage is a view that joins
+// its own table with coding's, and has no rowid.
 
 import { decisionOf } from './routing-decision.mjs';
 
-export const SLICE = 4000;
-const REBUILD_MS = 6 * 3600_000;
-const COLUMNS = ['provider', 'model', 'process', 'agent', 'route_key', 'route_band', 'band_source', 'offloaded_from', 'attempt_trail', 'task_id'];
+export const BLOCK_MS = 6 * 3600_000;
+/** How long reading may go on before the event loop gets a turn. */
+const SLICE_MS = 15;
+/** Calls are written when they end, and adapters follow within minutes: blocks this recent are read each time. */
+const HOT_MS = 3600_000;
+export const STALE_MS = 30 * 60_000;
+const COLUMNS = ['user_hash', 'provider', 'model', 'process', 'agent', 'route_key', 'route_band', 'band_source', 'offloaded_from', 'attempt_trail', 'task_id'];
 
 /** The agent a call is shown under when it is an agent's (the callers put the rest under 'background'). */
 export const agentOf = (r) => r.agent || String(r.route_key || '').split('/')[1] || 'unknown';
 
-function emptyState(db) {
-  const have = new Set(db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
-  const cols = COLUMNS.map((c) => (have.has(c) ? c : `'' AS ${c}`)).join(', ');
-  return {
-    db,
-    next: db.prepare(`SELECT rowid AS rid, timestamp, ${cols} FROM token_usage WHERE rowid > ? ORDER BY rowid LIMIT ?`),
-    // Three parallel arrays, oldest call first: time, rowid, and the kind of call it is.
-    times: [], rids: [], kinds: [],
-    kindList: [], kindIds: new Map(),
-    lastRid: 0, builtAt: 0,
-  };
-}
-
-/** Calls with the same agent, verdict, reason and session are one kind. */
-function kindOf(state, row) {
-  const d = decisionOf(row);
-  const agent = agentOf(row);
-  const key = `${agent}\n${d.foreground ? 1 : 0}\n${d.verdict}\n${d.reason}\n${row.task_id || ''}`;
-  let id = state.kindIds.get(key);
-  if (id === undefined) {
-    id = state.kindList.length;
-    state.kindIds.set(key, id);
-    state.kindList.push({ agent, taskId: row.task_id || '', decision: { verdict: d.verdict, reason: d.reason, foreground: d.foreground } });
-  }
-  return id;
-}
-
-/** Read one slice; true when the table's end was reached. `sorted` keeps time order while adding. */
-function readSlice(state, sorted) {
-  const rows = state.next.all(state.lastRid, SLICE);
-  for (const row of rows) {
-    const t = Date.parse(row.timestamp) || 0;
-    const kind = kindOf(state, row);
-    let at = state.times.length;
-    if (sorted) while (at > 0 && state.times[at - 1] > t) at -= 1;
-    if (at === state.times.length) {
-      state.times.push(t); state.rids.push(row.rid); state.kinds.push(kind);
-    } else {
-      state.times.splice(at, 0, t); state.rids.splice(at, 0, row.rid); state.kinds.splice(at, 0, kind);
-    }
-    state.lastRid = row.rid;
-  }
-  return rows.length < SLICE;
-}
-
-function sortByTime(state) {
-  const order = Uint32Array.from(state.times.keys());
-  const { times } = state;
-  order.sort((a, b) => times[a] - times[b] || a - b);
-  for (const name of ['times', 'rids', 'kinds']) {
-    const from = state[name];
-    state[name] = Array.from(order, (i) => from[i]);
-  }
-}
+const blockOf = (t) => Math.floor(t / BLOCK_MS);
+const isoOf = (block) => new Date(block * BLOCK_MS).toISOString();
+const pause = () => new Promise((resolve) => { setImmediate(resolve); });
 
 /**
- * @param {() => object|null} database the open token table's database
- * @returns {{ ready: () => null|Promise<void> }} `ready()` brings the index up to date: null when that is
- *   done already, a promise while a large table is read for the first time. Then `index.state`.
+ * @param {() => object|null} database the open database that has `token_usage`, a table or a view
  */
-export function createDecisionIndex(database, { now = Date.now } = {}) {
-  let state = null;
-  let building = null;
-  const pause = () => new Promise((resolve) => { setImmediate(resolve); });
+export function createDecisionIndex(database, { now = Date.now, sliceMs = SLICE_MS } = {}) {
+  let db = null;
+  let range = null; // the statement for one block
+  let oldest = null; // { block, at }: where the calls begin
+  let blocks = new Map(); // block → { at, times, ids, kinds }, oldest call first
+  let kindList = [];
+  let kindIds = new Map();
+  let refreshing = false;
 
-  function build() {
-    const fresh = emptyState(database());
-    const finish = () => { sortByTime(fresh); fresh.builtAt = now(); state = fresh; };
-    if (readSlice(fresh, false)) { finish(); return null; }
-    building = (async () => {
-      do { await pause(); } while (!readSlice(fresh, false));
-      finish();
-    })().finally(() => { building = null; });
-    return building;
+  function open(next) {
+    db = next;
+    blocks = new Map(); kindList = []; kindIds = new Map(); oldest = null;
+    const have = new Set(db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
+    range = db.prepare(`SELECT id, timestamp, ${COLUMNS.map((c) => (have.has(c) ? c : `'' AS ${c}`)).join(', ')}
+      FROM token_usage WHERE timestamp >= ? AND timestamp < ?`);
+  }
+
+  /** Calls with the same agent, verdict, reason, session and writer are one kind. */
+  function kindOf(row) {
+    const d = decisionOf(row);
+    const agent = agentOf(row);
+    const key = [agent, d.foreground ? 1 : 0, d.verdict, d.reason, row.task_id || '', row.user_hash].join('\n');
+    let id = kindIds.get(key);
+    if (id === undefined) {
+      id = kindList.length;
+      kindIds.set(key, id);
+      kindList.push({ agent, taskId: row.task_id || '', userHash: row.user_hash, decision: { verdict: d.verdict, reason: d.reason, foreground: d.foreground } });
+    }
+    return id;
+  }
+
+  /** Read one block anew. The newest block has no end: a clock can be ahead. */
+  function read(block, newest) {
+    const rows = range.all(isoOf(block), block >= newest ? '~' : isoOf(block + 1));
+    rows.sort((a, b) => (a.timestamp < b.timestamp ? -1 : a.timestamp > b.timestamp ? 1 : a.id - b.id));
+    blocks.set(block, { at: now(), times: rows.map((r) => r.timestamp), ids: rows.map((r) => r.id), kinds: rows.map(kindOf) });
+  }
+
+  /** Read the blocks of `list` that `wanted` still picks; null when done in one slice, else a promise. */
+  function readAll(list, wanted, newest, first = false) {
+    const mine = db;
+    let i = 0;
+    const slice = () => {
+      const end = performance.now() + sliceMs;
+      do { if (i < list.length && wanted(list[i])) read(list[i], newest); i += 1; } while (i < list.length && performance.now() < end);
+      return i >= list.length;
+    };
+    if (!first && slice()) return null;
+    return (async () => {
+      do { await pause(); } while (db === mine && !slice());
+    })();
   }
 
   return {
-    get state() { return state; },
-    ready() {
-      const db = database();
-      if (!state || state.db !== db) return building ?? build();
-      const max = db.prepare('SELECT MAX(rowid) AS m FROM token_usage').get()?.m ?? 0;
-      if (max < state.lastRid) return building ?? build();
-      // A rebuild for the backfills runs behind the answer, which comes from the present index.
-      if (now() - state.builtAt > REBUILD_MS && !building) build()?.catch(() => {});
-      // A large import is taken in slice by slice, by the next requests.
-      if (max > state.lastRid) readSlice(state, true);
-      return null;
+    /**
+     * Make the calls since `from` (-Infinity: all) available: null when they are already,
+     * a promise while older ones are read for the first time.
+     */
+    ready(from) {
+      const current = database();
+      if (current !== db) open(current);
+      const t = now();
+      const newest = blockOf(t);
+      const hot = blockOf(t - HOT_MS);
+      if (!oldest || t - oldest.at > STALE_MS) {
+        const min = db.prepare('SELECT MIN(timestamp) AS m FROM token_usage').get()?.m;
+        oldest = { block: min ? blockOf(Date.parse(min) || 0) : newest, at: t };
+      }
+      const last = Math.max(oldest.block, from === -Infinity ? -Infinity : blockOf(from));
+      for (let b = newest; b >= hot; b -= 1) read(b, newest);
+      const older = [];
+      for (let b = hot - 1; b >= last; b -= 1) older.push(b);
+      // Behind the answer, which comes from what is there.
+      const stale = older.filter((b) => blocks.has(b) && t - blocks.get(b).at > STALE_MS);
+      if (stale.length && !refreshing) {
+        refreshing = true;
+        readAll(stale, () => true, newest, true).catch(() => {}).finally(() => { refreshing = false; });
+      }
+      const missing = older.filter((b) => !blocks.has(b));
+      return missing.length ? readAll(missing, (b) => !blocks.has(b), newest) : null;
+    },
+    /** What each kind number stands for. */
+    get kinds() { return kindList; },
+    /** The calls since `from`, newest first: (kind number, timestamp, id). */
+    each(from, visit) {
+      const since = from === -Infinity ? '' : new Date(from).toISOString();
+      for (const b of [...blocks.keys()].sort((x, y) => y - x)) {
+        const { times, ids, kinds } = blocks.get(b);
+        for (let i = times.length - 1; i >= 0; i -= 1) {
+          if (times[i] < since) return;
+          visit(kinds[i], times[i], ids[i]);
+        }
+      }
     },
   };
 }

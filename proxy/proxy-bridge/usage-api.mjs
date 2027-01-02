@@ -92,11 +92,8 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
    *   &trials=collapsed lists an A/B trial as its newest call alone, so that one trial's
    *   hundreds of calls do not fill the page; ?session=<its task id> lists them.
    */
-  function decisionsOf(params) {
-    const { db, times, rids, kinds, kindList } = index.state;
-    const allTime = params.get('hours') === 'all';
-    const hours = allTime ? 'all' : Math.max(1, parseInt(params.get('hours') || '24', 10) || 24);
-    const from = allTime ? -Infinity : Date.now() - hours * 3600_000;
+  function decisionsOf(params, hours, from) {
+    const { db } = tokenDb();
     const limit = Math.min(1000, Math.max(1, parseInt(params.get('limit') || '200', 10) || 200));
     const agent = params.get('agent') || '';
     const verdict = params.get('verdict') || '';
@@ -111,32 +108,32 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     const trials = trialsNow();
 
     // What holds for every call of a kind, decided once. A trial can be added any time, so not in the index.
-    const perKind = kindList.map((k) => {
+    const perKind = index.kinds.map((k) => {
       const decision = trialDecision(k.decision, trials?.get(k.taskId));
       const group = decision.foreground ? k.agent : 'background';
       const matches = (kind === 'fg' ? decision.foreground : kind === 'bg' ? !decision.foreground : true)
         && (!agent || group === agent) && (!verdict || decision.verdict === verdict) && !except.has(decision.reason);
       const picked = matches && (!session || sessionLabelOf(k.taskId) === session || k.taskId === session);
-      return { decision, group, taskId: k.taskId, matches, picked, calls: 0, first: 0, last: 0 };
+      return { decision, group, taskId: k.taskId, userHash: k.userHash, matches, picked, calls: 0, first: '', last: '' };
     });
 
-    const listedIds = [];
+    const keys = []; // the calls to list
     const seen = new Set();
     let total = 0;
     let oldest = null;
-    for (let i = times.length - 1; i >= 0 && times[i] >= from; i--) { // newest first
-      const k = perKind[kinds[i]];
-      if (!k.calls) k.last = times[i];
+    index.each(from, (kindId, timestamp, id) => { // newest first
+      const k = perKind[kindId];
+      if (!k.calls) k.last = timestamp;
       k.calls += 1;
-      k.first = oldest = times[i];
-      if (!k.picked) continue;
+      k.first = oldest = timestamp;
+      if (!k.picked) return;
       if (collapsed && k.decision.trial) {
-        if (seen.has(k.taskId)) continue;
+        if (seen.has(k.taskId)) return;
         seen.add(k.taskId);
       }
       total += 1;
-      if (listedIds.length < limit) listedIds.push(rids[i]);
-    }
+      if (keys.length < limit) keys.push({ timestamp, key: `${timestamp}|${k.userHash}|${id}` });
+    });
 
     const sessions = new Map();
     for (const k of perKind) {
@@ -144,32 +141,33 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
       const key = `${k.group}|${k.taskId}`;
       const s = sessions.get(key);
       if (!s) sessions.set(key, { group: k.group, session: sessionLabelOf(k.taskId), taskId: k.taskId, calls: k.calls, first: k.first, last: k.last });
-      else { s.calls += k.calls; s.first = Math.min(s.first, k.first); s.last = Math.max(s.last, k.last); }
+      else { s.calls += k.calls; if (k.first < s.first) s.first = k.first; if (k.last > s.last) s.last = k.last; }
     }
 
     // task_id names the session (sessionLabelOf); conversation_key / call_kind
     // are read alongside it. Older tables may not have these columns.
     const cols = new Set(db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
     const col = (c) => (cols.has(c) ? c : `'' AS ${c}`);
-    const byRid = new Map((listedIds.length ? db.prepare(`
-      SELECT rowid AS rid, id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
+    const stamps = [...new Set(keys.map((k) => k.timestamp))];
+    const byKey = new Map((stamps.length ? db.prepare(`
+      SELECT id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
              offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms,
-             ${col('task_id')}, ${col('conversation_key')}, ${col('call_kind')}
-      FROM token_usage WHERE rowid IN (${listedIds.map(() => '?').join(', ')})`).all(...listedIds) : []).map((r) => [r.rid, r]));
-    const listed = listedIds.map((rid) => byRid.get(rid)).filter(Boolean)
+             ${col('user_hash')}, ${col('task_id')}, ${col('conversation_key')}, ${col('call_kind')}
+      FROM token_usage WHERE timestamp IN (${stamps.map(() => '?').join(', ')})`).all(...stamps) : [])
+      .map((r) => [`${r.timestamp}|${r.user_hash}|${r.id}`, r]));
+    const listed = keys.map((k) => byKey.get(k.key)).filter(Boolean)
       .map((r) => ({ ...r, decision: trialDecision(decisionOf(r), trials?.get(r.task_id)) }));
     const groupOf = (r) => (r.decision.foreground ? agentOf(r) : 'background');
     const trialCall = trialCallsOf(db, cols, listed);
     let pol = null;
     try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }
-    const iso = (t) => new Date(t).toISOString();
     return {
-      window: { hours, since: allTime ? (oldest === null ? null : iso(oldest)) : iso(from) },
+      window: { hours, since: hours === 'all' ? oldest : new Date(from).toISOString() },
       policy: pol,
       legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
       summary: summarizeCounts(perKind.filter((k) => k.calls)),
       total,
-      sessions: [...sessions.values()].sort((a, b) => b.last - a.last).map((s) => ({ ...s, first: iso(s.first), last: iso(s.last) })),
+      sessions: [...sessions.values()].sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0)),
       rows: listed.map((r) => ({
         id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
         process: r.process, routeKey: r.route_key,
@@ -262,11 +260,14 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     // decision-index.mjs, so any range costs the same.
     if (at(req, '/api/token-usage/decisions')) {
       if (!tokenDb()?.db) { dbMissing(res); return true; }
+      const { searchParams } = new URL(req.url, 'http://localhost');
+      const hours = searchParams.get('hours') === 'all' ? 'all' : Math.max(1, parseInt(searchParams.get('hours') || '24', 10) || 24);
+      const from = hours === 'all' ? -Infinity : Date.now() - hours * 3600_000;
       const answer = () => {
-        try { json(res, 200, decisionsOf(new URL(req.url, 'http://localhost').searchParams)); } catch (err) { json(res, 500, { error: err.message }); }
+        try { json(res, 200, decisionsOf(searchParams, hours, from)); } catch (err) { json(res, 500, { error: err.message }); }
       };
       try {
-        const wait = index.ready();
+        const wait = index.ready(from);
         if (wait) wait.then(answer, (err) => json(res, 500, { error: err.message }));
         else answer();
       } catch (err) {

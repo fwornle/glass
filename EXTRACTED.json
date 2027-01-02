@@ -7,7 +7,7 @@
       "dirty": false
     },
     "proxy": {
-      "sha": "2807a8aa9661ae19a48c0502ab299aa137be4973",
+      "sha": "ca253f6aa108bd0549756ea78c1eaa0789154ee5",
       "dirty": false
     }
   },
@@ -235,7 +235,7 @@
     "proxy/proxy-bridge/context-capture.mjs": "b07bcb8a498db26180b99e726657b66dfcb70538eb67b6a75f4613446daa46e9",
     "proxy/proxy-bridge/context-turns.mjs": "527f15080d15b9c1e539cdf9aba227238dcd0459d34ddb258248f5371e3d1745",
     "proxy/proxy-bridge/db-open.cjs": "1758e739d32485ec95a71371d06436cb0f54bab353b3df1e91decc414ca991ef",
-    "proxy/proxy-bridge/decision-index.mjs": "a5aaf838436d6ce07ef62d583a785cead538ddb8629bbef2a0d1a0149ff977a3",
+    "proxy/proxy-bridge/decision-index.mjs": "1521e5fa22c05a77c59cd21494dda1cee83aa6edf3271142f9440e7fffe29a7b",
     "proxy/proxy-bridge/gate-pool.mjs": "233369a22e5177ea33324b5f3e417ee9c12420c54fbd181b3181384a052221f5",
     "proxy/proxy-bridge/intercept.mjs": "2dc2773c21986cfda5a221ef75dcf2a89136a434fdc6ae6c16c1c972f9d4929a",
     "proxy/proxy-bridge/job-class-api.mjs": "768383bdc38502b83613bcd54de2f5bf0a2793e72c5bbf950c006e393439faed",
@@ -258,7 +258,7 @@
     "proxy/proxy-bridge/turn-band.mjs": "e2d9786b726f1c25653cf7f09e5cca65995477f0d682bab53413bacf97669e06",
     "proxy/proxy-bridge/turn-identity.mjs": "52182cab9cbbc0ca59d4f651e28e60519e68e04942965fc5869f3ed045a275c9",
     "proxy/proxy-bridge/turn-record.mjs": "0819dd28c27cdb302c7cb22e6fdf12f39b87034082458988134fcc80fbecd047",
-    "proxy/proxy-bridge/usage-api.mjs": "d120fd4a2f43e2f3a4bdd05d54029bba2856e72e3140aac5d0d1817a7f64dcfc",
+    "proxy/proxy-bridge/usage-api.mjs": "6f4c92821961426bab49c2c571919be793022a0b325d5ce8acffc75424aa4378",
     "proxy/proxy-bridge/usage-summary-runner.mjs": "7627bc1f33c0c89ffb1e1347da5353c6da323a1982a9b43e524bd014ef6d42d1",
     "scripts/measurement-reconciler.mjs": "c846293fa539a9d62e79e63f5f9ba0c6c2308130a623492ca01e0f33a58a57da",
     "skills/align/SKILL.md": "1f895ba46f5d535e189445b6d82e8e05b396d9b0d8d34a6f2d1ae1b273180a8a",
@@ -327,6 +327,10 @@
       {
         "title": "feat(decisions): any time range, from an index of judged calls",
         "ref": "proxy#157"
+      },
+      {
+        "title": "fix(decisions): index by time, for a token_usage that is a view",
+        "ref": "proxy#158"
       }
     ]
   }
