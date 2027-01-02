@@ -5,7 +5,8 @@
 // glass's daemon; neither routes nor forwards anything.
 
 import { getSummary, getRecent, getCost, getAccounts, accountOf } from '../dist/token-usage.js';
-import { callsByTask, decisionOf, sessionLabelOf, summarizeDecisions, trialDecision, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
+import { agentOf, createDecisionIndex } from './decision-index.mjs';
+import { decisionOf, sessionLabelOf, summarizeCounts, trialDecision, VERDICTS, VERDICT_TEXT, REASONS } from './routing-decision.mjs';
 
 const json = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -79,7 +80,107 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     : savedExcluded());
 
   // The calls of A/B trials, by task id (glass); none where nothing runs trials.
+  const index = createDecisionIndex(() => tokenDb()?.db ?? null);
   const trialsNow = () => { try { return abTrials?.() ?? null; } catch { return null; } };
+
+  /**
+   * The summary covers the whole range; `rows` are the newest `limit` that pass the filters;
+   * `sessions` counts every call that passes them, listed or not, and ignores ?session= so a
+   * reader can offer the others while one is selected.
+   *   ?hours=24|all &agent=pi &verdict=standard &kind=fg|bg|all &except=transport
+   *   &session=<label|raw task id> &limit=200
+   *   &trials=collapsed lists an A/B trial as its newest call alone, so that one trial's
+   *   hundreds of calls do not fill the page; ?session=<its task id> lists them.
+   */
+  function decisionsOf(params) {
+    const { db, times, rids, kinds, kindList } = index.state;
+    const allTime = params.get('hours') === 'all';
+    const hours = allTime ? 'all' : Math.max(1, parseInt(params.get('hours') || '24', 10) || 24);
+    const from = allTime ? -Infinity : Date.now() - hours * 3600_000;
+    const limit = Math.min(1000, Math.max(1, parseInt(params.get('limit') || '200', 10) || 200));
+    const agent = params.get('agent') || '';
+    const verdict = params.get('verdict') || '';
+    const kind = params.get('kind') || 'all';
+    // One session only: the short label (sessionLabelOf) or the raw task id —
+    // rows started before the label existed carry the id, not a name.
+    const session = params.get('session') || '';
+    // Reason codes whose calls the row list leaves out (the summary keeps them):
+    // `except=transport` hides Claude Code turns, which can never be demoted.
+    const except = new Set((params.get('except') || '').split(',').filter(Boolean));
+    const collapsed = params.get('trials') === 'collapsed';
+    const trials = trialsNow();
+
+    // What holds for every call of a kind, decided once. A trial can be added any time, so not in the index.
+    const perKind = kindList.map((k) => {
+      const decision = trialDecision(k.decision, trials?.get(k.taskId));
+      const group = decision.foreground ? k.agent : 'background';
+      const matches = (kind === 'fg' ? decision.foreground : kind === 'bg' ? !decision.foreground : true)
+        && (!agent || group === agent) && (!verdict || decision.verdict === verdict) && !except.has(decision.reason);
+      const picked = matches && (!session || sessionLabelOf(k.taskId) === session || k.taskId === session);
+      return { decision, group, taskId: k.taskId, matches, picked, calls: 0, first: 0, last: 0 };
+    });
+
+    const listedIds = [];
+    const seen = new Set();
+    let total = 0;
+    let oldest = null;
+    for (let i = times.length - 1; i >= 0 && times[i] >= from; i--) { // newest first
+      const k = perKind[kinds[i]];
+      if (!k.calls) k.last = times[i];
+      k.calls += 1;
+      k.first = oldest = times[i];
+      if (!k.picked) continue;
+      if (collapsed && k.decision.trial) {
+        if (seen.has(k.taskId)) continue;
+        seen.add(k.taskId);
+      }
+      total += 1;
+      if (listedIds.length < limit) listedIds.push(rids[i]);
+    }
+
+    const sessions = new Map();
+    for (const k of perKind) {
+      if (!k.matches || !k.calls || !k.taskId) continue;
+      const key = `${k.group}|${k.taskId}`;
+      const s = sessions.get(key);
+      if (!s) sessions.set(key, { group: k.group, session: sessionLabelOf(k.taskId), taskId: k.taskId, calls: k.calls, first: k.first, last: k.last });
+      else { s.calls += k.calls; s.first = Math.min(s.first, k.first); s.last = Math.max(s.last, k.last); }
+    }
+
+    // task_id names the session (sessionLabelOf); conversation_key / call_kind
+    // are read alongside it. Older tables may not have these columns.
+    const cols = new Set(db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
+    const col = (c) => (cols.has(c) ? c : `'' AS ${c}`);
+    const byRid = new Map((listedIds.length ? db.prepare(`
+      SELECT rowid AS rid, id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
+             offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms,
+             ${col('task_id')}, ${col('conversation_key')}, ${col('call_kind')}
+      FROM token_usage WHERE rowid IN (${listedIds.map(() => '?').join(', ')})`).all(...listedIds) : []).map((r) => [r.rid, r]));
+    const listed = listedIds.map((rid) => byRid.get(rid)).filter(Boolean)
+      .map((r) => ({ ...r, decision: trialDecision(decisionOf(r), trials?.get(r.task_id)) }));
+    const groupOf = (r) => (r.decision.foreground ? agentOf(r) : 'background');
+    const trialCall = trialCallsOf(db, cols, listed);
+    let pol = null;
+    try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }
+    const iso = (t) => new Date(t).toISOString();
+    return {
+      window: { hours, since: allTime ? (oldest === null ? null : iso(oldest)) : iso(from) },
+      policy: pol,
+      legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
+      summary: summarizeCounts(perKind.filter((k) => k.calls)),
+      total,
+      sessions: [...sessions.values()].sort((a, b) => b.last - a.last).map((s) => ({ ...s, first: iso(s.first), last: iso(s.last) })),
+      rows: listed.map((r) => ({
+        id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
+        process: r.process, routeKey: r.route_key,
+        band: r.route_band, bandSource: r.band_source, provider: r.provider, model: r.model,
+        inputTokens: r.input_tokens, outputTokens: r.output_tokens, cacheReadTokens: r.cache_read_tokens, latencyMs: r.latency_ms,
+        // the raw ids of the session the call belongs to — lets a view spot a context drop (compaction) within it
+        conversationKey: r.conversation_key || '', callKind: r.call_kind || '',
+        ...r.decision, trialCall: trialCall(r), trail: r.attempt_trail || '',
+      })),
+    };
+  }
 
   return function handleUsageRead(req, res) {
     // The account selection: GET lists every account with rows (unfiltered, so a
@@ -157,75 +258,17 @@ export function createUsageApi({ tokenDb, measurement, accounts, summarize, poli
     }
 
     // Demotion decisions: one verdict + one reason per call (routing-decision.mjs),
-    // what both dashboards show for "was this demoted, and if not, why not?". The
-    // summary covers the whole window; `rows` are the newest `limit` that pass the
-    // filters; `sessions` counts every call that passes them, listed or not, and
-    // ignores ?session= so a reader can offer the others while one is selected. ?hours=24 &agent=pi &verdict=standard &kind=fg|bg|all &except=transport
-    // &session=<label|raw task id> &limit=200
-    // &trials=collapsed lists an A/B trial as its newest call alone, so that one trial's
-    // hundreds of calls do not fill the page; ?session=<its task id> lists them.
+    // what both dashboards show for "was this demoted, and if not, why not?". Counted from
+    // decision-index.mjs, so any range costs the same.
     if (at(req, '/api/token-usage/decisions')) {
-      const handle = tokenDb();
-      if (!handle?.db) { dbMissing(res); return true; }
+      if (!tokenDb()?.db) { dbMissing(res); return true; }
+      const answer = () => {
+        try { json(res, 200, decisionsOf(new URL(req.url, 'http://localhost').searchParams)); } catch (err) { json(res, 500, { error: err.message }); }
+      };
       try {
-        const url = new URL(req.url, 'http://localhost');
-        const hours = Math.min(24 * 90, Math.max(1, parseInt(url.searchParams.get('hours') || '24', 10) || 24));
-        const limit = Math.min(1000, Math.max(1, parseInt(url.searchParams.get('limit') || '200', 10) || 200));
-        const agent = url.searchParams.get('agent') || '';
-        const verdict = url.searchParams.get('verdict') || '';
-        const kind = url.searchParams.get('kind') || 'all';
-        // One session only: the short label (sessionLabelOf) or the raw task id —
-        // rows started before the label existed carry the id, not a name.
-        const session = url.searchParams.get('session') || '';
-        // Reason codes whose calls the row list leaves out (the summary keeps them):
-        // `except=transport` hides Claude Code turns, which can never be demoted.
-        const except = new Set((url.searchParams.get('except') || '').split(',').filter(Boolean));
-        const since = new Date(Date.now() - hours * 3600_000).toISOString();
-        // task_id names the session (sessionLabelOf); conversation_key / call_kind
-        // are read alongside it. Older tables may not have these columns.
-        const cols = new Set(handle.db.prepare(`SELECT name FROM pragma_table_info('token_usage')`).all().map((c) => c.name));
-        const trials = trialsNow();
-        const all = handle.db.prepare(`
-          SELECT id, timestamp, provider, model, process, agent, route_key, route_band, band_source,
-                 offloaded_from, attempt_trail, input_tokens, output_tokens, cache_read_tokens, latency_ms,
-                 ${cols.has('task_id') ? 'task_id' : "'' AS task_id"},
-                 ${cols.has('conversation_key') ? 'conversation_key' : "'' AS conversation_key"},
-                 ${cols.has('call_kind') ? 'call_kind' : "'' AS call_kind"}
-          FROM token_usage WHERE timestamp >= ? ORDER BY timestamp DESC
-        `).all(since).map((r) => ({ ...r, decision: trialDecision(decisionOf(r), trials?.get(r.task_id)) }));
-        const groupOf = (r) => (r.decision.foreground ? (r.agent || String(r.route_key || '').split('/')[1] || 'unknown') : 'background');
-        const matching = all.filter((r) => (kind === 'fg' ? r.decision.foreground : kind === 'bg' ? !r.decision.foreground : true)
-          && (!agent || groupOf(r) === agent)
-          && (!verdict || r.decision.verdict === verdict)
-          && !except.has(r.decision.reason));
-        const picked = session
-          ? matching.filter((r) => sessionLabelOf(r.task_id) === session || (r.task_id || '') === session)
-          : matching;
-        const seen = new Set();
-        const shown = url.searchParams.get('trials') === 'collapsed'
-          ? picked.filter((r) => !r.decision.trial || (!seen.has(r.task_id) && seen.add(r.task_id)))
-          : picked;
-        const listed = shown.slice(0, limit);
-        const trialCall = trialCallsOf(handle.db, cols, listed);
-        let pol = null;
-        try { pol = policy ? policy() : null; } catch { /* the calls still answer */ }
-        json(res, 200, {
-          window: { hours, since },
-          policy: pol,
-          legend: { verdicts: VERDICTS.map((v) => ({ verdict: v, text: VERDICT_TEXT[v] })), reasons: REASONS },
-          summary: summarizeDecisions(all),
-          total: shown.length,
-          sessions: callsByTask(matching, groupOf),
-          rows: listed.map((r) => ({
-            id: r.id, timestamp: r.timestamp, group: groupOf(r), session: sessionLabelOf(r.task_id), taskId: r.task_id || '',
-            process: r.process, routeKey: r.route_key,
-            band: r.route_band, bandSource: r.band_source, provider: r.provider, model: r.model,
-            inputTokens: r.input_tokens, outputTokens: r.output_tokens, cacheReadTokens: r.cache_read_tokens, latencyMs: r.latency_ms,
-            // the raw ids of the session the call belongs to — lets a view spot a context drop (compaction) within it
-            conversationKey: r.conversation_key || '', callKind: r.call_kind || '',
-            ...r.decision, trialCall: trialCall(r), trail: r.attempt_trail || '',
-          })),
-        });
+        const wait = index.ready();
+        if (wait) wait.then(answer, (err) => json(res, 500, { error: err.message }));
+        else answer();
       } catch (err) {
         json(res, 500, { error: err.message });
       }
